@@ -1,5 +1,5 @@
 import { Text, View, StyleSheet, Image, FlatList, TouchableOpacity, ScrollView, Linking } from 'react-native'
-import { COLORS } from '../../util/COLORS';
+import { COLORS } from '../../../src/styles/COLORS';
 import { useNavigation, useRouter } from 'expo-router'
 import "../../../global.css"
 import MinhasCompras from "../../../assets/IconsProfileScreen/minhasCompras.png"

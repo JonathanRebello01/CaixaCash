@@ -1,12 +1,12 @@
 import { Text, View, StyleSheet, TextInput, TouchableOpacity, Image, ActivityIndicator, ScrollView } from 'react-native'
-import { COLORS } from '../../util/COLORS';
+import { COLORS } from '../../../src/styles/COLORS';
 import "../../../global.css"
 import { collection, getDocs, getFirestore, orderBy, query, where } from 'firebase/firestore';
 import { app } from '../../../firebaseConfig';
 import { useCallback, useEffect, useState } from 'react';
-import LatestItemList from '../../../components/HomeScreen/LatestItemList';
+import LatestItemList from '../../../src/components/HomeScreen/LatestItemList';
 import { useFocusEffect } from 'expo-router';
-import SearchComponent from '../../../components/SearchComponent';
+import SearchComponent from '../../../src/components/SearchComponent';
 
 
 

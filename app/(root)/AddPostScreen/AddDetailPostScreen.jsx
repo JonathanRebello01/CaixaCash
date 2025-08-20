@@ -1,8 +1,8 @@
 import ".././../../global.css"
 import { useNavigation } from 'expo-router';
 import { useRoute } from '@react-navigation/native';
-import { COLORS } from '../../util/COLORS';
-import AddDetailPostCOmponent from '../../../components/AddDetailPostComponent';
+import { COLORS } from '../../../src/styles/COLORS';
+import AddDetailPostCOmponent from '../../../src/components/AddDetailPostComponent';
 
 import React, { useState } from 'react';
 import { View, Text, TextInput, Button, Image, TouchableOpacity, ScrollView, StyleSheet } from 'react-native';

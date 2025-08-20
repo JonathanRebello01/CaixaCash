@@ -1,6 +1,6 @@
 // styles/home.styles.js
 import { StyleSheet } from "react-native";
-import { COLORS } from "../../app/util/COLORS";
+import { COLORS } from "../../src/styles/COLORS";
 
 export const stl = StyleSheet.create({
   container: {

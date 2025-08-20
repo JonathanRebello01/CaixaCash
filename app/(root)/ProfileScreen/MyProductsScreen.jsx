@@ -1,11 +1,11 @@
 import { StyleSheet, ScrollView, ActivityIndicator } from 'react-native'
-import { COLORS } from '../../util/COLORS';
+import { COLORS } from '../../../src/styles/COLORS';
 import { useFocusEffect, useNavigation } from 'expo-router'
 import "../../../global.css"
 import { collection, getDocs, getFirestore, Query, query, where } from 'firebase/firestore';
 import { app } from '../../../firebaseConfig';
 import { useCallback, useEffect, useState } from 'react';
-import LatestItemList from '../../../components/HomeScreen/LatestItemList';
+import LatestItemList from '../../../src/components/HomeScreen/LatestItemList';
 import { getAuth } from 'firebase/auth';
 
 

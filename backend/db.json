@@ -1,0 +1,100 @@
+{
+  "transactions": [
+    {
+      "id": "1",
+      "userId": "123",
+      "title": "Salário",
+      "amount": 5000,
+      "type": "income",
+      "date": "2025-08-01"
+    },
+    {
+      "id": "2",
+      "userId": "123",
+      "title": "Supermercado",
+      "amount": -300,
+      "type": "expense",
+      "date": "2025-08-03"
+    },
+    {
+      "id": "3",
+      "userId": "123",
+      "title": "Freelance - App Mobile",
+      "amount": 1200,
+      "type": "income",
+      "date": "2025-08-05"
+    },
+    {
+      "id": "4",
+      "userId": "123",
+      "title": "Conta de Luz",
+      "amount": -180,
+      "type": "expense",
+      "date": "2025-08-06"
+    },
+    {
+      "id": "5",
+      "userId": "123",
+      "title": "Netflix",
+      "amount": -39.9,
+      "type": "expense",
+      "date": "2025-08-07"
+    },
+    {
+      "id": "6",
+      "userId": "123",
+      "title": "Venda de notebook usado",
+      "amount": 850,
+      "type": "income",
+      "date": "2025-08-08"
+    },
+    {
+      "id": "7",
+      "userId": "123",
+      "title": "Almoço com amigos",
+      "amount": -75,
+      "type": "expense",
+      "date": "2025-08-10"
+    },
+    {
+      "id": "8",
+      "userId": "123",
+      "title": "Investimento em ações",
+      "amount": -1000,
+      "type": "expense",
+      "date": "2025-08-12"
+    },
+    {
+      "id": "9",
+      "userId": "123",
+      "title": "Reembolso transporte",
+      "amount": 150,
+      "type": "income",
+      "date": "2025-08-13"
+    },
+    {
+      "id": "10",
+      "userId": "123",
+      "title": "Farmácia",
+      "amount": -90,
+      "type": "expense",
+      "date": "2025-08-14"
+    },
+    {
+      "id": "f3ba",
+      "user_id": "123",
+      "title": "DFADFASFD",
+      "amount": -10000,
+      "category": "Food & Drinks"
+    }
+  ],
+  "summary": [
+    {
+      "userId": "123",
+      "balance": 4700,
+      "income": 5000,
+      "expenses": 300,
+      "id": "4842"
+    }
+  ]
+}

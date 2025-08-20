@@ -46,12 +46,6 @@ node_modules/
 .env
 .env.local
 
-# Arquivos de configuração do Firebase
-.firebase/
-.firebase.json
-.firebaserc
-firestore.rules
-firestore.indexes.json
 
 # Cache e builds
 dist/

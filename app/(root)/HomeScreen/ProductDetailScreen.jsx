@@ -1,5 +1,5 @@
 import { ScrollView } from "react-native";
-import ProductDetailComponent from "../../../components/ProductDetailComponent";
+import ProductDetailComponent from "../../../src/components/ProductDetailComponent";
 import { useNavigation } from "expo-router";
 import { useRoute } from "@react-navigation/native";
 

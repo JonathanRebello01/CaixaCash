@@ -1,10 +1,10 @@
 import { Text, View, StyleSheet, ActivityIndicator } from 'react-native'
-import { COLORS } from '../../../app/util/COLORS';
+import { COLORS } from '../../../src/styles/COLORS';
 import { useEffect, useState } from 'react';
 import { collection, doc, getDoc, getDocs, getFirestore, query, where } from 'firebase/firestore';
 import { app } from '../../../firebaseConfig';
 import { useRoute } from '@react-navigation/native';
-import LatestItemList from '../../../components/HomeScreen/LatestItemList';
+import LatestItemList from '../../../src/components/HomeScreen/LatestItemList';
 import "../../../global.css"
 
 export default function ItemList () {

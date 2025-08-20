@@ -1,6 +1,6 @@
 import { Text, StyleSheet } from "react-native"
 import { Stack } from "expo-router"
-import { COLORS } from "../../util/COLORS"
+import { COLORS } from "../../../src/styles/COLORS"
 import "../../../global.css"
 
 export default function ExploreStackLayout(){

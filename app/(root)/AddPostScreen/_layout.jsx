@@ -1,6 +1,6 @@
 import { StyleSheet } from "react-native"
 import { Stack,useNavigation } from "expo-router"
-import { COLORS } from "../../util/COLORS"
+import { COLORS } from "../../../src/styles/COLORS"
 import "../../../global.css"
 import FlashMessage from "react-native-flash-message"
 

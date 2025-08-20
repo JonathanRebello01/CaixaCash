@@ -1,14 +1,14 @@
 import { StyleSheet, ScrollView, View, ActivityIndicator } from 'react-native'
-import { COLORS } from '../../util/COLORS';
-import Header from '../../../components/HomeScreen/HeaderComponent';
+import { COLORS } from '../../../src/styles/COLORS';
+import Header from '../../../src/components/HomeScreen/HeaderComponent';
 import { app } from '../../../firebaseConfig';
-import Slider from '../../../components/HomeScreen/Slider';
-import Categories from '../../../components/HomeScreen/Categories';
-import LatestItemList from '../../../components/HomeScreen/LatestItemList';
+import Slider from '../../../src/components/HomeScreen/Slider';
+import Categories from '../../../src/components/HomeScreen/Categories';
+import LatestItemList from '../../../src/components/HomeScreen/LatestItemList';
 import { useEffect, useState } from "react";
 import "../../../global.css"
 import { useNavigation } from 'expo-router';
-import TopBarNavigationComponent from '../../../components/TopBarNavigatiomComponent';
+import TopBarNavigationComponent from '../../../src/components/TopBarNavigatiomComponent';
 import { getAuth } from 'firebase/auth';
 import {
   collection,

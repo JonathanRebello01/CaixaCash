@@ -1,5 +1,5 @@
 import { StyleSheet, Alert, ActivityIndicator, View, Text, TouchableOpacity, TextInput, Platform, Image, TurboModuleRegistry  } from 'react-native'
-import { COLORS } from '../../util/COLORS';
+import { COLORS } from '../../../src/styles/COLORS';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 import { useFocusEffect, useNavigation } from 'expo-router'
 import "../../../global.css"
@@ -156,8 +156,8 @@ export default function EditProfileScreen () {
   
   const uploadToCloudinary = async (uri) => {
     
-    const cloudName = 'ddoinvb8m';
-    const uploadPreset = 'MixStore'
+    const cloudName = 'NOME_CLAUD';
+    const uploadPreset = 'NOME_DO_UPLOAD'
 
     try {
       const data = new FormData();
