@@ -3,8 +3,8 @@ import { Alert } from "react-native";
 
 const API_URL = "http://localhost:5001";
 
-export const useTransactions = () => {
-  const [transactions, setTransactions] = useState([]);
+export const useEmprestimos = () => {
+  const [emprestimos, setEmprestimos] = useState([]);
   const [summary, setSummary] = useState({
     balance: 0,
     income: 0,
@@ -12,11 +12,11 @@ export const useTransactions = () => {
   });
   const [isLoading, setIsLoading] = useState(true);
 
-  const fetchTransactions = useCallback(async () => {
+  const fetchEmprestimos = useCallback(async () => {
     try {
-      const response = await fetch(`${API_URL}/transactions?userId=`);
+      const response = await fetch(`${API_URL}/produtos-emprestimo?userId=`);
       const data = await response.json();
-      setTransactions(data);
+      setEmprestimos(data);
     } catch (error) {
       console.error("Erro ao buscar transações:", error);
     }
@@ -38,17 +38,17 @@ export const useTransactions = () => {
 
     setIsLoading(true);
     try {
-      await Promise.all([fetchTransactions(), fetchSummary()]);
+      await Promise.all([fetchEmprestimos(), fetchSummary()]);
     } catch (error) {
       console.error("Erro ao carregar dados:", error);
     } finally {
       setIsLoading(false);
     }
-  }, [fetchTransactions, fetchSummary]);
+  }, [fetchEmprestimos, fetchSummary]);
 
-  const deleteTransaction = async (id) => {
+  const deleteEmprestimo = async (id) => {
     try {
-      const response = await fetch(`${API_URL}/transactions/${id}`, {
+      const response = await fetch(`${API_URL}/produtos-emprestimo/${id}`, {
         method: "DELETE",
       });
       if (!response.ok) throw new Error("Falha ao excluir transação");
@@ -61,5 +61,5 @@ export const useTransactions = () => {
     }
   };
 
-  return { transactions, summary, isLoading, loadData, deleteTransaction };
+  return { emprestimos, summary, isLoading, loadData, deleteEmprestimo };
 };

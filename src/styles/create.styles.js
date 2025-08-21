@@ -16,9 +16,9 @@ export const styles = StyleSheet.create({
     borderBottomColor: COLORS.border,
   },
   headerTitle: {
-    fontSize: 18,
-    fontWeight: "600",
-    color: COLORS.text,
+    fontSize: 20,
+    fontWeight: "700",
+    color: COLORS.primary,
   },
   backButton: {
     padding: 5,
@@ -77,7 +77,7 @@ export const styles = StyleSheet.create({
   typeButtonTextActive: {
     color: COLORS.white,
   },
-  amountContainer: {
+  jurosContainer: {
     flexDirection: "row",
     alignItems: "center",
     borderBottomWidth: 1,
@@ -91,13 +91,31 @@ export const styles = StyleSheet.create({
     color: COLORS.text,
     marginRight: 8,
   },
-  amountInput: {
+  jurosInput: {
     flex: 1,
     fontSize: 36,
     fontWeight: "bold",
     color: COLORS.text,
   },
-  inputContainer: {
+  inputContainerName: {
+    flex: 2,
+    flexDirection: "row",
+    alignItems: "center",
+    borderWidth: 1,
+    borderColor: COLORS.border,
+    borderRadius: 12,
+    padding: 4,
+    marginBottom: 20,
+    backgroundColor: COLORS.white,
+  },
+  picker: {
+    flex: 1,
+    color: COLORS.text,
+    fontSize: 16,
+    paddingVertical: 12,
+  },
+  inputContainerMeses: {
+    flex: 1,
     flexDirection: "row",
     alignItems: "center",
     borderWidth: 1,

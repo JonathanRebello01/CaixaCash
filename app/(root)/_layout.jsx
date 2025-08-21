@@ -15,11 +15,12 @@ export default function Layout() {
       screenOptions={{
         headerShown: false,
       }}
+
     >
       <Tabs.Screen
-        name="HomeScreen"
+        name="ProdutosDisponiveis"
         options={{
-          title: "home",
+          title: "ProdutosDisponiveis",
           tabBarLabel: ({ focused }) => (
             <Text
               style={[
@@ -27,13 +28,13 @@ export default function Layout() {
                 { color: focused ? COLORS.expense : COLORS.primary },
               ]}
             >
-              Home
+              Simular Empréstimo
             </Text>
           ),
           tabBarIcon: ({ size, focused }) => (
             <Ionicons
               size={size}
-              name="home"
+              name="cash-outline"
               color={focused ? COLORS.expense : COLORS.primary}
             />
           ),
@@ -41,9 +42,9 @@ export default function Layout() {
       />
 
       <Tabs.Screen
-        name="ExploreScreen"
+        name="HistoricoSimulacoes"
         options={{
-          title: "explore",
+          title: "HistoricoSimulacoes",
           tabBarLabel: ({ focused }) => (
             <Text
               style={[
@@ -51,71 +52,19 @@ export default function Layout() {
                 { color: focused ? COLORS.expense : COLORS.primary },
               ]}
             >
-              Explorar
+              Histórico de simulações
             </Text>
           ),
           tabBarIcon: ({ size, focused }) => (
             <Ionicons
               size={size}
-              name="compass-sharp"
+              name="journal"
               color={focused ? COLORS.expense : COLORS.primary}
             />
           ),
         }}
       />
-
-      <Tabs.Screen
-        name="AddPostScreen"
-        options={{
-          title: "addpost",
-          tabBarLabel: ({ focused }) => (
-            <Text
-              style={[
-                styles.textNavBar,
-                { color: focused ? COLORS.expense : COLORS.primary },
-              ]}
-            >
-              Novo Post
-            </Text>
-          ),
-
-          tabBarIcon: ({ size, focused }) => (
-            <Ionicons
-              size={size}
-              name="add"
-              color={focused ? COLORS.expense : COLORS.primary}
-            />
-          ),
-        }}
-      />
-
-      <Tabs.Screen
-        name="ProfileScreen"
-        options={{
-          title: "profile",
-          tabBarLabel: ({ focused }) => (
-            <Text
-              style={[
-                styles.textNavBar,
-                { color: focused ? COLORS.expense : COLORS.primary },
-              ]}
-            >
-              Perfil
-            </Text>
-          ),
-          tabBarIcon: ({ size, focused }) => (
-            <Ionicons
-              size={size}
-              name="person"
-              color={focused ? COLORS.expense : COLORS.primary}
-            />
-          ),
-        }}
-      />
-
       <FlashMessage position="bottom" />
-
-      
     </Tabs>
     
   );

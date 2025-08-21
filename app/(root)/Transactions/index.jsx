@@ -1,111 +1,134 @@
-import { useRouter } from "expo-router";
-import { Alert, FlatList, Image, RefreshControl, Text, TouchableOpacity, View } from "react-native";
-import { useEffect, useState } from "react";
+// import { useRouter } from "expo-router";
+// import { Alert, FlatList, Image, RefreshControl, TouchableOpacity, View, Text } from "react-native";
+// import { useEffect, useState } from "react";
 
-import { useTransactions } from "../../../src/hooks/useTransactions copy";
-import PageLoader from "../../../src/components/PageLoader";
-import { styles } from "../../../src/styles/home.styles.js";
-import { Ionicons } from "@expo/vector-icons";
-import { BalanceCard } from "../../../src/components/BalanceCard";
-import { TransactionItem } from "../../../src/components/TransactionItem";
-import NoTransactionsFound from "../../../src/components/NoTransactionsFound";
-import { COLORS } from "../../../src/styles/COLORS";
+// import { useEmprestimos } from "../../../src/hooks/useEmprestimos copy";
+// import PageLoader from "../../../src/components/PageLoader";
+// import { styles } from "../../../src/styles/home.styles.js";
+// import { Ionicons } from "@expo/vector-icons";
+// import { CompareCard } from "../../../src/components/CompareCard";
+// import { TransactionItem } from "../../../src/components/EmprestimoItem.jsx";
+// // import NoTransactionsFound from "../../../src/components/SemEmprestimos.jsx";
+// import { COLORS } from "../../../src/styles/COLORS";
 
-// import { router } from "expo-router";
+// import { ConfirmDialog } from "../../../src/components/ConfirmDialog";
 
-
-export default function Page() {
-  const router = useRouter();
-  const [refreshing, setRefreshing] = useState(false);
-
-  const { transactions, summary, isLoading, loadData, deleteTransaction } = useTransactions(
-    
-  );
-
-  const onRefresh = async () => {
-    setRefreshing(true);
-    await loadData();
-    setRefreshing(false);
-  };
-
-  useEffect(() => {
-    loadData();
-  }, [loadData]);
-
-  const handleDelete = (id) => {
-    Alert.alert("Delete Transaction", "Are you sure you want to delete this transaction?", [
-      { text: "Cancel", style: "cancel" },
-      { text: "Delete", style: "destructive", onPress: () => deleteTransaction(id) },
-    ]);
-  };
+// // import { router } from "expo-router";
 
 
-  const handleSignOut = () => {
-    Alert.alert("Logout", "Are you sure you want to logout?", [
-      { text: "Cancel", style: "cancel" },
-      {
-        text: "Logout",
-        style: "destructive",
-        onPress: () => {
-          router.replace('/(auth)/sign-in') 
-        },
-      },
-    ]);
-  };
+// export default function Page() {
+//   const router = useRouter();
+//   const [refreshing, setRefreshing] = useState(false);
   
-  if (isLoading && !refreshing) return <PageLoader />;
+// const [showModal, setShowModal] = useState(false);
+// const [selectedId, setSelectedId] = useState(null);
 
-  return (
-    <View style={styles.container}>
-      <View style={styles.content}>
-        {/* HEADER */}
-        <View style={styles.header}>
-          {/* LEFT */}
-          <View style={styles.headerLeft}>
-            <Image
-              source={require("../../../assets/images/images/logo.png")}
-              style={styles.headerLogo}
-              resizeMode="contain"
-            />
-            <View style={styles.welcomeContainer}>
-              <Text style={styles.welcomeText}>Welcome, User Name</Text>
-              <Text style={styles.usernameText}>
-                "user.email@provider.com"
-              </Text>
-            </View>
-          </View>
-          {/* RIGHT */}
-          <View style={styles.headerRight}>
-            <TouchableOpacity style={styles.addButton} onPress={() => router.push("/Transactions/create")}>
-              <Ionicons name="add" size={20} color="#FFF" />
-              <Text style={styles.addButtonText}>Add</Text>
-            </TouchableOpacity>
+// const handleDelete = (id) => {
+//   setSelectedId(id);
+//   setShowModal(true);
+// };
 
-            <TouchableOpacity style={styles.logoutButton} onPress={handleSignOut}>
-                <Ionicons name="log-out-outline" size={22} color={COLORS.text} />
-            </TouchableOpacity>
+// const confirmDelete = () => {
+//   deleteTransaction(selectedId);
+//   setShowModal(false);
+// };
 
-          </View>
-        </View>
 
-        <BalanceCard summary={summary} />
+//   const { transactions, summary, isLoading, loadData, deleteTransaction } = useEmprestimos(
+    
+//   );
 
-        <View style={styles.transactionsHeaderContainer}>
-          <Text style={styles.sectionTitle}>Recent Transactions</Text>
-        </View>
-      </View>
+//   const onRefresh = async () => {
+//     setRefreshing(true);
+//     await loadData();
+//     setRefreshing(false);
+//   };
 
-      {/* FlatList is a performant way to render long lists in React Native. */}
-      {/* it renders items lazily — only those on the screen. */}
-      <FlatList
-        style={styles.transactionsList}
-        contentContainerStyle={styles.transactionsListContent}
-        data={transactions}
-        renderItem={({ item }) => <TransactionItem item={item} onDelete={handleDelete} />}
-        ListEmptyComponent={<NoTransactionsFound />}
-        showsVerticalScrollIndicator={false}
-        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
-      />
-    </View>
-  );
-}
+//   useEffect(() => {
+//     loadData();
+//   }, [loadData]);
+
+ 
+
+
+//   const handleSignOut = () => {
+//     Alert.alert("Logout", "Are you sure you want to logout?", [
+//       { text: "Cancel", style: "cancel" },
+//       {
+//         text: "Logout",
+//         style: "destructive",
+//         onPress: () => {
+//           router.replace('/(auth)/sign-in') 
+//         },
+//       },
+//     ]);
+//   };
+  
+//   if (isLoading && !refreshing) return <PageLoader />;
+
+//   return (
+//     <View style={styles.container}>
+//       <View style={styles.content}>
+//         {/* HEADER */}
+//         <View style={styles.header}>
+//           {/* LEFT */}
+//           <View style={styles.headerLeft}>
+//             <Image
+//               source={require("../../../assets/images/images/logo.png")}
+//               style={styles.headerLogo}
+//               resizeMode="contain"
+//             />
+//             <View style={styles.welcomeContainer}>
+//               <Text style={styles.welcomeText}>Welcome, User Name</Text>
+//               <Text style={styles.usernameText}>
+//                 "user.email@provider.com"
+//               </Text>
+//             </View>
+//           </View>
+//           {/* RIGHT */}
+//           <View style={styles.headerRight}>
+//             <TouchableOpacity style={styles.addButton} onPress={() => router.push("/Transactions/create")}>
+//               <Ionicons name="add" size={20} color="#FFF" />
+//               <Text style={styles.addButtonText}>Add</Text>
+//             </TouchableOpacity>
+
+//             <TouchableOpacity style={styles.logoutButton} onPress={handleSignOut}>
+//                 <Ionicons name="log-out-outline" size={22} color={COLORS.text} />
+//             </TouchableOpacity>
+
+//           </View>
+//         </View>
+
+//         <CompareCard summary={summary} />
+
+//         <View style={styles.transactionsHeaderContainer}>
+//           <Text style={styles.sectionTitle}>Recent Transactions</Text>
+//         </View>
+//       </View>
+
+//       {/* FlatList is a performant way to render long lists in React Native. */}
+//       {/* it renders items lazily — only those on the screen. */}
+      
+//       <ConfirmDialog
+//         open={showModal}
+//         onOpenChange={setShowModal}
+//         title="Excluir transação"
+//         message="Tem certeza que deseja excluir esta transação?"
+//         onConfirm={() => {
+//           deleteTransaction(selectedId)
+//           setShowModal(false)
+//         }}
+//       />
+
+//       <FlatList
+//         style={styles.transactionsList}
+//         contentContainerStyle={styles.transactionsListContent}
+//         data={transactions}
+//         renderItem={({ item }) => <TransactionItem item={item} onDelete={handleDelete} />}
+//         // ListEmptyComponent={<NoTransactionsFound />}
+//         showsVerticalScrollIndicator={false}
+//         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
+//       />
+//     </View>
+//   );
+// }

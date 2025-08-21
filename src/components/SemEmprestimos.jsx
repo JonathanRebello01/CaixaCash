@@ -4,7 +4,7 @@ import { styles } from "../styles/home.styles";
 import { COLORS } from "../styles/COLORS"; 
 import { useRouter } from "expo-router";
 
-const NoTransactionsFound = () => {
+const SemEmprestimos = () => {
   const router = useRouter();
 
   return (
@@ -15,15 +15,15 @@ const NoTransactionsFound = () => {
         color={COLORS.textLight}
         style={styles.emptyStateIcon}
       />
-      <Text style={styles.emptyStateTitle}>No transactions yet</Text>
+      <Text style={styles.emptyStateTitle}>Voçe não tem empréstimos cadastrados</Text>
       <Text style={styles.emptyStateText}>
-        Start tracking your finances by adding your first transaction
+        Cadastre novos produtos de empréstimo
       </Text>
-      <TouchableOpacity style={styles.emptyStateButton} onPress={() => router.push("/create")}>
+      <TouchableOpacity style={styles.emptyStateButton} onPress={() => router.push("ProdutosDisponiveis/CadastrarProduto")}>
         <Ionicons name="add-circle" size={18} color={COLORS.white} />
-        <Text style={styles.emptyStateButtonText}>Add Transaction</Text>
+        <Text style={styles.emptyStateButtonText}>Cadastrar empréstimo</Text>
       </TouchableOpacity>
     </View>
   );
 };
-export default NoTransactionsFound;
+export default SemEmprestimos;

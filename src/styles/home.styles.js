@@ -30,11 +30,13 @@ export const styles = StyleSheet.create({
   },
   welcomeContainer: {
     flex: 1,
+    marginStart: 10
   },
   welcomeText: {
     fontSize: 14,
     color: COLORS.textLight,
     marginBottom: 2,
+    marginStart: 0
   },
   usernameText: {
     fontSize: 16,
@@ -131,7 +133,7 @@ export const styles = StyleSheet.create({
     color: COLORS.text,
     marginBottom: 15,
   },
-  transactionCard: {
+  emprestimoCard: {
     backgroundColor: COLORS.card,
     borderRadius: 12,
     marginBottom: 10,
@@ -146,7 +148,7 @@ export const styles = StyleSheet.create({
     shadowRadius: 2,
     elevation: 2,
   },
-  transactionContent: {
+  emprestimoContent: {
     flex: 1,
     flexDirection: "row",
     padding: 15,
@@ -161,28 +163,28 @@ export const styles = StyleSheet.create({
     alignItems: "center",
     marginRight: 12,
   },
-  transactionLeft: {
+  emprestimoLeft: {
     flex: 1,
   },
-  transactionTitle: {
+  emprestimoTitle: {
     fontSize: 16,
     fontWeight: "500",
     color: COLORS.text,
     marginBottom: 4,
   },
-  transactionCategory: {
+  emprestimoCategory: {
     fontSize: 14,
     color: COLORS.textLight,
   },
-  transactionRight: {
+  emprestimoRight: {
     alignItems: "flex-end",
   },
-  transactionAmount: {
+  emprestimoAmount: {
     fontSize: 16,
     fontWeight: "600",
     marginBottom: 4,
   },
-  transactionDate: {
+  emprestimoDate: {
     fontSize: 12,
     color: COLORS.textLight,
   },
@@ -191,7 +193,7 @@ export const styles = StyleSheet.create({
     borderLeftWidth: 1,
     borderLeftColor: COLORS.border,
   },
-  transactionsContainer: {
+  emprestimosContainer: {
     marginBottom: 20,
   },
   loadingContainer: {
@@ -247,18 +249,18 @@ export const styles = StyleSheet.create({
     fontWeight: "600",
     marginLeft: 6,
   },
-  transactionsHeaderContainer: {
+  emprestimosHeaderContainer: {
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
     marginBottom: 10,
     paddingBottom: 5,
   },
-  transactionsList: {
+  emprestimosList: {
     flex: 1,
     marginHorizontal: 20,
   },
-  transactionsListContent: {
+  emprestimosListContent: {
     paddingBottom: 20,
   },
 });

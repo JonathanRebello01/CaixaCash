@@ -1,91 +1,83 @@
 {
   "transactions": [
     {
-      "id": "1",
-      "userId": "123",
-      "title": "Salário",
-      "amount": 5000,
-      "type": "income",
-      "date": "2025-08-01"
-    },
-    {
-      "id": "2",
-      "userId": "123",
-      "title": "Supermercado",
-      "amount": -300,
-      "type": "expense",
-      "date": "2025-08-03"
-    },
-    {
-      "id": "3",
-      "userId": "123",
-      "title": "Freelance - App Mobile",
-      "amount": 1200,
-      "type": "income",
-      "date": "2025-08-05"
-    },
-    {
-      "id": "4",
-      "userId": "123",
-      "title": "Conta de Luz",
-      "amount": -180,
-      "type": "expense",
-      "date": "2025-08-06"
-    },
-    {
-      "id": "5",
-      "userId": "123",
-      "title": "Netflix",
-      "amount": -39.9,
-      "type": "expense",
-      "date": "2025-08-07"
-    },
-    {
-      "id": "6",
-      "userId": "123",
-      "title": "Venda de notebook usado",
-      "amount": 850,
-      "type": "income",
-      "date": "2025-08-08"
-    },
-    {
-      "id": "7",
-      "userId": "123",
-      "title": "Almoço com amigos",
-      "amount": -75,
-      "type": "expense",
-      "date": "2025-08-10"
-    },
-    {
-      "id": "8",
-      "userId": "123",
-      "title": "Investimento em ações",
-      "amount": -1000,
-      "type": "expense",
-      "date": "2025-08-12"
-    },
-    {
-      "id": "9",
-      "userId": "123",
-      "title": "Reembolso transporte",
-      "amount": 150,
-      "type": "income",
-      "date": "2025-08-13"
-    },
-    {
-      "id": "10",
-      "userId": "123",
-      "title": "Farmácia",
-      "amount": -90,
-      "type": "expense",
-      "date": "2025-08-14"
-    },
-    {
       "id": "f3ba",
       "user_id": "123",
       "title": "DFADFASFD",
       "amount": -10000,
       "category": "Food & Drinks"
+    }
+  ],
+  "produtos-emprestimo": [
+    {
+      "id": "0b58",
+      "user_id": "USER-ID",
+      "title": "Meu produto de empréstimo",
+      "juros": "10.00",
+      "category": "PRICE"
+    },
+    {
+      "id": "825b",
+      "user_id": "USER-ID",
+      "title": "Meu produto de empréstimo",
+      "juros": "10.00",
+      "category": "PRICE"
+    },
+    {
+      "id": "cb2d",
+      "user_id": "USER-ID",
+      "title": "Meu produto de empréstimo",
+      "juros": "10.00",
+      "category": "PRICE"
+    },
+    {
+      "id": "50f0",
+      "user_id": "USER-ID",
+      "title": "fdg",
+      "juros": "5",
+      "category": "PRICE"
+    },
+    {
+      "id": "ea95",
+      "user_id": "USER-ID",
+      "title": "asdasd",
+      "juros": "41.0",
+      "category": "PRICE"
+    },
+    {
+      "id": "b520",
+      "user_id": "USER-ID",
+      "title": "sadas",
+      "juros": "15.50",
+      "category": "SAC"
+    },
+    {
+      "id": "6949",
+      "user_id": "USER-ID",
+      "title": "testeeee",
+      "juros": "1",
+      "category": "SAC"
+    },
+    {
+      "id": "30e6",
+      "user_id": "USER-ID",
+      "title": "tygd",
+      "juros": 5,
+      "category": "SAC"
+    },
+    {
+      "id": "b336",
+      "user_id": "USER-ID",
+      "title": "aaa",
+      "juros": 1515,
+      "category": "PRICE"
+    },
+    {
+      "id": "69cf",
+      "user_id": "USER-ID",
+      "title": "kkkkkkkkkkkkkk",
+      "juros": 1000000,
+      "category": "SAC"
     }
   ],
   "summary": [

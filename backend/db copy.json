@@ -1,0 +1,20 @@
+{
+  "transactions": [
+    {
+      "id": "f3ba",
+      "user_id": "123",
+      "title": "DFADFASFD",
+      "amount": -10000,
+      "category": "Food & Drinks"
+    }
+  ],
+  "summary": [
+    {
+      "userId": "123",
+      "balance": 4700,
+      "income": 5000,
+      "expenses": 300,
+      "id": "4842"
+    }
+  ]
+}
