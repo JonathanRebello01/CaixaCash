@@ -7,6 +7,13 @@ export const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: COLORS.background,
   },
+  dir:{
+    flexDirection:"column",
+    justifyContent: "center",
+    border: 5,
+    borderColor:"bla",
+    alignItems:"center"
+  },  
   content: {
     padding: 20,
     paddingBottom: 0,
@@ -133,27 +140,8 @@ export const styles = StyleSheet.create({
     color: COLORS.text,
     marginBottom: 15,
   },
-  emprestimoCard: {
-    backgroundColor: COLORS.card,
-    borderRadius: 12,
-    marginBottom: 10,
-    flexDirection: "row",
-    alignItems: "center",
-    shadowColor: COLORS.shadow,
-    shadowOffset: {
-      width: 0,
-      height: 1,
-    },
-    shadowOpacity: 0.1,
-    shadowRadius: 2,
-    elevation: 2,
-  },
-  emprestimoContent: {
-    flex: 1,
-    flexDirection: "row",
-    padding: 15,
-    alignItems: "center",
-  },
+  
+
   categoryIconContainer: {
     width: 40,
     height: 40,
@@ -167,22 +155,28 @@ export const styles = StyleSheet.create({
     flex: 1,
   },
   emprestimoTitle: {
-    fontSize: 16,
-    fontWeight: "500",
+    fontSize: 18, // antes 16
+    fontWeight: "600",
     color: COLORS.text,
-    marginBottom: 4,
+    marginBottom: 6,
   },
   emprestimoCategory: {
-    fontSize: 14,
+    fontSize: 16, // antes 14
     color: COLORS.textLight,
   },
-  emprestimoRight: {
-    alignItems: "flex-end",
+  emprestimoPrazo: {
+    fontSize: 16, // antes 14
+    color: COLORS.textSecondary,
+    marginTop: 6,
   },
   emprestimoAmount: {
-    fontSize: 16,
-    fontWeight: "600",
-    marginBottom: 4,
+    fontSize: 18, // antes 16
+    fontWeight: "700",
+    marginTop: 8,
+  },
+
+  emprestimoRight: {
+    alignItems: "flex-end",
   },
   emprestimoDate: {
     fontSize: 12,
@@ -256,10 +250,60 @@ export const styles = StyleSheet.create({
     marginBottom: 10,
     paddingBottom: 5,
   },
+  lista: {
+    flex:1,
+    flexDirection: "column",
+    justifyContent: "space-between",
+    alignItems: "center",
+    marginBottom: 10,
+    paddingBottom: 5,
+  },
   emprestimosList: {
     flex: 1,
-    marginHorizontal: 20,
+    width: "100%" 
   },
+  
+simularButton: {
+  marginTop: 8,
+  alignItems: "center",
+  justifyContent: "center",
+  backgroundColor: COLORS.primary,
+  paddingVertical: 6,
+  paddingHorizontal: 12,
+  borderRadius: 6,
+  width: 120,
+  alignSelf: "flex-start",
+},
+
+simularButtonText: {
+  color: "#fff",
+
+  fontWeight: "bold",
+  fontSize: 15, // antes 14
+},
+
+emprestimoCard: {
+  backgroundColor: COLORS.card,
+  borderRadius: 16,
+  marginBottom: 12,
+  marginHorizontal: 10,
+  marginVertical: 5,
+  flexDirection: "row",
+  alignItems: "center",
+  shadowColor: COLORS.shadow,
+  shadowOffset: { width: 0, height: 2 },
+  shadowOpacity: 0.12,
+  shadowRadius: 4,
+  elevation: 3,
+  height: 140,
+},
+emprestimoContent: {
+  flex: 1,
+  flexDirection: "row",
+  padding: 20, // aumentado
+  alignItems: "center",
+},
+
   emprestimosListContent: {
     paddingBottom: 20,
   },

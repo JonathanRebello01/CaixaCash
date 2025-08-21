@@ -1,7 +1,7 @@
 import { View, Text } from "react-native";
 import { styles } from "../styles/home.styles";
 import { COLORS } from "../styles/COLORS";
-export const CompareCard = ({ summary }) => {
+export const SimuleCard = ({ summary }) => {
   return (
     <View style={styles.balanceCard}>
       <Text style={styles.balanceTitle}>Total Balance</Text>

@@ -6,7 +6,7 @@
 // import PageLoader from "../../../src/components/PageLoader.jsx";
 // import { styles } from "../../../src/styles/home.styles.js";
 // import { Ionicons } from "@expo/vector-icons";
-// import { CompareCard } from "../../../src/components/CompareCard.jsx";
+// import { SimuleCard } from "../../../src/components/SimuleCard.jsx";
 // import { TransactionItem } from "../../../src/components/EmprestimoItem.jsx";
 // // import NoTransactionsFound from "../../../src/components/SemEmprestimos.jsx";
 // import { COLORS } from "../../../src/styles/COLORS.js";

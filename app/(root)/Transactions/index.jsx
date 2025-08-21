@@ -6,7 +6,7 @@
 // import PageLoader from "../../../src/components/PageLoader";
 // import { styles } from "../../../src/styles/home.styles.js";
 // import { Ionicons } from "@expo/vector-icons";
-// import { CompareCard } from "../../../src/components/CompareCard";
+// import { SimuleCard } from "../../../src/components/SimuleCard";
 // import { TransactionItem } from "../../../src/components/EmprestimoItem.jsx";
 // // import NoTransactionsFound from "../../../src/components/SemEmprestimos.jsx";
 // import { COLORS } from "../../../src/styles/COLORS";
@@ -99,7 +99,7 @@
 //           </View>
 //         </View>
 
-//         <CompareCard summary={summary} />
+//         <SimuleCard summary={summary} />
 
 //         <View style={styles.transactionsHeaderContainer}>
 //           <Text style={styles.sectionTitle}>Recent Transactions</Text>

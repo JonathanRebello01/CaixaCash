@@ -28,7 +28,7 @@ const CadastrarProduto = () => {
   const [juros, setJuros] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("");
   const [isLoading, setIsLoading] = useState(false);
-  const [prazo, setPrazo] = useState()
+  const [prazo, setPrazo] = useState(10)
 
 
   function showToast(message, type = 'success') {
@@ -54,7 +54,7 @@ const CadastrarProduto = () => {
 
     try {
       
-      const response = await fetch(`http://localhost:5001/produtos-emprestimo`, {
+      const response = await fetch(`http://localhost:5001/produtos`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -64,6 +64,7 @@ const CadastrarProduto = () => {
           title,
           juros: parseFloat(juros),
           category: selectedCategory,
+          prazo: parseInt(prazo)
         }),
       });
 

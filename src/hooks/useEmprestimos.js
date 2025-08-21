@@ -14,7 +14,8 @@ export const useEmprestimos = () => {
 
   const fetchEmprestimos = useCallback(async () => {
     try {
-      const response = await fetch(`${API_URL}/produtos-emprestimo?userId=`);
+      const USERID='USER-ID'
+      const response = await fetch(`${API_URL}/produtos?userId=${USERID}`);
       const data = await response.json();
       setEmprestimos(data);
     } catch (error) {
@@ -48,7 +49,7 @@ export const useEmprestimos = () => {
 
   const deleteEmprestimo = async (id) => {
     try {
-      const response = await fetch(`${API_URL}/produtos-emprestimo/${id}`, {
+      const response = await fetch(`${API_URL}/produtos/${id}`, {
         method: "DELETE",
       });
       if (!response.ok) throw new Error("Falha ao excluir transação");

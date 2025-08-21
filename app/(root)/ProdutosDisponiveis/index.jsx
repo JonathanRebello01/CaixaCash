@@ -6,7 +6,7 @@ import { useEmprestimos } from "../../../src/hooks/useEmprestimos";
 import PageLoader from "../../../src/components/PageLoader.jsx";
 import { styles } from "../../../src/styles/home.styles.js";
 import { Ionicons } from "@expo/vector-icons";
-import { CompareCard } from "../../../src/components/CompareCard.jsx";
+import { SimuleCard } from "../../../src/components/SimuleCard.jsx";
 import { EmprestimoItem } from "../../../src/components/EmprestimoItem.jsx";
 import SemEmprestimos from "../../../src/components/SemEmprestimos.jsx";
 import { COLORS } from "../../../src/styles/COLORS.js";
@@ -87,26 +87,30 @@ useFocusEffect(
 
         
 
-        <CompareCard summary={summary} />
+        <SimuleCard summary={summary} />
 
 
 
 
         <View style={styles.emprestimosHeaderContainer}>
-          <Text style={styles.sectionTitle}>Simule aqui</Text>
+          <Text style={styles.sectionTitle}>Seus produtos cadastrados:</Text>
         </View>
       </View>
 
-      <FlatList
-        style={styles.emprestimosList}
-        contentContainerStyle={styles.emprestimosListContent}
-        data={emprestimos}
-        renderItem={({ item }) => <EmprestimoItem item={item} onDelete={handleDelete} />}
-        ListEmptyComponent={<SemEmprestimos />}
-        showsVerticalScrollIndicator={false}
-        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
-      />
 
+      <View style={styles.lista}>
+        <FlatList
+          style={styles.emprestimosList}
+          contentContainerStyle={styles.emprestimosListContent}
+          data={emprestimos}
+          numColumns={2}
+          renderItem={({ item }) => <EmprestimoItem item={item} onDelete={handleDelete} />}
+          ListEmptyComponent={<SemEmprestimos />}
+          showsVerticalScrollIndicator={false}
+          refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
+        />
+      </View>
+ 
       <ConfirmDialog
         open={showModal}
         onOpenChange={setShowModal}
