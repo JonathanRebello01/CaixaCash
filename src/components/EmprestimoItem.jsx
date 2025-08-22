@@ -31,7 +31,7 @@ export const EmprestimoItem = ({ item, onDelete, onSimular }) => {
               style={styles.simularButton}
               onPress={() => onSimular(item)}
             >
-              <Text style={styles.simularButtonText}>Simular</Text>
+              <Text style={styles.simularButtonText}>Simular com juros</Text>
             </TouchableOpacity>
             <Text style={[styles.emprestimoAmount, { color: COLORS.income }]}>
               Juros: {parseFloat(item.juros).toFixed(2)}%

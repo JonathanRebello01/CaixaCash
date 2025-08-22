@@ -13,6 +13,7 @@ import { COLORS } from "../../../src/styles/COLORS.js";
 
 import { ConfirmDialog } from "../../../src/components/ConfirmDialog.jsx";
 import FlashMessage from "react-native-flash-message";
+import { ScrollView } from "react-native-web";
 
 
 
@@ -52,7 +53,7 @@ useFocusEffect(
 
   
   return (
-    <View style={styles.container}>
+    <ScrollView showsVerticalScrollIndicator={false} style={styles.container}>
       <View style={styles.content}>
      
         {/* HEADER */}
@@ -101,7 +102,6 @@ useFocusEffect(
       <View style={styles.lista}>
         <FlatList
           style={styles.emprestimosList}
-          contentContainerStyle={styles.emprestimosListContent}
           data={emprestimos}
           numColumns={2}
           renderItem={({ item }) => <EmprestimoItem item={item} onDelete={handleDelete} />}
@@ -135,6 +135,6 @@ useFocusEffect(
 
       <FlashMessage position="bottom" />
 
-    </View>
+    </ScrollView>
   );
 }

@@ -252,9 +252,6 @@ export const styles = StyleSheet.create({
   },
   lista: {
     flex:1,
-    flexDirection: "column",
-    justifyContent: "space-between",
-    alignItems: "center",
     marginBottom: 10,
     paddingBottom: 5,
   },
@@ -269,7 +266,7 @@ simularButton: {
   justifyContent: "center",
   backgroundColor: COLORS.primary,
   paddingVertical: 6,
-  paddingHorizontal: 12,
+  paddingHorizontal: 14,
   borderRadius: 6,
   width: 120,
   alignSelf: "flex-start",
@@ -279,10 +276,12 @@ simularButtonText: {
   color: "#fff",
 
   fontWeight: "bold",
-  fontSize: 15, // antes 14
+  textAlign: "center",
+  fontSize: 16, // antes 14
 },
 
 emprestimoCard: {
+  flex: 1,
   backgroundColor: COLORS.card,
   borderRadius: 16,
   marginBottom: 12,
@@ -304,7 +303,182 @@ emprestimoContent: {
   alignItems: "center",
 },
 
-  emprestimosListContent: {
-    paddingBottom: 20,
+input: {
+  backgroundColor: "#F5F5F5",
+  borderRadius: 10,
+  paddingVertical: 10,
+  paddingHorizontal: 14,
+  fontSize: 16,
+  color: COLORS.text,
+  marginBottom: 12,
+  borderWidth: 1,
+  borderColor: COLORS.border,
+},
+simuleCard: {
+  backgroundColor: COLORS.card,
+  borderRadius: 16,
+  padding: 20,
+  marginBottom: 20,
+  shadowColor: COLORS.shadow,
+  shadowOffset: { width: 0, height: 2 },
+  shadowOpacity: 0.1,
+  shadowRadius: 3,
+  elevation: 3,
+},
+ valorInputContainer: {
+    flexDirection: "row",
+    alignItems: "center",
+    borderBottomWidth: 1,
+    borderBottomColor: COLORS.border,
+    paddingBottom: 0,
+    marginBottom: 8,
   },
+  currencySymbol: {
+    fontSize: 32,
+    color: COLORS.income,
+    fontWeight: "bold",
+  },
+  valorInpt: {
+    flex: 1,
+    color: COLORS.income,
+    fontSize: 36,
+    fontWeight: "bold",
+  },
+
+simuleTitle: {
+  fontSize: 20,
+  fontWeight: "600",
+  color: COLORS.text,
+  marginBottom: 16,
+},
+
+inputRow: {
+  flexDirection: "row",
+  alignItems: "center",
+  marginBottom: 16,
+},
+
+valorContainer: {
+  flex: 2,
+  marginRight: 8,
+},
+
+valorInput: {
+  fontSize: 18,
+  color: COLORS.text,
+  borderBottomWidth: 1,
+  borderBottomColor: "rgba(0,0,0,0.2)",
+  paddingVertical: 8,
+},
+
+divider: {
+  width: 1,
+  backgroundColor: "rgba(0,0,0,0.1)",
+  marginHorizontal: 8,
+},
+
+// pickerContainer: {
+//   flex: 1,
+//   justifyContent: "center",
+//   borderBottomWidth: 1,
+//   borderBottomColor: "rgba(0,0,0,0.2)",
+// },
+
+// picker: {
+//   height: 40,
+//   color: COLORS.text,
+//   fontSize: 16,
+// },
+pickerContainer: {
+  flex: 1,
+  backgroundColor: "#F9F9F9",
+  borderRadius: 12,
+  borderWidth: 1,
+  borderColor: "rgba(0,0,0,0.1)",
+  overflow: "hidden",
+},
+
+picker: {
+  height: 48,
+  paddingHorizontal: 10,
+  fontSize: 16,
+  color: COLORS.text,
+},
+
+helperText: {
+  fontSize: 14,
+  color: COLORS.textLight,
+  marginBottom: 12,
+},
+
+quickValues: {
+  flexDirection: "row",
+  justifyContent: "space-around",
+  gap: 8,
+  marginBottom: 16,
+},
+
+chip: {
+  backgroundColor: "#F2F2F2",
+  paddingVertical: 6,
+  paddingHorizontal: 12,
+  borderRadius: 20,
+  borderWidth: 1,
+  borderColor: "rgba(0,0,0,0.1)",
+},
+
+chipText: {
+  fontSize: 14,
+  fontWeight: "500",
+  color: COLORS.text,
+},
+
+previewBox: {
+  marginTop: 16,
+  backgroundColor: "#F9F9F9",
+  padding: 12,
+  borderRadius: 12,
+  borderWidth: 1,
+  borderColor: "rgba(0,0,0,0.05)",
+},
+
+previewText: {
+  fontSize: 14,
+  color: COLORS.textLight,
+  marginBottom: 4,
+},
+
+previewHighlight: {
+  fontSize: 16,
+  fontWeight: "600",
+  color: COLORS.primary,
+},
+
+clearButton: {
+  position: "absolute",
+  bottom: 18,
+  right: 18,
+  flexDirection: "row",
+  alignItems: "center",
+  justifyContent: "center",
+  backgroundColor: "#FF4C4C",   // vermelho mais chamativo
+  paddingVertical: 10,
+  paddingHorizontal: 18,
+  borderRadius: 25,
+  width: 120,
+  shadowColor: "#000",
+  shadowOffset: { width: 0, height: 2 },
+  shadowOpacity: 0.1,
+  shadowRadius: 4,
+  elevation: 4,
+},
+
+clearButtonText: {
+  fontSize: 15,
+  fontWeight: "bold",
+  color: "#fff",
+  marginLeft: 6,
+},
+
+
 });

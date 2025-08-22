@@ -1,26 +1,117 @@
-import { View, Text } from "react-native";
+// SimuleCard.js
+import React from "react";
+import { View, Text, TextInput, TouchableOpacity } from "react-native";
+import { Picker } from "@react-native-picker/picker";
 import { styles } from "../styles/home.styles";
 import { COLORS } from "../styles/COLORS";
-export const SimuleCard = ({ summary }) => {
+import { Ionicons } from "@expo/vector-icons";
+
+export const SimuleCard = ({ onSimular }) => {
+  const [valor, setValor] = React.useState("");
+  const [meses, setMeses] = React.useState("10");
+  const parcela = valor && meses ? (parseFloat(valor) / meses).toFixed(2) : null;
+
+
+  
   return (
-    <View style={styles.balanceCard}>
-      <Text style={styles.balanceTitle}>Total Balance</Text>
-      <Text style={styles.balanceAmount}>${parseFloat(summary.balance).toFixed(2)}</Text>
-      <View style={styles.balanceStats}>
-        <View style={styles.balanceStatItem}>
-          <Text style={styles.balanceStatLabel}>Income</Text>
-          <Text style={[styles.balanceStatAmount, { color: COLORS.income }]}>
-            +${parseFloat(summary.income).toFixed(2)}
-          </Text>
+    <View style={styles.simuleCard}>
+      <Text style={styles.simuleTitle}>Dados para a simulação</Text>
+         <Text style={styles.helperText}>
+          Informe o valor e o prazo em meses para simular seu empréstimo.
+        </Text>
+      
+
+      <View style={styles.inputRow}>
+
+        {/* Input de Valor */}
+       <View style={styles.valorInputContainer}>
+          <Text style={styles.currencySymbol}>R$:</Text>
+          <TextInput
+            style={styles.valorInpt}
+            placeholder="0,00"
+            placeholderTextColor={COLORS.income}
+            value={valor}
+            onChangeText={(text) => {
+              const numericText = text.replace(/[^0-9.]/g, '');
+          
+              const parts = numericText.split('.');
+              if (parts.length > 2) return;
+          
+              setValor(numericText);
+            }}
+              keyboardType="numeric"
+          />
         </View>
-        <View style={[styles.balanceStatItem, styles.statDivider]} />
-        <View style={styles.balanceStatItem}>
-          <Text style={styles.balanceStatLabel}>Expenses</Text>
-          <Text style={[styles.balanceStatAmount, { color: COLORS.expense }]}>
-            -${Math.abs(parseFloat(summary.expenses)).toFixed(2)}
-          </Text>
+
+        {/* Divider */}
+        <View style={styles.divider} />
+
+        {/* Picker de Meses */}
+        <View style={styles.pickerContainer}>
+          <Picker
+            selectedValue={meses}
+            onValueChange={(itemValue) => setMeses(itemValue)}
+            style={styles.picker}
+            dropdownIconColor="#666"
+          >
+            {Array.from({ length: 41 }, (_, i) => i + 10).map((m) => (
+              <Picker.Item key={m} label={`${m} meses`} value={String(m)} />
+            ))}
+          </Picker>
         </View>
       </View>
+
+
+{/* Chips de valores rápidos */}
+<View style={styles.quickValues}>
+  {["500", "1000", "5000", "10000"].map((v) => (
+    <TouchableOpacity
+      key={v}
+      onPress={() => {
+        const atual = parseInt(valor || "0");
+        const novo = atual + parseInt(v);
+        setValor(String(novo));
+      }}
+      style={styles.chip}
+    >
+      <Text style={styles.chipText}>+ R$ {parseInt(v).toLocaleString()}</Text>
+    </TouchableOpacity>
+  ))}
+</View>
+
+
+         {/* Pré-visualização */}
+      <View style={styles.previewBox}>
+        <Text style={styles.previewText}>Valor: {valor ? `R$ ${valor}` : "—"}</Text>
+        <Text style={styles.previewText}>Prazo: {meses} meses</Text>
+        {parcela && (
+          <Text style={styles.previewHighlight}>Parcela sem juros: R$ {parcela}</Text>
+        )}
+      </View>
+
+      {/* Botão Simular */}
+      {/* <TouchableOpacity
+        style={styles.simularButton}
+        onPress={() => onSimular?.({ valor, meses })}
+      >
+        <Text style={styles.simularButtonText}>Simular</Text>
+      </TouchableOpacity> */}
+
+   {/* Botão Limpar */}
+<TouchableOpacity
+  style={styles.clearButton}
+  onPress={() => {
+    setValor("");
+    setMeses(10);
+  }}
+>
+    <Ionicons name="trash-outline" size={18} color="#fff" />
+  <Text style={styles.clearButtonText}>Limpar</Text>
+</TouchableOpacity>
     </View>
   );
+
+
+ 
+
 };

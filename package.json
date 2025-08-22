@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@expo/vector-icons": "^14.1.0",
+    "@react-native-community/slider": "^5.0.1",
     "@react-native-google-signin/google-signin": "^15.0.0",
     "@react-native-picker/picker": "2.11.1",
     "@react-navigation/bottom-tabs": "^7.3.10",
@@ -38,6 +39,7 @@
     "formik": "^2.4.6",
     "formk": "^0.0.20",
     "googleapis": "^155.0.0",
+    "json-server": "^1.0.0-beta.3",
     "moment": "^2.30.1",
     "nativewind": "^4.1.23",
     "react": "19.0.0",

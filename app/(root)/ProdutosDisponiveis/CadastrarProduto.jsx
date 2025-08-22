@@ -158,7 +158,7 @@ const CadastrarProduto = () => {
           <TextInput
             style={styles.jurosInput}
             placeholder="0.00 (a.a)"
-            placeholderTextColor={COLORS.textLight}
+            placeholderTextColor={COLORS.textinLight}
             value={juros}
             onChangeText={(text) => {
               const numericText = text.replace(/[^0-9.]/g, '');

@@ -20,7 +20,7 @@ export default function Page() {
       <View style={styles.container}>
 
         <View style={styles.containerUp} >
-          <Image source={require("../../assets/images/logo2.png")} resizeMethod='contain' style={styles.illustration} />
+          <Image source={require("../../assets/images/logo.png")} resizeMethod='contain' style={styles.illustration} />
         </View>
 
         <Text style={styles.textOi}>Olá!!</Text>
