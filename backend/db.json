@@ -40,9 +40,256 @@
       "juros": 1,
       "category": "",
       "prazo": 10
+    },
+    {
+      "id": "d2d8",
+      "user_id": "USER-ID",
+      "title": "vvvvvvvvvvvvvv",
+      "juros": 0.5,
+      "category": "ANTECIPACAO",
+      "prazo": 20
     }
   ],
-  "simulacoes": [],
+  "simulacoes": [
+    {
+      "id": "752c",
+      "user_id": "USER-ID",
+      "produto": {
+        "id": "d2d8",
+        "user_id": "USER-ID",
+        "title": "vvvvvvvvvvvvvv",
+        "juros": 0.5,
+        "category": "ANTECIPACAO",
+        "prazo": 20
+      },
+      "cliente": {
+        "valorSimulacao": "10000",
+        "mesesSimulacao": "15"
+      },
+      "jurosMensal": 0.0416,
+      "simulacaoPRICE": {
+        "valorTotalComJuros": "10033.29",
+        "parcelaMensal": "668.89",
+        "memoriaCalculo": [
+          {
+            "mes": 1,
+            "parcela": "668.89",
+            "juros": "4.16",
+            "amortizacao": "664.73",
+            "saldoDevedor": "9335.27"
+          },
+          {
+            "mes": 2,
+            "parcela": "668.89",
+            "juros": "3.88",
+            "amortizacao": "665.01",
+            "saldoDevedor": "8670.27"
+          },
+          {
+            "mes": 3,
+            "parcela": "668.89",
+            "juros": "3.60",
+            "amortizacao": "665.28",
+            "saldoDevedor": "8004.98"
+          },
+          {
+            "mes": 4,
+            "parcela": "668.89",
+            "juros": "3.33",
+            "amortizacao": "665.56",
+            "saldoDevedor": "7339.43"
+          },
+          {
+            "mes": 5,
+            "parcela": "668.89",
+            "juros": "3.05",
+            "amortizacao": "665.83",
+            "saldoDevedor": "6673.59"
+          },
+          {
+            "mes": 6,
+            "parcela": "668.89",
+            "juros": "2.77",
+            "amortizacao": "666.11",
+            "saldoDevedor": "6007.48"
+          },
+          {
+            "mes": 7,
+            "parcela": "668.89",
+            "juros": "2.50",
+            "amortizacao": "666.39",
+            "saldoDevedor": "5341.09"
+          },
+          {
+            "mes": 8,
+            "parcela": "668.89",
+            "juros": "2.22",
+            "amortizacao": "666.67",
+            "saldoDevedor": "4674.43"
+          },
+          {
+            "mes": 9,
+            "parcela": "668.89",
+            "juros": "1.94",
+            "amortizacao": "666.94",
+            "saldoDevedor": "4007.48"
+          },
+          {
+            "mes": 10,
+            "parcela": "668.89",
+            "juros": "1.67",
+            "amortizacao": "667.22",
+            "saldoDevedor": "3340.26"
+          },
+          {
+            "mes": 11,
+            "parcela": "668.89",
+            "juros": "1.39",
+            "amortizacao": "667.50",
+            "saldoDevedor": "2672.77"
+          },
+          {
+            "mes": 12,
+            "parcela": "668.89",
+            "juros": "1.11",
+            "amortizacao": "667.77",
+            "saldoDevedor": "2004.99"
+          },
+          {
+            "mes": 13,
+            "parcela": "668.89",
+            "juros": "0.83",
+            "amortizacao": "668.05",
+            "saldoDevedor": "1336.94"
+          },
+          {
+            "mes": 14,
+            "parcela": "668.89",
+            "juros": "0.56",
+            "amortizacao": "668.33",
+            "saldoDevedor": "668.61"
+          },
+          {
+            "mes": 15,
+            "parcela": "668.89",
+            "juros": "0.28",
+            "amortizacao": "668.61",
+            "saldoDevedor": "-0.00"
+          }
+        ]
+      },
+      "simulacaoSAC": {
+        "valorTotalComJuros": "10033.26",
+        "memoriaCalculo": [
+          {
+            "mes": 1,
+            "parcela": "670.82",
+            "juros": "4.16",
+            "amortizacao": "666.67",
+            "saldoDevedor": "9333.33"
+          },
+          {
+            "mes": 2,
+            "parcela": "670.55",
+            "juros": "3.88",
+            "amortizacao": "666.67",
+            "saldoDevedor": "8666.67"
+          },
+          {
+            "mes": 3,
+            "parcela": "670.27",
+            "juros": "3.60",
+            "amortizacao": "666.67",
+            "saldoDevedor": "8000.00"
+          },
+          {
+            "mes": 4,
+            "parcela": "669.99",
+            "juros": "3.33",
+            "amortizacao": "666.67",
+            "saldoDevedor": "7333.33"
+          },
+          {
+            "mes": 5,
+            "parcela": "669.72",
+            "juros": "3.05",
+            "amortizacao": "666.67",
+            "saldoDevedor": "6666.67"
+          },
+          {
+            "mes": 6,
+            "parcela": "669.44",
+            "juros": "2.77",
+            "amortizacao": "666.67",
+            "saldoDevedor": "6000.00"
+          },
+          {
+            "mes": 7,
+            "parcela": "669.16",
+            "juros": "2.49",
+            "amortizacao": "666.67",
+            "saldoDevedor": "5333.33"
+          },
+          {
+            "mes": 8,
+            "parcela": "668.88",
+            "juros": "2.22",
+            "amortizacao": "666.67",
+            "saldoDevedor": "4666.67"
+          },
+          {
+            "mes": 9,
+            "parcela": "668.61",
+            "juros": "1.94",
+            "amortizacao": "666.67",
+            "saldoDevedor": "4000.00"
+          },
+          {
+            "mes": 10,
+            "parcela": "668.33",
+            "juros": "1.66",
+            "amortizacao": "666.67",
+            "saldoDevedor": "3333.33"
+          },
+          {
+            "mes": 11,
+            "parcela": "668.05",
+            "juros": "1.39",
+            "amortizacao": "666.67",
+            "saldoDevedor": "2666.67"
+          },
+          {
+            "mes": 12,
+            "parcela": "667.78",
+            "juros": "1.11",
+            "amortizacao": "666.67",
+            "saldoDevedor": "2000.00"
+          },
+          {
+            "mes": 13,
+            "parcela": "667.50",
+            "juros": "0.83",
+            "amortizacao": "666.67",
+            "saldoDevedor": "1333.33"
+          },
+          {
+            "mes": 14,
+            "parcela": "667.22",
+            "juros": "0.55",
+            "amortizacao": "666.67",
+            "saldoDevedor": "666.67"
+          },
+          {
+            "mes": 15,
+            "parcela": "666.94",
+            "juros": "0.28",
+            "amortizacao": "666.67",
+            "saldoDevedor": "0.00"
+          }
+        ]
+      }
+    }
+  ],
   "summary": [
     {
       "userId": "123",

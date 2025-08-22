@@ -6,13 +6,13 @@ import { Dimensions } from 'react-native';
 import { CATEGORIES } from "../utils/CONSTANTS";
 
 
-export const EmprestimoItem = ({ item, onDelete, onSimular }) => {
+export const EmprestimoItem = ({prazoCliente, item, onDelete, onSimular }) => {
   const category = CATEGORIES.find(cat => cat.id === item.category);
   const iconName = category?.icon || "pricetag-outline";
-    const { width, height } = Dimensions.get('window');
-
+  const { width, height } = Dimensions.get('window');
   const isSmallScreen = width < 802;
   const isMeiunScreen = width < 770
+  const disabled = prazoCliente > item.prazo
 
   return (<>
     {isSmallScreen ? (
@@ -69,10 +69,12 @@ export const EmprestimoItem = ({ item, onDelete, onSimular }) => {
 
           <View style={{ flexDirection: "column", marginEnd: 5,}}>
             <TouchableOpacity
-              style={styles.simularButton}
+              style={[styles.simularButton, , disabled ? { backgroundColor: "black" } : {}   ]}
               onPress={() => onSimular(item)}
+              
+
             >
-              <Text style={styles.simularButtonText}>Simular com juros</Text>
+              <Text style={[styles.simularButtonText, disabled ? { color: "white" } : {}   ]}>Simular Empréstimo</Text>
             </TouchableOpacity>
             
             <Text style={styles.emprestimoAmount}>

@@ -12,7 +12,7 @@ import SemEmprestimos from "../../../src/components/SemEmprestimos.jsx";
 import { COLORS } from "../../../src/styles/COLORS.js";
 
 import { ConfirmDialog } from "../../../src/components/ConfirmDialog.jsx";
-import FlashMessage from "react-native-flash-message";
+import FlashMessage, { showMessage } from "react-native-flash-message";
 import { ScrollView } from "react-native-web";
 import { useWindowDimensions } from "react-native";
 
@@ -52,9 +52,17 @@ export default function ProdutosDisponiveis() {
   };
 
   const handleSimular = (item) =>{
+    if(mesesSimulacao > item.prazo){
+      showToast("O seu prazo de pgameeto é maior do que o permitido pelo produto", "danger")
+      return 
+    }
+    if(valorSimulacao < 500){
+      showToast("Insira um valor de pelo menos 500 reais para simular", "danger")
+      return 
+    }
       const dadosProduto = item
       const dadosCliente = {
-        valorSimulacao: valorSimulacao  || 0,
+        valorSimulacao: valorSimulacao,
         mesesSimulacao: mesesSimulacao
       }
       const jurosAnual = dadosProduto.juros / 100;
@@ -259,7 +267,7 @@ useFocusEffect(
           style={styles.emprestimosList}
           data={emprestimos}
           numColumns={2}
-          renderItem={({ item }) => <EmprestimoItem item={item} onDelete={handleDelete} onSimular={handleSimular} />}
+          renderItem={({ item }) => <EmprestimoItem prazoCliente={mesesSimulacao} item={item} onDelete={handleDelete} onSimular={handleSimular} />}
           ListEmptyComponent={<SemEmprestimos />}
           showsVerticalScrollIndicator={false}
           refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
