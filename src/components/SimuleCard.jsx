@@ -1,16 +1,24 @@
 // SimuleCard.js
-import React from "react";
+import React, { useEffect } from "react";
 import { View, Text, TextInput, TouchableOpacity } from "react-native";
 import { Picker } from "@react-native-picker/picker";
 import { styles } from "../styles/home.styles";
 import { COLORS } from "../styles/COLORS";
 import { Ionicons } from "@expo/vector-icons";
 
-export const SimuleCard = ({ onSimular }) => {
+export const SimuleCard = ({onChangeValor, onChangeMeses}) => {
   const [valor, setValor] = React.useState("");
   const [meses, setMeses] = React.useState("10");
   const parcela = valor && meses ? (parseFloat(valor) / meses).toFixed(2) : null;
 
+  useEffect(() => {
+    onChangeValor?.(valor);
+  }, [valor]);
+  
+  useEffect(() => {
+    onChangeMeses?.(meses);
+  }, [meses]);
+  
 
   
   return (

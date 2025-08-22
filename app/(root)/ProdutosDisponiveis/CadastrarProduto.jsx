@@ -14,12 +14,8 @@ import { styles } from "../../../src/styles/create.styles";
 
 import { Picker } from "@react-native-picker/picker";
 import FlashMessage, { showMessage } from "react-native-flash-message";
+import { CATEGORIES } from "../../../src/utils/CONSTANTS";
 
-
-const CATEGORIES = [
-  { id: "PRICE", name: "PRICE", icon: "reader-outline" },
-  { id: "SAC", name: "SAC", icon: "receipt-outline" }
-];
 
 const CadastrarProduto = () => {
   const router = useRouter();
@@ -46,9 +42,6 @@ const CadastrarProduto = () => {
       showToast("Digite uma taxa de juros válida", "danger");
       return;
     }
-
-    if (!selectedCategory) return showToast("Selecione uma categoria", "danger");
-
 
     setIsLoading(true);
 
@@ -184,20 +177,20 @@ const CadastrarProduto = () => {
               key={category.id}
               style={[
                 styles.categoryButton,
-                selectedCategory === category.name && styles.categoryButtonActive,
+                selectedCategory === category.id && styles.categoryButtonActive,
               ]}
-              onPress={() => setSelectedCategory(category.name)}
+              onPress={() => setSelectedCategory(category.id)}
             >
               <Ionicons
                 name={category.icon}
                 size={20}
-                color={selectedCategory === category.name ? COLORS.white : COLORS.text}
+                color={selectedCategory === category.id ? COLORS.white : COLORS.text}
                 style={styles.categoryIcon}
               />
               <Text
                 style={[
                   styles.categoryButtonText,
-                  selectedCategory === category.name && styles.categoryButtonTextActive,
+                  selectedCategory === category.id && styles.categoryButtonTextActive,
                 ]}
               >
                 {category.name}

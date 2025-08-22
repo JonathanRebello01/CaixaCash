@@ -10,33 +10,35 @@
   ],
   "produtos": [
     {
-      "id": "fa22",
+      "id": "e91f",
       "user_id": "USER-ID",
-      "title": "gdf",
-      "juros": 5,
-      "category": "SAC"
-    },
-    {
-      "id": "cdbf",
-      "user_id": "USER-ID",
-      "title": "10",
-      "juros": 10,
-      "category": "PRICE"
-    },
-    {
-      "id": "ed53",
-      "user_id": "USER-ID",
-      "title": "trfh",
-      "juros": 10,
-      "category": "SAC",
+      "title": "tyyt",
+      "juros": 41201,
+      "category": "FINANCIAMENTO_HAB",
       "prazo": 10
     },
     {
-      "id": "2013",
+      "id": "c5fd",
       "user_id": "USER-ID",
-      "title": "t7uty",
-      "juros": 414,
-      "category": "PRICE",
+      "title": "ui",
+      "juros": 4,
+      "category": "CONSIGNADO",
+      "prazo": 10
+    },
+    {
+      "id": "c694",
+      "user_id": "USER-ID",
+      "title": "Financiamento do meu carro",
+      "juros": 10,
+      "category": "FINANCIAMENTO",
+      "prazo": 10
+    },
+    {
+      "id": "6c1c",
+      "user_id": "USER-ID",
+      "title": "are",
+      "juros": 1,
+      "category": "",
       "prazo": 10
     }
   ],

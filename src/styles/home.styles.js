@@ -2,6 +2,7 @@
 import { StyleSheet } from "react-native";
 import { COLORS } from "./COLORS";
 
+
 export const styles = StyleSheet.create({
   container: {
     flex: 1,
@@ -15,11 +16,13 @@ export const styles = StyleSheet.create({
     alignItems:"center"
   },  
   content: {
-    padding: 20,
+    paddingVertical: 20,
+    paddingHorizontal: 40,
     paddingBottom: 0,
   },
   header: {
     flexDirection: "row",
+    flex:1,
     justifyContent: "space-between",
     alignItems: "center",
     marginBottom: 20,
@@ -27,57 +30,81 @@ export const styles = StyleSheet.create({
     paddingVertical: 12,
   },
   headerLeft: {
-    flex: 1,
     flexDirection: "row",
     alignItems: "center",
+  },
+  headerRight: {
+    flexDirection: "row-reverse",
+    alignItems: "center",
+    gap: 14,
+  },
+ 
+headerCenter: {
+  flex: 10,
+  flexDirection: "row",
+  justifyContent: "space-between",
+  alignItems: "center",
+  flexWrap: "nowrap", // evita quebra
+  paddingHorizontal:10
+},
+
+  headerTitle: {
+    fontSize: 24,
+    fontWeight: "bold",
+    color: COLORS.text,
   },
   headerLogo: {
     width: 75,
     height: 75,
   },
-  welcomeContainer: {
-    flex: 1,
-    marginStart: 10
-  },
   welcomeText: {
-    fontSize: 14,
+    fontSize: 12,
+    flexWrap:"wrap",
     color: COLORS.textLight,
     marginBottom: 2,
     marginStart: 0
   },
   usernameText: {
-    fontSize: 16,
+    fontSize: 14,
+    flexWrap:"wrap",
     fontWeight: "600",
     color: COLORS.text,
   },
-  headerRight: {
+
+  welcomeContainer: {
+    flexGrow: 1,
+    flexShrink: 1,
+    marginRight: 12,
+  },
+  
+
+  addButton: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 12,
-  },
-  headerTitle: {
-    fontSize: 28,
-    fontWeight: "bold",
-    color: COLORS.text,
-  },
-  addButton: {
+
+    justifyContent: "center", // centraliza conteúdo horizontalmente
     backgroundColor: COLORS.primary,
     paddingHorizontal: 16,
     paddingVertical: 10,
     borderRadius: 24,
-    flexDirection: "row",
-    alignItems: "center",
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
-    elevation: 3,
+    flexShrink: 1,
+    
+  alignSelf: "flex-end", // mantém o botão à direita quando há espaço
+
+  maxWidth: "100%", // permite que ele se ajuste ao espaço disponível
+
   },
+  
   addButtonText: {
     color: COLORS.white,
     fontWeight: "600",
+    flexWrap:"wrap",
+    
+  textAlign: "center", // centraliza o texto dentro do botão
+
     marginLeft: 4,
   },
+
   logoutButton: {
     padding: 10,
     borderRadius: 20,
@@ -140,52 +167,9 @@ export const styles = StyleSheet.create({
     color: COLORS.text,
     marginBottom: 15,
   },
-  
-
-  categoryIconContainer: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
-    backgroundColor: "#F5F5F5",
-    justifyContent: "center",
-    alignItems: "center",
-    marginRight: 12,
-  },
-  emprestimoLeft: {
-    flex: 1,
-  },
-  emprestimoTitle: {
-    fontSize: 18, // antes 16
-    fontWeight: "600",
-    color: COLORS.text,
-    marginBottom: 6,
-  },
-  emprestimoCategory: {
-    fontSize: 16, // antes 14
-    color: COLORS.textLight,
-  },
-  emprestimoPrazo: {
-    fontSize: 16, // antes 14
-    color: COLORS.textSecondary,
-    marginTop: 6,
-  },
-  emprestimoAmount: {
-    fontSize: 18, // antes 16
-    fontWeight: "700",
-    marginTop: 8,
-  },
-
-  emprestimoRight: {
-    alignItems: "flex-end",
-  },
   emprestimoDate: {
     fontSize: 12,
     color: COLORS.textLight,
-  },
-  deleteButton: {
-    padding: 15,
-    borderLeftWidth: 1,
-    borderLeftColor: COLORS.border,
   },
   emprestimosContainer: {
     marginBottom: 20,
@@ -248,61 +232,19 @@ export const styles = StyleSheet.create({
     justifyContent: "space-between",
     alignItems: "center",
     marginBottom: 10,
+    paddingHorizontal: 20,
     paddingBottom: 5,
   },
   lista: {
     flex:1,
     marginBottom: 10,
-    paddingBottom: 5,
+    paddingVertical: 5,
+    paddingHorizontal: 40
   },
   emprestimosList: {
     flex: 1,
     width: "100%" 
   },
-  
-simularButton: {
-  marginTop: 8,
-  alignItems: "center",
-  justifyContent: "center",
-  backgroundColor: COLORS.primary,
-  paddingVertical: 6,
-  paddingHorizontal: 14,
-  borderRadius: 6,
-  width: 120,
-  alignSelf: "flex-start",
-},
-
-simularButtonText: {
-  color: "#fff",
-
-  fontWeight: "bold",
-  textAlign: "center",
-  fontSize: 16, // antes 14
-},
-
-emprestimoCard: {
-  flex: 1,
-  backgroundColor: COLORS.card,
-  borderRadius: 16,
-  marginBottom: 12,
-  marginHorizontal: 10,
-  marginVertical: 5,
-  flexDirection: "row",
-  alignItems: "center",
-  shadowColor: COLORS.shadow,
-  shadowOffset: { width: 0, height: 2 },
-  shadowOpacity: 0.12,
-  shadowRadius: 4,
-  elevation: 3,
-  height: 140,
-},
-emprestimoContent: {
-  flex: 1,
-  flexDirection: "row",
-  padding: 20, // aumentado
-  alignItems: "center",
-},
-
 input: {
   backgroundColor: "#F5F5F5",
   borderRadius: 10,
@@ -326,6 +268,7 @@ simuleCard: {
   elevation: 3,
 },
  valorInputContainer: {
+  flex:2,
     flexDirection: "row",
     alignItems: "center",
     borderBottomWidth: 1,
@@ -369,6 +312,8 @@ valorInput: {
   borderBottomWidth: 1,
   borderBottomColor: "rgba(0,0,0,0.2)",
   paddingVertical: 8,
+  minWidth: 100,
+  maxWidth: "100%",
 },
 
 divider: {
@@ -413,6 +358,7 @@ helperText: {
 
 quickValues: {
   flexDirection: "row",
+  flexWrap: "wrap",
   justifyContent: "space-around",
   gap: 8,
   marginBottom: 16,
@@ -456,8 +402,8 @@ previewHighlight: {
 
 clearButton: {
   position: "absolute",
-  bottom: 18,
-  right: 18,
+  bottom: 36,
+  right: 36,
   flexDirection: "row",
   alignItems: "center",
   justifyContent: "center",
@@ -480,5 +426,193 @@ clearButtonText: {
   marginLeft: 6,
 },
 
+emprestimoCard: {
+  flex: 1,
+  backgroundColor: COLORS.card,
+  borderRadius: 16,
+  marginBottom: 12,
+  marginHorizontal: 10,
+  marginVertical: 5,
+  flexDirection: "row",
+  alignItems: "center",
+  shadowColor: COLORS.shadow,
+  shadowOffset: { width: 0, height: 2 },
+  shadowOpacity: 0.12,
+  shadowRadius: 4,
+  elevation: 3,
+  height: 140,
+},
+emprestimoContent: {
+  flex: 1,
+  flexDirection: "row",
+  alignItems: "center",
+  flexWrap: "wrap",
+  justifyContent: "space-between",
+},
+categoryIconContainer: {
+  width: 40,
+  height: 40,
+  borderRadius: 20,
+  backgroundColor: "#F5F5F5",
+  justifyContent: "center",
+  alignItems: "center",
+  marginRight: 12,
+},
+emprestimoAmount: {
+  fontSize: 18,
+  fontWeight: "700",
+  color: COLORS.income,
+  textAlign: "center",
+  
+},
+
+emprestimoLeftsm: {
+  flex: 1,
+  flexWrap: "wrap",
+},
+emprestimoTitlesm: {
+  fontSize: 18,
+  fontWeight: "600",
+  color: COLORS.text,
+  marginEnd: 50
+
+},
+emprestimoCategorysm: {
+  fontSize: 12, 
+  color: COLORS.textLight,
+},
+emprestimoPrazosm: {
+  fontSize: 16, 
+  color: COLORS.textSecondary,
+  marginTop: 6,
+},
+emprestimoRight: {
+  alignItems: "flex-end",
+},
+simularButton: {
+  alignItems: "center",
+  justifyContent: "center",
+  backgroundColor: COLORS.primary,
+  paddingVertical: 6,
+  paddingHorizontal: 14,
+  borderRadius: 6,
+  width: 120,
+  alignSelf: "flex-start",
+},
+simularButtonText: {
+  color: "#fff",
+  fontWeight: "bold",
+  textAlign: "center",
+  fontSize: 16, // antes 14
+},
+viewJuros:{
+  alignSelf: "center",
+},
+
+deleteButton: {
+  padding: 10,
+  borderLeftWidth: 1,
+  borderLeftColor: COLORS.border,
+},
+
+emprestimoCardSmall: {
+  flex: 1,
+  backgroundColor: COLORS.card,
+  borderRadius: 16,
+  marginHorizontal: 10,
+  marginVertical: 8,
+  padding: 16,
+  height: 200,
+  alignItems: "baseline",
+  justifyContent: "center",
+  shadowColor: COLORS.shadow,
+  shadowOffset: { width: 0, height: 2 },
+  shadowOpacity: 0.12,
+  shadowRadius: 4,
+  elevation: 3,
+  position: "relative",
+},
+
+closeButton: {
+  position: "absolute",
+  top: 10,
+  right: 10,
+  zIndex: 1,
+},
+
+detalhessm: {
+  flexDirection: "row",
+  marginTop:5,
+  alignItems: "flex-start",
+  marginBottom: 5
+},
+
+emprestimoHeadersm: {
+  flexDirection: "row",
+  marginTop:5,
+  alignItems: "flex-start",
+  marginBottom: 0
+},
+
+categoryIconContainersm: {
+  width: 30,
+  height: 30,
+  borderRadius: 20,
+  backgroundColor: "#F5F5F5",
+  justifyContent: "to",
+  alignItems: "center",
+  marginRight: 12,
+},
+
+emprestimoLeft: {
+  flex: 1,
+  flexWrap: "wrap",
+},
+
+emprestimoTitle: {
+  fontSize: 18,
+  fontWeight: "600",
+  color: COLORS.text,
+  marginBottom: 6,
+},
+
+emprestimoCategory: {
+  fontSize: 16,
+  color: COLORS.textLight,
+  flexWrap: "wrap"
+},
+
+emprestimoPrazo: {
+  fontSize: 16,
+  color: COLORS.textSecondary,
+  flexWrap: "wrap",
+  marginTop: 6,
+},
+
+
+emprestimoAmountsm: {
+  fontSize: 18, 
+  fontWeight: "700",
+  textAlign: "center",
+  marginTop: 8,
+  marginBottom: 5,
+  color: COLORS.income
+},
+
+simularButtonsm: {
+  alignItems: "center",
+  justifyContent: "center",
+  backgroundColor: COLORS.primary,
+  paddingVertical: 8,
+  paddingHorizontal: 16,
+  borderRadius: 10,
+  alignSelf: "center",
+},
+
+simularButtonTextsm: {
+  color: "#fff",
+  fontWeight: "bold",
+  fontSize: 16,
+},
 
 });

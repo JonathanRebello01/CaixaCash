@@ -14,11 +14,17 @@ import { COLORS } from "../../../src/styles/COLORS.js";
 import { ConfirmDialog } from "../../../src/components/ConfirmDialog.jsx";
 import FlashMessage from "react-native-flash-message";
 import { ScrollView } from "react-native-web";
+import { useWindowDimensions } from "react-native";
+
 
 
 
 export default function ProdutosDisponiveis() {
-  const { emprestimos, summary, isLoading, loadData, deleteEmprestimo } = useEmprestimos();
+  const { width } = useWindowDimensions();
+  // const isSmallScreen = false;
+  const isSmallScreen = width < 570;
+
+  const { emprestimos, isLoading, loadData, deleteEmprestimo } = useEmprestimos();
   
   const router = useRouter();
   const [refreshing, setRefreshing] = useState(false);
@@ -26,11 +32,146 @@ export default function ProdutosDisponiveis() {
   const [showModal, setShowModal] = useState(false);
   const [showModalLogout, setShowModalLogout] = useState(false);
   const [selectedId, setSelectedId] = useState(null);
+  const [valorSimulacao, setValorSimulacao] = useState(1)
+  const [mesesSimulacao, setMesesSimulacao] = useState(10)
+
+
+
+  function showToast(message, type = 'success') {
+    showMessage({
+      message,
+      type, // 'success', 'danger', 'info'
+      duration: 5000,
+      position: 'bottom',
+    })
+  }
 
   const handleDelete = (id) => {
     setSelectedId(id);
     setShowModal(true);
   };
+
+  const handleSimular = (item) =>{
+      const dadosProduto = item
+      const dadosCliente = {
+        valorSimulacao: valorSimulacao  || 0,
+        mesesSimulacao: mesesSimulacao
+      }
+      const jurosAnual = dadosProduto.juros / 100;
+      const jurosMensal = Math.pow(1 + jurosAnual, 1 / 12) - 1;
+
+      
+    const resultadoPRICE = simularPRICE(jurosMensal, dadosCliente);
+    const resultadoSAC = simularSAC(jurosMensal, dadosCliente);
+
+    
+    const resultadoSimulacao = {
+      dadosProduto,
+      dadosCliente,
+      jurosMensal: parseFloat((jurosMensal * 100).toFixed(4)), // em porcentagem
+      simulacaoPRICE: resultadoPRICE,
+      simulacaoSAC: resultadoSAC
+    };
+
+    salvarNoBanco(resultadoSimulacao)
+
+  }
+
+  
+
+const salvarNoBanco = async (resultado) =>{
+
+  try {
+    const response = await fetch(`http://localhost:5001/simulacoes`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        user_id: "USER-ID", 
+        produto: resultado.dadosProduto,
+        cliente: resultado.dadosCliente,
+        jurosMensal: resultado.jurosMensal,
+        simulacaoPRICE: resultado.simulacaoPRICE,
+        simulacaoSAC: resultado.simulacaoSAC
+      }),
+    });
+
+    if (!response.ok) {
+      const errorData = await response.json();
+      console.log(errorData);
+      throw new Error(errorData.error || "Falha ao salvar simulação");
+    }
+
+    showToast("Simulação salva com sucesso");
+    router.back();
+  } catch (error) {
+    showMessage("Erro", error.message || "Falha ao salvar simulação", 'danger');
+    console.error("Erro ao salvar simulação:", error);
+  } finally {
+  }
+
+} 
+
+  const simularPRICE = (jurosMensal, dadosCliente) => {
+    const { valorSimulacao, mesesSimulacao } = dadosCliente;
+    const parcelaMensal = valorSimulacao * (jurosMensal / (1 - Math.pow(1 + jurosMensal, -mesesSimulacao)));
+    const valorTotalCJurosPRICE = parcelaMensal * mesesSimulacao;
+  
+    let saldoDevedor = valorSimulacao;
+    const memoriaCalculo = [];
+  
+    for (let mes = 1; mes <= mesesSimulacao; mes++) {
+      const jurosMes = saldoDevedor * jurosMensal;
+      const amortizacao = parcelaMensal - jurosMes;
+      saldoDevedor -= amortizacao;
+  
+      memoriaCalculo.push({
+        mes,
+        parcela: parcelaMensal.toFixed(2),
+        juros: jurosMes.toFixed(2),
+        amortizacao: amortizacao.toFixed(2),
+        saldoDevedor: saldoDevedor.toFixed(2)
+      });
+    }
+  
+    return {
+      valorTotalComJuros: valorTotalCJurosPRICE.toFixed(2),
+      parcelaMensal: parcelaMensal.toFixed(2),
+      memoriaCalculo
+    };
+  };
+  
+  const simularSAC = (jurosMensal, dadosCliente) => {
+    const { valorSimulacao, mesesSimulacao } = dadosCliente;
+    const amortizacaoConstante = valorSimulacao / mesesSimulacao;
+  
+    let saldoDevedor = valorSimulacao;
+    const memoriaCalculo = [];
+    let valorTotalCJurosSAC = 0;
+  
+    for (let mes = 1; mes <= mesesSimulacao; mes++) {
+      const jurosMes = saldoDevedor * jurosMensal;
+      const parcelaMes = amortizacaoConstante + jurosMes;
+      saldoDevedor -= amortizacaoConstante;
+      valorTotalCJurosSAC += parcelaMes;
+  
+      memoriaCalculo.push({
+        mes,
+        parcela: parcelaMes.toFixed(2),
+        juros: jurosMes.toFixed(2),
+        amortizacao: amortizacaoConstante.toFixed(2),
+        saldoDevedor: saldoDevedor.toFixed(2)
+      });
+    }
+  
+    return {
+      valorTotalComJuros: valorTotalCJurosSAC.toFixed(2),
+      memoriaCalculo
+    };
+  };
+  
+  
 
   const onRefresh = async () => {
     setRefreshing(true);
@@ -65,20 +206,34 @@ useFocusEffect(
               style={styles.headerLogo}
               resizeMode="contain"
             />
+          </View>
+          <View style={styles.headerCenter}>
             <View style={styles.welcomeContainer}>
-              <Text style={styles.welcomeText}>Welcome, User Name</Text>
-              <Text style={styles.usernameText}>
+              <Text style={styles.welcomeText} numberOfLines={3} ellipsizeMode="tail">
+                Welcome, User Name
+              </Text>
+              <Text style={styles.usernameText} numberOfLines={3} ellipsizeMode="tail">
                 user.email@provider.com
               </Text>
             </View>
+
+            <TouchableOpacity
+              style={[styles.addButton,  isSmallScreen && {
+                flexDirection: "row",
+                alignItems: "center",
+                justifyContent: "center",
+              }]}
+              onPress={() => router.push("ProdutosDisponiveis/CadastrarProduto")}
+            >
+              <Text style={styles.addButtonText}> + Cadastrar Empréstimo</Text>
+            </TouchableOpacity>
           </View>
+
+
+
+
           {/* RIGHT */}
           <View style={styles.headerRight}>
-            <TouchableOpacity style={styles.addButton} onPress={() => router.push("ProdutosDisponiveis/CadastrarProduto")}>
-              <Ionicons name="add" size={20} color="#FFF" />
-              <Text style={styles.addButtonText}>Cadastrar Empréstimo</Text>
-            </TouchableOpacity>
-
             <TouchableOpacity style={styles.logoutButton} onPress={() => {setShowModalLogout(true)}}>
                 <Ionicons name="log-out-outline" size={22} color={COLORS.text} />
             </TouchableOpacity>
@@ -88,7 +243,7 @@ useFocusEffect(
 
         
 
-        <SimuleCard summary={summary} />
+        <SimuleCard onChangeValor={setValorSimulacao} onChangeMeses={setMesesSimulacao} />
 
 
 
@@ -104,7 +259,7 @@ useFocusEffect(
           style={styles.emprestimosList}
           data={emprestimos}
           numColumns={2}
-          renderItem={({ item }) => <EmprestimoItem item={item} onDelete={handleDelete} />}
+          renderItem={({ item }) => <EmprestimoItem item={item} onDelete={handleDelete} onSimular={handleSimular} />}
           ListEmptyComponent={<SemEmprestimos />}
           showsVerticalScrollIndicator={false}
           refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
