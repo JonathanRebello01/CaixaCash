@@ -87,8 +87,7 @@ export default function ProdutosDisponiveis() {
 
   
 
-const salvarNoBanco = async (resultado) =>{
-
+const salvarNoBanco = async (resultado) => {
   try {
     const response = await fetch(`http://localhost:5001/simulacoes`, {
       method: "POST",
@@ -96,30 +95,36 @@ const salvarNoBanco = async (resultado) =>{
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        user_id: "USER-ID", 
+        user_id: "USER-ID",
         produto: resultado.dadosProduto,
         cliente: resultado.dadosCliente,
         jurosMensal: resultado.jurosMensal,
         simulacaoPRICE: resultado.simulacaoPRICE,
-        simulacaoSAC: resultado.simulacaoSAC
+        simulacaoSAC: resultado.simulacaoSAC,
       }),
     });
 
     if (!response.ok) {
       const errorData = await response.json();
-      console.log(errorData);
       throw new Error(errorData.error || "Falha ao salvar simulação");
     }
 
-    showToast("Simulação salva com sucesso");
-    router.back();
-  } catch (error) {
-    showMessage("Erro", error.message || "Falha ao salvar simulação", 'danger');
-    console.error("Erro ao salvar simulação:", error);
-  } finally {
-  }
+    const simulacaoCriada = await response.json(); // <- pega a simulação com id
 
-} 
+    showToast("Simulação salva com sucesso");
+
+    // envia o id para a tela de detalhe
+    router.push({
+      pathname: "/(root)/ProdutosDisponiveis/ScreenMinhaSimulacao",
+      params: { id: simulacaoCriada.id },
+    });
+
+  } catch (error) {
+    showMessage("Erro", error.message || "Falha ao salvar simulação", "danger");
+    console.error("Erro ao salvar simulação:", error);
+  }
+};
+
 
   const simularPRICE = (jurosMensal, dadosCliente) => {
     const { valorSimulacao, mesesSimulacao } = dadosCliente;
