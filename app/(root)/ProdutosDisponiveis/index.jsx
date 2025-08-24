@@ -33,7 +33,7 @@ export default function ProdutosDisponiveis() {
   const [showModalLogout, setShowModalLogout] = useState(false);
   const [selectedId, setSelectedId] = useState(null);
   const [valorSimulacao, setValorSimulacao] = useState(1)
-  const [mesesSimulacao, setMesesSimulacao] = useState(10)
+  const [mesesSimulacao, setMesesSimulacao] = useState()
 
 
 
@@ -58,6 +58,10 @@ export default function ProdutosDisponiveis() {
     }
     if(valorSimulacao < 500){
       showToast("Insira um valor de pelo menos 500 reais para simular", "danger")
+      return 
+    }
+    if(!mesesSimulacao || mesesSimulacao == ""){
+         showToast("Selecione a quantidade de meses para pagamento", "danger")
       return 
     }
       const dadosProduto = item

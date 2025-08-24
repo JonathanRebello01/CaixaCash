@@ -8,7 +8,7 @@ import { Ionicons } from "@expo/vector-icons";
 
 export const SimuleCard = ({onChangeValor, onChangeMeses}) => {
   const [valor, setValor] = React.useState("");
-  const [meses, setMeses] = React.useState("10");
+  const [meses, setMeses] = React.useState();
   const parcela = valor && meses ? (parseFloat(valor) / meses).toFixed(2) : null;
 
   useEffect(() => {
@@ -55,18 +55,26 @@ export const SimuleCard = ({onChangeValor, onChangeMeses}) => {
         <View style={styles.divider} />
 
         {/* Picker de Meses */}
-        <View style={styles.pickerContainer}>
-          <Picker
-            selectedValue={meses}
-            onValueChange={(itemValue) => setMeses(itemValue)}
-            style={styles.picker}
-            dropdownIconColor="#666"
-          >
-            {Array.from({ length: 41 }, (_, i) => i + 10).map((m) => (
-              <Picker.Item key={m} label={`${m} meses`} value={String(m)} />
-            ))}
-          </Picker>
-        </View>
+           <View style={styles.mesesSelector}>
+            <Text style={styles.textSelector}>
+              Qual é o seu prazo de pagamento?
+            </Text>
+          
+            <View style={styles.inputContainerMeses}>
+             
+              <Picker
+                selectedValue={meses}
+                onValueChange={(itemValue) => setMeses(itemValue)}
+                style={styles.picker}
+                dropdownIconColor={COLORS.textLight}
+              >
+                <Picker.Item label="Selecione o prazo" value="" /> 
+                {Array.from({ length: 411 }, (_, i) => i + 10).map((mes) => (
+                  <Picker.Item key={mes} label={`${mes} meses`} value={mes.toString()} />
+                ))}
+              </Picker>
+            </View>
+          </View>
       </View>
 
 

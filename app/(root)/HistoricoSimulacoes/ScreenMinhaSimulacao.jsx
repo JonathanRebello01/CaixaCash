@@ -1,10 +1,10 @@
 import { useLocalSearchParams } from "expo-router";
-import MinhaSimulacaoCompoent from "../../../src/components/MinhaSimulacaoCompoent.jsx";
+import MinhaSimulacaoComponent from "../../../src/components/MinhaSimulacaoComponent.jsx";
 
 export default function ScreenMinhaSimulacao() {
   const { id } = useLocalSearchParams();
 
   return (
-    <MinhaSimulacaoCompoent id={id} />
+    <MinhaSimulacaoComponent id={id} />
   )
 }

@@ -7,91 +7,7 @@ export const styles = StyleSheet.create({
     backgroundColor: COLORS.background,
     padding: 16,
   },
-  header: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-    marginBottom: 16,
-  },
-  title: {
-    fontSize: 20,
-    fontWeight: "700",
-    color: COLORS.text,
-  },
-  produtoCard: {
-    backgroundColor: COLORS.card,
-    borderRadius: 16,
-    padding: 16,
-    marginBottom: 16,
-    shadowColor: COLORS.shadow,
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
-    elevation: 3,
-  },
-  infoRow: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    marginBottom: 8,
-  },
-  label: {
-    fontSize: 14,
-    color: COLORS.textLight,
-  },
-  value: {
-    fontSize: 16,
-    fontWeight: "600",
-    color: COLORS.text,
-  },
-  switchRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-    marginVertical: 12,
-  },
-  resumoCard: {
-    backgroundColor: COLORS.card,
-    borderRadius: 16,
-    padding: 16,
-    marginBottom: 16,
-    shadowColor: COLORS.shadow,
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.08,
-    shadowRadius: 3,
-    elevation: 2,
-  },
-  resumoText: {
-    fontSize: 16,
-    color: COLORS.text,
-    marginBottom: 6,
-  },
-  resumoHighlight: {
-    fontSize: 18,
-    fontWeight: "700",
-    color: COLORS.primary,
-  },
-  listTitle: {
-    fontSize: 18,
-    fontWeight: "600",
-    color: COLORS.text,
-    marginBottom: 10,
-  },
-  row: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    paddingVertical: 10,
-    borderBottomWidth: 1,
-    borderBottomColor: COLORS.border,
-  },
-  cell: {
-    flex: 1,
-    fontSize: 14,
-    color: COLORS.text,
-  },
-  cellHighlight: {
-    fontWeight: "600",
-    color: COLORS.primary,
-  },
+
   loadingContainer: {
     flex: 1,
     justifyContent: "center",
@@ -103,4 +19,281 @@ export const styles = StyleSheet.create({
     fontSize: 16,
     color: COLORS.textLight,
   },
+  infoRow: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    marginBottom: 10,
+  },
+  label: {
+    fontSize: 14,
+    fontWeight: "600",
+    color: COLORS.textLight,
+  },
+  value: {
+    fontSize: 14,
+    fontWeight: "bold",
+    color: COLORS.text,
+  },
+
+  resumoText: {
+    fontSize: 15,
+    color: COLORS.text,
+    marginBottom: 6,
+  },
+  resumoHighlight: {
+    fontWeight: "bold",
+    fontSize: 16,
+    color: COLORS.primary,
+  },
+
+  /* Switch */
+  switchRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: COLORS.white,
+    padding: 10,
+    marginBottom: 20,
+    borderRadius: 12,
+    shadowColor: "#000",
+    shadowOpacity: 0.05,
+    shadowRadius: 4,
+    elevation: 2,
+  },
+
+  /* Lista */
+  listTitle: {
+    fontSize: 18,
+    fontWeight: "bold",
+    marginBottom: 12,
+    color: COLORS.text,
+    textAlign: "center",
+  },
+  row: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    backgroundColor: COLORS.white,
+    paddingVertical: 10,
+    paddingHorizontal: 12,
+    borderRadius: 10,
+    marginBottom: 8,
+    shadowColor: "#000",
+    shadowOpacity: 0.05,
+    shadowRadius: 3,
+    elevation: 1,
+  },
+  cell: {
+    fontSize: 13,
+    color: COLORS.text,
+    flex: 1,
+    textAlign: "center",
+  },
+    /* Tabela */
+  tableHeader: {
+    flexDirection: "row",
+    backgroundColor: COLORS.primary,
+    paddingVertical: 8,
+    borderRadius: 8,
+    marginBottom: 6,
+  },
+  tableRow: {
+    flexDirection: "row",
+    backgroundColor: COLORS.white,
+    paddingVertical: 10,
+    borderBottomWidth: 1,
+    borderBottomColor: "#eee",
+    borderRadius: 8,
+    marginBottom: 4,
+    elevation: 1,
+  },
+
+  /* Paginação */
+  pagination: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    marginVertical: 12,
+    paddingHorizontal: 8,
+  },
+  pageButton: {
+    backgroundColor: COLORS.primary,
+    paddingVertical: 6,
+    paddingHorizontal: 12,
+    borderRadius: 6,
+  },
+  pageButtonDisabled: {
+    backgroundColor: COLORS.textLight,
+  },
+  pageButtonText: {
+    color: COLORS.white,
+    fontWeight: "bold",
+  },
+  pageInfo: {
+    fontSize: 14,
+    fontWeight: "600",
+    color: COLORS.text,
+  },
+/* Tabela com bordas */
+tableRowHeader: {
+  flexDirection: "row",
+  backgroundColor: COLORS.primary,
+  borderWidth: 1,
+  borderColor: "#ccc",
+},
+tableRow: {
+  flexDirection: "row",
+  borderWidth: 1,
+  borderColor: "#ccc",
+},
+tableCell: {
+  flex: 1,
+  fontSize: 12,
+  textAlign: "center",
+  paddingVertical: 8,
+  paddingHorizontal: 4,
+  borderRightWidth: 1,
+  borderColor: "#ccc",
+},
+tableHeaderCell: {
+  color: COLORS.white,
+  fontWeight: "bold",
+  borderRightWidth: 1,
+  borderColor: "#ccc",
+},
+cellHighlight: {
+  fontWeight: "bold",
+  color: COLORS.primary,
+},
+/* Cards lado a lado */
+cardsRow: {
+  flexDirection: "row",
+  justifyContent: "space-between",
+  marginBottom: 20,
+  gap: 12,
+},
+
+/* Switch estilizado */
+switchCard: {
+  flexDirection: "row",
+  alignItems: "center",
+  justifyContent: "center",
+  backgroundColor: COLORS.white,
+  paddingVertical: 12,
+  marginBottom: 20,
+  borderRadius: 16,
+  shadowColor: "#000",
+  shadowOpacity: 0.05,
+  shadowRadius: 4,
+  elevation: 2,
+  gap: 12,
+},
+
+switchLabel: {
+  fontSize: 15,
+  fontWeight: "600",
+  color: COLORS.text,
+},
+/* Título */
+header: {
+  marginBottom: 16,
+},
+pageTitle: {
+  fontSize: 20,
+  fontWeight: "bold",
+  color: COLORS.text,
+  textAlign: "center",
+},
+
+/* Layout row */
+cardsRow: {
+  flexDirection: "row",
+  justifyContent: "space-between",
+  gap: 12,
+  marginBottom: 20,
+},
+
+/* Produto */
+produtoCard: {
+  flex: 1,
+  backgroundColor: COLORS.card,
+  borderRadius: 16,
+  padding: 16,
+  shadowColor: "#000",
+  shadowOpacity: 0.08,
+  shadowRadius: 6,
+  elevation: 3,
+  justifyContent: "space-between",
+},
+produtoTitle: {
+  fontSize: 16,
+  fontWeight: "700",
+  color: COLORS.primary,
+  marginBottom: 12,
+  textAlign: "center",
+},
+produtoBottom: {
+  flexDirection: "row",
+  justifyContent: "space-between",
+  marginTop: 8,
+},
+produtoColumn: {
+  flex: 1,
+  alignItems: "center",
+},
+
+/* Resumo */
+resumoCard: {
+  flex: 1,
+  backgroundColor: COLORS.card,
+  borderRadius: 16,
+  padding: 16,
+  shadowColor: "#000",
+  shadowOpacity: 0.08,
+  shadowRadius: 6,
+  elevation: 3,
+  flexDirection: "row",
+  justifyContent: "space-between",
+  alignItems: "center",
+},
+resumoCardView: {
+  flex: 1,
+  padding: 16,
+  flexDirection: "row",
+  justifyContent: "space-between",
+  alignItems: "center",
+},
+resumoColumn: {
+  flex: 1,
+  alignItems: "center",
+},
+resumoColumnCenter: {
+  flex: 0.5,
+  alignItems: "center",
+},
+iconText: {
+  fontSize: 28,
+  color: COLORS.primary,
+},
+
+/* Texto */
+cardTitle: {
+  textAlign: "center",
+  fontSize: 13,
+  fontWeight: "600",
+  color: COLORS.textLight,
+  marginBottom: 4,
+},
+cardValue: {
+  fontSize: 15,
+  fontWeight: "600",
+  color: COLORS.text,
+},
+cardValueHighlight: {
+  fontSize: 18,
+  fontWeight: "bold",
+  color: COLORS.primary,
+  marginBottom: 6,
+},
+
+
 });

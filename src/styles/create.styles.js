@@ -52,6 +52,17 @@ export const styles = StyleSheet.create({
     marginBottom: 20,
     gap: 10,
   },
+    mesesSelector: {
+    marginBottom: 20,
+    gap: 10,
+  },
+     textSelector: {
+    fontSize: 12,
+    flexWrap:"wrap",
+    color: COLORS.textLight,
+    marginBottom: 2,
+    marginStart: 0
+  },
   typeButton: {
     flex: 1,
     flexDirection: "row",

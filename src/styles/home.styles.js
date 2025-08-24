@@ -64,6 +64,22 @@ headerCenter: {
     marginBottom: 2,
     marginStart: 0
   },
+    typeSelector: {
+    flexDirection: "row",
+    marginBottom: 20,
+    gap: 10,
+  },
+    mesesSelector: {
+    marginBottom: 20,
+    gap: 10,
+  },
+   textSelector: {
+    fontSize: 12,
+    flexWrap:"wrap",
+    color: COLORS.textLight,
+    marginBottom: 2,
+    marginStart: 0
+  },
   usernameText: {
     fontSize: 14,
     flexWrap:"wrap",

@@ -24,7 +24,7 @@ const CadastrarProduto = () => {
   const [juros, setJuros] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("");
   const [isLoading, setIsLoading] = useState(false);
-  const [prazo, setPrazo] = useState(10)
+  const [prazo, setPrazo] = useState()
 
 
   function showToast(message, type = 'success') {
@@ -37,53 +37,52 @@ const CadastrarProduto = () => {
   }
   
   const handleCreate = async () => {
-    if (!title.trim()) return showToast("Defina um nome para o emrpéstimo", "danger");
-    if (!juros || isNaN(parseFloat(juros)) || parseFloat(juros) <= 0) {
-      showToast("Digite uma taxa de juros válida", "danger");
-      return;
+  if (!title.trim()) return showToast("Defina um nome para o empréstimo", "danger");
+  if (!juros || isNaN(parseFloat(juros)) || parseFloat(juros) <= 0) {
+    showToast("Digite uma taxa de juros válida", "danger");
+    return;
+  }
+  if (!prazo || prazo === "") {
+    showToast("Selecione um prazo de pagamento", "danger");
+    return;
+  }
+
+  setIsLoading(true);
+
+  try {
+    const response = await fetch(`http://localhost:5001/produtos`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        user_id: "USER-ID",
+        title,
+        juros: parseFloat(juros),
+        category: selectedCategory,
+        prazo: parseInt(prazo),
+      }),
+    });
+    
+    if (!response.ok) {
+      const errorData = await response.json();
+      console.log(errorData);
+      throw new Error(errorData.error || "Falha ao criar produto");
     }
 
-    setIsLoading(true);
-
-    try {
-      
-      const response = await fetch(`http://localhost:5001/produtos`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          user_id: "USER-ID",
-          title,
-          juros: parseFloat(juros),
-          category: selectedCategory,
-          prazo: parseInt(prazo)
-        }),
-      });
-
-      if (!response.ok) {
-        const errorData = await response.json();
-        console.log(errorData);
-        throw new Error(errorData.error || "Falha ao criar produto");
-      }
-
-      showToast("Produto de empréstimo criado");
-      router.back();
-    } catch (error) {
-      showMessage("Erro", error.message || "Falha ao criar produto", 'danger');
-      console.error("Erro ao criar produto:", error);
-    } finally {
-      setIsLoading(false);
-      
-      setTitle("");
-      setJuros("");
-      setSelectedCategory("");
-      setPrazo("");
-
-      router.back();
-
-    }
-  };
+    showToast("Produto de empréstimo criado");
+    router.back();
+  } catch (error) {
+    showMessage("Erro", error.message || "Falha ao criar produto", 'danger');
+    console.error("Erro ao criar produto:", error);
+  } finally {
+    setIsLoading(false);
+    setTitle("");
+    setJuros("");
+    setSelectedCategory("");
+    setPrazo(""); 
+  }
+};
 
   return (
     <View style={styles.container}>
@@ -123,25 +122,27 @@ const CadastrarProduto = () => {
           />
         </View>
 
-       
-        <View style={styles.inputContainerMeses}>
-          <Ionicons
-            name="calendar"
-            size={22}
-            color={COLORS.textLight}
-            style={styles.inputIcon}
-          />
-          <Picker
-            selectedValue={prazo}
-            onValueChange={(itemValue) => setPrazo(itemValue)}
-            style={styles.picker}
-            dropdownIconColor={COLORS.textLight}
-          >
-            {Array.from({ length: 41 }, (_, i) => i + 10).map((mes) => (
-              <Picker.Item key={mes} label={`${mes} meses`} value={mes.toString()} />
-            ))}
-          </Picker>
-        </View>
+           <View style={styles.mesesSelector}>
+            <Text style={styles.textSelector}>
+    Escolha o prazo máximo de pagamento que o produto aceita
+            </Text>
+          
+            <View style={styles.inputContainerMeses}>
+             
+              <Picker
+                selectedValue={prazo}
+                onValueChange={(itemValue) => setPrazo(itemValue)}
+                style={styles.picker}
+                dropdownIconColor={COLORS.textLight}
+              >
+                <Picker.Item label="Selecione o prazo" value="" /> 
+                {Array.from({ length: 411 }, (_, i) => i + 10).map((mes) => (
+                  <Picker.Item key={mes} label={`${mes} meses`} value={mes.toString()} />
+                ))}
+              </Picker>
+            </View>
+          </View>       
+        
         </View>
 
          
