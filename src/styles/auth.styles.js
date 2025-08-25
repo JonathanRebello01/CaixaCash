@@ -40,6 +40,7 @@ export const styles = StyleSheet.create({
     color: COLORS.white,
     fontSize: 18,
     fontWeight: "600",
+    fontFamily: "caixa-bold"
   },
   footerContainer: {
     flexDirection: "row",

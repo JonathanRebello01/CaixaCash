@@ -4,6 +4,9 @@ import { COLORS } from "./COLORS";
 export const styles = StyleSheet.create({
 
 compareCard: {
+  flexDirection : "column",
+  flexWrap: "wrap",
+  alignSelf: "center",
   backgroundColor: COLORS.card,
   borderRadius: 16,
   padding: 15,
@@ -28,15 +31,20 @@ simuleTitle: {
 
 inputRow: {
   flexDirection: "row",
+  flexWrap: "wrap",
   alignItems: "center",
+  justifyContent: "space-between", // <- centraliza horizontalmente
+  alignContent: 'center',
   marginBottom: 16,
 },
 
+
 compareBox: {
   flex: 1,
+  flexWrap:"wrap",
   backgroundColor: "#F9F9F9",
-  paddingVertical: 16,
-  paddingHorizontal: 75,
+  paddingVertical: 8,
+  paddingHorizontal: 40,
   borderRadius: 12,
   borderWidth: 1,
   borderColor: "rgba(0,0,0,0.05)",

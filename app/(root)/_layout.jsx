@@ -2,7 +2,6 @@ import { Tabs } from "expo-router";
 import { Text, StyleSheet } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { COLORS } from "../../src/styles/COLORS";
-import Toast from 'react-native-toast-message';
 import FlashMessage from 'react-native-flash-message';
 
 

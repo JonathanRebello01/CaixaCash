@@ -16,12 +16,6 @@ export const styles = StyleSheet.create({
     elevation: 3,
   },
   
-  cardHeader: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-    marginBottom: 12,
-  },
   
   iconContainer: {
     width: 32,
@@ -85,6 +79,7 @@ export const styles = StyleSheet.create({
   
   cardHeader: {
     flexDirection: "row",
+    flexWrap:"wrap",
     alignItems: "center",
     justifyContent: "space-between",
     marginBottom: 12,

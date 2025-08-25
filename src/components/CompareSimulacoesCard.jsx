@@ -5,6 +5,8 @@ import { Ionicons } from "@expo/vector-icons";
 import { styles } from "../../src/styles/compareSimulacaoCard.styles.js";
 import { COLORS } from "../../src/styles/COLORS.js";
 
+import { useWindowDimensions } from "react-native";
+
 
 
 export default function CompareSimulacoesCard({
@@ -13,6 +15,10 @@ export default function CompareSimulacoesCard({
   selectingSide,
   setSelectingSide,
 }) {
+  
+const { width } = useWindowDimensions();
+const isSmallScreen =  width < 600;
+
 
   // Função para lidar com seleção/deseleção
 //   const handlePress = (side) => {
@@ -50,9 +56,10 @@ export default function CompareSimulacoesCard({
       <Text style={styles.simuleTitle}>Compare duas Simulações realizadas</Text>
         <Text style={styles.helperText}>
           Clique nos botões indicados para selecionar as simulações, depois verifique qual produto lhe atende melhor! (será usado tabela PRICE para simulações com financiamentos)
-        </Text>
+      </Text>
 
-      <View style={styles.inputRow}>
+
+      <View style={[styles.inputRow, { flexDirection: isSmallScreen ? "column" : "row", alignContent:"center", justifyContent: "center", flex: 1 }]}>
               
       <TouchableOpacity 
         style={styles.compareSelect}

@@ -97,7 +97,6 @@ export default function ScreenHistoricoSimulacoes() {
           </View>
         </View>
         </View>
-      
       {/* Card de comparação controlado pela tela */}
       <CompareSimulacoesCard
         comparar={comparar}

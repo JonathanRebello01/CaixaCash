@@ -118,7 +118,7 @@ export const SimuleCard = ({onChangeValor, onChangeMeses}) => {
   style={styles.clearButton}
   onPress={() => {
     setValor("");
-    setMeses(10);
+    setMeses(0);
   }}
 >
     <Ionicons name="trash-outline" size={18} color="#fff" />

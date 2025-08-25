@@ -38,7 +38,7 @@ export default function SimulacaoCard({ item, mode, onToggle, onPress, onDelete 
   
       {isFinanciamento && (
         <TouchableOpacity style={styles.modeButton} onPress={onToggle}>
-          <Text style={styles.modeButtonText}>Exibeindo: {mode}</Text>
+          <Text style={styles.modeButtonText}>Exibindo: {mode}</Text>
         </TouchableOpacity>
       )}
   <TouchableOpacity style={styles.deleteButton} onPress={() => handleDelete(item.id)}>
