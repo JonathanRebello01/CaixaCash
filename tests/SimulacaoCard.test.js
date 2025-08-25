@@ -1,6 +1,6 @@
 import React from "react";
 import { render, fireEvent } from "@testing-library/react-native";
-import SimulacaoCard from "../src/components/SimulacaoCard.jsx";
+import CardSimulacao from "../src/components/CardSimulacao.jsx";
 
 const mockItem = {
   produto: { title: "Empréstimo Pessoal" },
@@ -9,10 +9,10 @@ const mockItem = {
   simulacaoSAC: { valorTotalComJuros: "1150.00" }
 };
 
-describe("SimulacaoCard", () => {
+describe("CardSimulacao", () => {
   it("renderiza dados do produto e cliente", () => {
     const { getByText } = render(
-      <SimulacaoCard
+      <CardSimulacao
         item={mockItem}
         mode="PRICE"
         onToggle={() => {}}
@@ -29,7 +29,7 @@ describe("SimulacaoCard", () => {
   it("chama onToggle ao clicar no botão de modo", () => {
     const onToggle = jest.fn();
     const { getByText } = render(
-      <SimulacaoCard
+      <CardSimulacao
         item={mockItem}
         mode="PRICE"
         onToggle={onToggle}
@@ -43,7 +43,7 @@ describe("SimulacaoCard", () => {
   it("chama onPress ao clicar no card", () => {
     const onPress = jest.fn();
     const { getByText } = render(
-      <SimulacaoCard
+      <CardSimulacao
         item={mockItem}
         mode="PRICE"
         onToggle={() => {}}

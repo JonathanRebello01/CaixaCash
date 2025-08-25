@@ -190,7 +190,7 @@ export const styles = StyleSheet.create({
   },
   deleteButton: {
     position: "relative",
-    backgroundColor: "#fff", // Pode ajudar a destacar e evitar sobreposição visual
+    backgroundColor: "#fff",
     borderRadius: 16,
     padding: 4,
     elevation: 4,

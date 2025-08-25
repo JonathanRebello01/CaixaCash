@@ -7,7 +7,7 @@ import { useState } from "react";
 
 
 
-export default function SimulacaoCard({ item, mode, onToggle, onPress, onDelete }) {
+export default function CardSimulacao({ item, mode, onToggle, onPress, onDelete }) {
   const dados = mode === "PRICE" ? item.simulacaoPRICE : item.simulacaoSAC;
   const isFinanciamento = item.produto.category === "FINANCIAMENTO" || item.produto.category === "FINANCIAMENTO_HAB";
   const [showModal, setShowModal] = useState(false);
@@ -28,7 +28,6 @@ export default function SimulacaoCard({ item, mode, onToggle, onPress, onDelete 
   return (
     <TouchableOpacity style={styles.card} onPress={onPress}>
 
-    {/* Header */}
     <View style={styles.cardHeader}>
       
       <View style={styles.iconContainer}>
@@ -46,7 +45,6 @@ export default function SimulacaoCard({ item, mode, onToggle, onPress, onDelete 
   </TouchableOpacity>
     </View>
   
-    {/* Quadrantes */}
     <View style={styles.quadrantContainer}>
       <View style={styles.quadrant}>
         <Text style={styles.label}>Valor solicitado</Text>

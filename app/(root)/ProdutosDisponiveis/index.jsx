@@ -6,8 +6,8 @@ import { useEmprestimos } from "../../../src/hooks/useEmprestimos";
 import PageLoader from "../../../src/components/PageLoader.jsx";
 import { styles } from "../../../src/styles/home.styles.js";
 import { Ionicons } from "@expo/vector-icons";
-import { SimuleCard } from "../../../src/components/SimuleCard.jsx";
-import { EmprestimoItem } from "../../../src/components/EmprestimoItem.jsx";
+import { CardDadosDeSimulacao } from "../../../src/components/CardDadosDeSimulacao.jsx";
+import { CardProduto } from "../../../src/components/CardProduto.jsx";
 import SemEmprestimos from "../../../src/components/SemEmprestimos.jsx";
 import { COLORS } from "../../../src/styles/COLORS.js";
 
@@ -15,13 +15,13 @@ import { ConfirmDialog } from "../../../src/components/ConfirmDialog.jsx";
 import FlashMessage, { showMessage } from "react-native-flash-message";
 import { ScrollView } from "react-native-web";
 import { useWindowDimensions } from "react-native";
+import showToast from "../../../src/utils/util.js";
 
 
 
 
 export default function ProdutosDisponiveis() {
   const { width } = useWindowDimensions();
-  // const isSmallScreen = false;
   const isSmallScreen = width < 570;
 
   const { emprestimos, isLoading, loadData, deleteEmprestimo } = useEmprestimos();
@@ -35,16 +35,6 @@ export default function ProdutosDisponiveis() {
   const [valorSimulacao, setValorSimulacao] = useState(1)
   const [mesesSimulacao, setMesesSimulacao] = useState()
 
-
-
-  function showToast(message, type = 'success') {
-    showMessage({
-      message,
-      type, // 'success', 'danger', 'info'
-      duration: 5000,
-      position: 'bottom',
-    })
-  }
 
   const handleDelete = (id) => {
     setSelectedId(id);
@@ -88,9 +78,7 @@ export default function ProdutosDisponiveis() {
     salvarNoBanco(resultadoSimulacao)
 
   }
-
   
-
 const salvarNoBanco = async (resultado) => {
   try {
     const response = await fetch(`http://localhost:5001/simulacoes`, {
@@ -113,11 +101,10 @@ const salvarNoBanco = async (resultado) => {
       throw new Error(errorData.error || "Falha ao salvar simulação");
     }
 
-    const simulacaoCriada = await response.json(); // <- pega a simulação com id
+    const simulacaoCriada = await response.json(); 
 
     showToast("Simulação salva com sucesso");
 
-    // envia o id para a tela de detalhe
     router.push({
       pathname: "/(root)/ProdutosDisponiveis/ScreenMinhaSimulacao",
       params: { id: simulacaoCriada.id },
@@ -128,7 +115,6 @@ const salvarNoBanco = async (resultado) => {
     console.error("Erro ao salvar simulação:", error);
   }
 };
-
 
   const simularPRICE = (jurosMensal, dadosCliente) => {
     const { valorSimulacao, mesesSimulacao } = dadosCliente;
@@ -188,7 +174,6 @@ const salvarNoBanco = async (resultado) => {
     };
   };
   
-  
 
   const onRefresh = async () => {
     setRefreshing(true);
@@ -214,12 +199,10 @@ useFocusEffect(
     <ScrollView showsVerticalScrollIndicator={false} style={styles.container}>
       <View style={styles.content}>
      
-        {/* HEADER */}
         <View style={styles.header}>
-          {/* LEFT */}
           <View style={styles.headerLeft}>
             <Image
-              source={require("../../../assets/images/images/revenue-i4.png")}
+              source={require("../../../assets/images/icon.png")}
               style={styles.headerLogo}
               resizeMode="contain"
             />
@@ -246,10 +229,6 @@ useFocusEffect(
             </TouchableOpacity>
           </View>
 
-
-
-
-          {/* RIGHT */}
           <View style={styles.headerRight}>
             <TouchableOpacity style={styles.logoutButton} onPress={() => {setShowModalLogout(true)}}>
                 <Ionicons name="log-out-outline" size={22} color={COLORS.text} />
@@ -260,8 +239,7 @@ useFocusEffect(
 
         
 
-        <SimuleCard onChangeValor={setValorSimulacao} onChangeMeses={setMesesSimulacao} />
-
+        <CardDadosDeSimulacao onChangeValor={setValorSimulacao} onChangeMeses={setMesesSimulacao} />
 
 
 
@@ -276,7 +254,7 @@ useFocusEffect(
           style={styles.emprestimosList}
           data={emprestimos}
           numColumns={2}
-          renderItem={({ item }) => <EmprestimoItem prazoCliente={mesesSimulacao} item={item} onDelete={handleDelete} onSimular={handleSimular} />}
+          renderItem={({ item }) => <CardProduto prazoCliente={mesesSimulacao} item={item} onDelete={handleDelete} onSimular={handleSimular} />}
           ListEmptyComponent={<SemEmprestimos />}
           showsVerticalScrollIndicator={false}
           refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}

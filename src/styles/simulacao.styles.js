@@ -60,7 +60,6 @@ export const styles = StyleSheet.create({
     color: COLORS.primary,
   },
 
-  /* Switch */
   switchRow: {
     flexDirection: "row",
     alignItems: "center",
@@ -75,7 +74,6 @@ export const styles = StyleSheet.create({
     elevation: 2,
   },
 
-  /* Lista */
   listTitle: {
     fontSize: 18,
     fontWeight: "bold",
@@ -102,7 +100,6 @@ export const styles = StyleSheet.create({
     flex: 1,
     textAlign: "center",
   },
-    /* Tabela */
   tableHeader: {
     flexDirection: "row",
     backgroundColor: COLORS.primary,
@@ -121,7 +118,6 @@ export const styles = StyleSheet.create({
     elevation: 1,
   },
 
-  /* Paginação */
   pagination: {
     flexDirection: "row",
     justifyContent: "space-between",
@@ -147,7 +143,6 @@ export const styles = StyleSheet.create({
     fontWeight: "600",
     color: COLORS.text,
   },
-/* Tabela com bordas */
 tableRowHeader: {
   flexDirection: "row",
   backgroundColor: COLORS.primary,
@@ -178,7 +173,7 @@ cellHighlight: {
   fontWeight: "bold",
   color: COLORS.primary,
 },
-/* Cards lado a lado */
+
 cardsRow: {
   flexDirection: "row",
   justifyContent: "space-between",
@@ -186,7 +181,6 @@ cardsRow: {
   gap: 12,
 },
 
-/* Switch estilizado */
 switchCard: {
   flexDirection: "row",
   alignItems: "center",
@@ -215,7 +209,6 @@ pageTitle: {
   textAlign: "center",
 },
 
-/* Layout row */
 cardsRow: {
   flexDirection: "row",
   justifyContent: "space-between",
@@ -223,7 +216,6 @@ cardsRow: {
   marginBottom: 20,
 },
 
-/* Produto */
 produtoCard: {
   flex: 1,
   backgroundColor: COLORS.card,
@@ -252,7 +244,6 @@ produtoColumn: {
   alignItems: "center",
 },
 
-/* Resumo */
 resumoCard: {
   flex: 1,
   backgroundColor: COLORS.card,
@@ -286,7 +277,6 @@ iconText: {
   color: COLORS.primary,
 },
 
-/* Texto */
 cardTitle: {
   textAlign: "center",
   fontSize: 13,

@@ -15,6 +15,7 @@ import { styles } from "../../../src/styles/create.styles";
 import { Picker } from "@react-native-picker/picker";
 import FlashMessage, { showMessage } from "react-native-flash-message";
 import { CATEGORIES } from "../../../src/utils/CONSTANTS";
+import showToast from "../../../src/utils/util";
 
 
 const CadastrarProduto = () => {
@@ -26,16 +27,6 @@ const CadastrarProduto = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [prazo, setPrazo] = useState()
 
-
-  function showToast(message, type = 'success') {
-    showMessage({
-      message,
-      type, // 'success', 'danger', 'info'
-      duration: 5000,
-      position: 'bottom',
-    })
-  }
-  
   const handleCreate = async () => {
   if (!title.trim()) return showToast("Defina um nome para o empréstimo", "danger");
   if (!juros || isNaN(parseFloat(juros)) || parseFloat(juros) <= 0) {
@@ -124,7 +115,7 @@ const CadastrarProduto = () => {
 
            <View style={styles.mesesSelector}>
             <Text style={styles.textSelector}>
-    Escolha o prazo máximo de pagamento que o produto aceita
+               Escolha o prazo máximo de pagamento que o produto aceita
             </Text>
           
             <View style={styles.inputContainerMeses}>

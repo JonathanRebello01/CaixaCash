@@ -1,5 +1,4 @@
 
-// constants/colors.js
 const coffeeTheme = {
     primary: "#8B593E",
     background: "#FFF8F3",
@@ -16,18 +15,18 @@ const coffeeTheme = {
   };
   
 const caixaCashTheme = {
-  primary: "#005CA9",         // Azul institucional da CAIXA
-  background: "#F4F4F4",      // Cinza claro para fundo neutro
-  darkBackground: "#003B73",  // Azul escuro para contraste
-  text: "#333333",            // Texto principal em cinza escuro
-  border: "#D9D9D9",          // Bordas suaves
+  primary: "#005CA9",         
+  background: "#F4F4F4",      
+  darkBackground: "#003B73",  
+  text: "#333333",            
+  border: "#D9D9D9",         
   white: "#FFFFFF",
-  textLight: "#7A7A7A",       // Texto secundário
-  expense: "#D32F2F",         // Vermelho para despesas
-  income: "#388E3C",          // Verde para receitas
-  card: "#FFFFFF",            // Fundo de cards
+  textLight: "#7A7A7A",       
+  expense: "#D32F2F",         
+  income: "#388E3C",          
+  card: "#FFFFFF",            
   shadow: "#000000",
-  accent: "#FFB300",          // Amarelo institucional para destaques
+  accent: "#FFB300",          
 };
 
   
@@ -71,19 +70,6 @@ const caixaCashTheme = {
   };
 
   
-const yellowTheme = {
-  primary: "#FBC02D",       // Amarelo vibrante
-  background: "#FFFDE7",    // Amarelo bem claro
-  text: "#795548",          // Marrom suave para contraste
-  border: "#FFECB3",        // Amarelo pastel
-  white: "#FFFFFF",
-  textLight: "#FFD54F",     // Amarelo claro
-  expense: "#F44336",       // Vermelho para despesas
-  income: "#43A047",        // Verde para receitas
-  card: "#FFFFFF",
-  shadow: "#000000",
-};
-
 const sunsetTheme = {
   primary: "#FF7043",
   background: "#FFF3E0",
@@ -150,38 +136,19 @@ const cosmicTheme = {
   red: "#FF0000",
 };
 
-const casaRochaTheme = {
-
-
-  primary: "#C8102E",         // Vermelho institucional forte
-  background: "#FFFFFF",      // Fundo branco limpo
-  darkBackground: "#8B0000",  // Vermelho escuro para contraste
-  text: "#0033A0",            // Azul profundo para textos
-  border: "#D3D3D3",          // Cinza claro para bordas
-  white: "#FFFFFF",
-  textLight: "#90CAF9",       // Azul claro para textos secundários
-  expense: "#C62828",         // Vermelho para despesas
-  income: "#2E7D32",          // Verde para receitas
-  card: "#F9F9F9",            // Fundo de cards levemente cinza
-  shadow: "#000000",
-  accent: "#5D4037",          
-
-};
-
-
 
 const caixaCashTheme2 = {
-  primary: "#005CA9",         // Azul institucional forte
-  accent: "#FFB300",          // Ocre vibrante para destaques
-  background: "#FFFFFF",      // Fundo branco limpo
-  darkBackground: "#003B73",  // Azul escuro para contraste
-  text: "#212121",            // Texto principal em cinza escuro
-  textLight: "#757575",       // Texto secundário
-  border: "#E0E0E0",          // Cinza claro para bordas
+  primary: "#005CA9",         
+  accent: "#FFB300",         
+  background: "#FFFFFF",     
+  darkBackground: "#003B73",  
+  text: "#212121",           
+  textLight: "#757575",       
+  border: "#E0E0E0",          
   white: "#FFFFFF",
-  expense: "#D32F2F",         // Vermelho para despesas
-  income: "#388E3C",          // Verde para receitas
-  card: "#F9F9F9",            // Fundo de cards levemente cinza
+  expense: "#D32F2F",
+  income: "#388E3C",          
+  card: "#F9F9F9",            
   shadow: "#000000",
 };
 
@@ -193,18 +160,14 @@ const caixaCashTheme2 = {
     forest: forestTheme,
     purple: purpleTheme,
     ocean: oceanTheme,
-    yellow: yellowTheme,
     sunset: sunsetTheme,
     midnight: midnightTheme,
     ice: iceTheme,
     blossom: blossomTheme,
     cosmic: cosmicTheme,
-    casaRocha: casaRochaTheme,
     caixacash1: caixaCashTheme,
     caixacash2: caixaCashTheme2
   };
 
 
-  
-  // 👇 change this to switch theme
   export const COLORS = THEMES.caixacash1;

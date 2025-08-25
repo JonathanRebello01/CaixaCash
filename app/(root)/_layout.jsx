@@ -4,8 +4,6 @@ import { Ionicons } from "@expo/vector-icons";
 import { COLORS } from "../../src/styles/COLORS";
 import FlashMessage from 'react-native-flash-message';
 
-
-
 export default function Layout() {
 
   return (

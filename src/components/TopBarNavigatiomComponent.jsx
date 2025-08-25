@@ -1,10 +1,8 @@
 import React from 'react';
 import { View, Text, TouchableOpacity } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
 import { Ionicons } from '@expo/vector-icons';
 
 export default function TopBarNavigationComponent(props) {
-  const navigation = useNavigation();
   const { title = 'CaixaCash', onMenuPress, onCartPress } = props;
 
   return (

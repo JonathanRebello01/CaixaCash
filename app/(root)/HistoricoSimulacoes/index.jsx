@@ -3,8 +3,8 @@ import { View, FlatList, Text, TouchableOpacity, Image } from "react-native";
 import { styles } from "../../../src/styles/historico.styles.js";
 import { useRouter } from "expo-router";
 
-import SimulacaoCard from "../../../src/components/SimulacaoCard.jsx";
-import CompareSimulacoesCard from "../../../src/components/CompareSimulacoesCard.jsx";
+import CardSimulacao from "../../../src/components/CardSimulacao.jsx";
+import CompareSimulacoesCard from "../../../src/components/CardCompareSimulacoes.jsx";
 import { Ionicons } from "@expo/vector-icons";
 import { COLORS } from "../../../src/styles/COLORS.js";
 import { ScrollView } from "react-native";
@@ -15,7 +15,7 @@ export default function ScreenHistoricoSimulacoes() {
   const [simulacoes, setSimulacoes] = useState([]);
   const [comparar, setComparar] = useState({ sim1: null, sim2: null });
   const [viewModes, setViewModes] = useState({});
-  const [selectingSide, setSelectingSide] = useState(null); // "left" | "right" | null
+  const [selectingSide, setSelectingSide] = useState(null); 
   const router = useRouter();
   const {  isLoading, loadData, deleteSimulacao } = useSimulacoes();
 
@@ -57,12 +57,10 @@ export default function ScreenHistoricoSimulacoes() {
     <ScrollView ref={scrollRef}  showsVerticalScrollIndicator={false} style={styles.container}>
 
         <View style={styles.content}>
-         {/* HEADER */}
          <View style={styles.header}>
-          {/* LEFT */}
           <View style={styles.headerLeft}>
             <Image
-              source={require("../../../assets/images/images/revenue-i4.png")}
+              source={require("../../../assets/images/icon.png")}
               style={styles.headerLogo}
               resizeMode="contain"
             />
@@ -85,10 +83,6 @@ export default function ScreenHistoricoSimulacoes() {
             </TouchableOpacity>
           </View>
 
-
-
-
-          {/* RIGHT */}
           <View style={styles.headerRight}>
             <TouchableOpacity style={styles.logoutButton} onPress={() => {setShowModalLogout(true)}}>
                 <Ionicons name="log-out-outline" size={22} color={COLORS.text} />
@@ -97,7 +91,7 @@ export default function ScreenHistoricoSimulacoes() {
           </View>
         </View>
         </View>
-      {/* Card de comparação controlado pela tela */}
+
       <CompareSimulacoesCard
         comparar={comparar}
         setComparar={setComparar}
@@ -109,7 +103,6 @@ export default function ScreenHistoricoSimulacoes() {
           <Text style={styles.sectionTitle}>Histórico de simulações realizadas:</Text>
         </View>
 
-      {/* Lista de simulações */}
       <FlatList
         data={simulacoes}
         style={{}}
@@ -117,7 +110,7 @@ export default function ScreenHistoricoSimulacoes() {
         keyExtractor={(item) => String(item.id)}
         numColumns={2}
         renderItem={({ item }) => (
-          <SimulacaoCard
+          <CardSimulacao
             item={item}
             mode={viewModes[item.id] || "PRICE"}
             onToggle={() => handleToggle(item.id)}
@@ -126,7 +119,6 @@ export default function ScreenHistoricoSimulacoes() {
 
             onPress={() => {
               if (selectingSide) {
-                // Selecionando simulação para comparação
                 setComparar((prev) => ({
                   ...prev,
                   [selectingSide === "left" ? "sim1" : "sim2"]: item,
@@ -134,9 +126,8 @@ export default function ScreenHistoricoSimulacoes() {
                 
                 scrollRef.current?.scrollTo({ y: 0, animated: true });
 
-                setSelectingSide(null); // Sai do modo seleção
+                setSelectingSide(null); 
               } else {
-                // Caso contrário, abre detalhes
                 router.push({
                   pathname: "/(root)/HistoricoSimulacoes/ScreenMinhaSimulacao",
                   params: { id: item.id },

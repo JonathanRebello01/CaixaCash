@@ -6,10 +6,10 @@ import { Dimensions } from 'react-native';
 import { CATEGORIES } from "../utils/CONSTANTS";
 
 
-export const EmprestimoItem = ({prazoCliente, item, onDelete, onSimular }) => {
+export const CardProduto = ({prazoCliente, item, onDelete, onSimular }) => {
   const category = CATEGORIES.find(cat => cat.id === item.category);
   const iconName = category?.icon || "pricetag-outline";
-  const { width, height } = Dimensions.get('window');
+  const { width } = Dimensions.get('window');
   const isSmallScreen = width < 802;
   const isMeiunScreen = width < 770
   const disabled = prazoCliente > item.prazo

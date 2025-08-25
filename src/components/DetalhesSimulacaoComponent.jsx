@@ -5,7 +5,7 @@ import { COLORS } from "../styles/COLORS.js";
 import { Ionicons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 
-export default function ScreenMinhaSimulacaoComponent({ id }) {
+export default function DetalhesSimulacaoComponent({ id }) {
     const router = useRouter();
   
   const [simulacao, setSimulacao] = useState(null);
@@ -60,20 +60,14 @@ export default function ScreenMinhaSimulacaoComponent({ id }) {
         <View></View>
    
       </View>
-{/* Título da página */}
 <View style={styles.header}>
   <Text style={styles.pageTitle}>Minha Simulação</Text>
 </View>
 
-{/* Cards lado a lado */}
 <View style={styles.cardsRow}>
-  {/* Card do produto */}
   <View style={styles.produtoCard}>
-    {/* Topo - título do produto */}
     <Text style={styles.cardTitle}>Título do produto</Text>
     <Text style={styles.produtoTitle}>{simulacao.produto.title}</Text>
-
-    {/* Rodapé - valor e prazo */}
     <View style={styles.produtoBottom}>
       <View style={styles.produtoColumn}>
         <Text style={styles.cardTitle}>Valor</Text>
@@ -92,9 +86,7 @@ export default function ScreenMinhaSimulacaoComponent({ id }) {
 <TouchableOpacity style={styles.resumoCard}
   onPress={() => setUsePrice(!usePrice)}
 >
-  {/* Card de resumo */}
   <View style={styles.resumoCardView}>
-    {/* Coluna 1 - valores */}
     <View style={styles.resumoColumn}>
       <Text style={styles.cardTitle}>Total com juros</Text>
       <Text style={styles.cardValueHighlight}>
@@ -108,12 +100,9 @@ export default function ScreenMinhaSimulacaoComponent({ id }) {
       )}
     </View>
 
-    {/* Coluna 2 - ícone de troca */}
     <View style={styles.resumoColumnCenter}>
       <Ionicons size={36} name="swap-horizontal" />
     </View>
-
-    {/* Coluna 3 - tipo atual */}
     <View style={styles.resumoColumn}>
       <Text style={styles.cardTitle}>Exibindo</Text>
       <Text style={styles.cardValueHighlight}>
@@ -125,15 +114,7 @@ export default function ScreenMinhaSimulacaoComponent({ id }) {
 
 </View>
 
-
-
-
-      {/* Título */}
-      <Text style={styles.listTitle}>Memória de Cálculo</Text>
-
-
-
-     {/* Cabeçalho da tabela */}
+  <Text style={styles.listTitle}>Memória de Cálculo</Text>
 <View style={styles.tableRowHeader}>
   <Text style={[styles.tableCell, styles.tableHeaderCell]}>Mês</Text>
   <Text style={[styles.tableCell, styles.tableHeaderCell]}>Parcela</Text>
@@ -142,7 +123,6 @@ export default function ScreenMinhaSimulacaoComponent({ id }) {
   <Text style={[styles.tableCell, styles.tableHeaderCell]}>Saldo Devedor</Text>
 </View>
 
-{/* Lista paginada */}
 <FlatList
   data={currentData}
   keyExtractor={(item) => String(item.mes)}
@@ -156,8 +136,6 @@ export default function ScreenMinhaSimulacaoComponent({ id }) {
     </View>
   )}
 />
-
-      {/* Paginação */}
       <View style={styles.pagination}>
         <TouchableOpacity
           style={[styles.pageButton, page === 1 && styles.pageButtonDisabled]}
@@ -193,15 +171,11 @@ export default function ScreenMinhaSimulacaoComponent({ id }) {
    
       </View>
 
-{/* Cards lado a lado */}
 <View style={styles.cardsRow}>
-  {/* Card do produto */}
   <View style={styles.produtoCard}>
-    {/* Topo - título do produto */}
     <Text style={styles.cardTitle}>Título do produto</Text>
     <Text style={styles.produtoTitle}>{simulacao.produto.title}</Text>
 
-    {/* Rodapé - valor e prazo */}
     <View style={styles.produtoBottom}>
       <View style={styles.produtoColumn}>
         <Text style={styles.cardTitle}>Valor</Text>
@@ -217,10 +191,7 @@ export default function ScreenMinhaSimulacaoComponent({ id }) {
       </View>
     </View>
   </View>
-
-  {/* Card de resumo */}
   <View style={styles.resumoCard}>
-    {/* Coluna 1 - valores */}
     <View style={styles.resumoColumn}>
       <Text style={styles.cardTitle}>Total com juros</Text>
       <Text style={styles.cardValueHighlight}>
@@ -236,16 +207,10 @@ export default function ScreenMinhaSimulacaoComponent({ id }) {
   </View>
 
 </View>
-
-
-
-
-      {/* Título */}
       <Text style={styles.listTitle}>Memória de Cálculo</Text>
 
 
 
-     {/* Cabeçalho da tabela */}
 <View style={styles.tableRowHeader}>
   <Text style={[styles.tableCell, styles.tableHeaderCell]}>Mês</Text>
   <Text style={[styles.tableCell, styles.tableHeaderCell]}>Parcela</Text>
@@ -254,7 +219,6 @@ export default function ScreenMinhaSimulacaoComponent({ id }) {
   <Text style={[styles.tableCell, styles.tableHeaderCell]}>Saldo Devedor</Text>
 </View>
 
-{/* Lista paginada */}
 <FlatList
   data={currentData}
   keyExtractor={(item) => String(item.mes)}
@@ -269,7 +233,6 @@ export default function ScreenMinhaSimulacaoComponent({ id }) {
   )}
 />
 
-      {/* Paginação */}
       <View style={styles.pagination}>
         <TouchableOpacity
           style={[styles.pageButton, page === 1 && styles.pageButtonDisabled]}

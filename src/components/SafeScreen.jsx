@@ -1,6 +1,6 @@
 import { View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
-import { COLORS } from '../../styles/COLORS';
+import { COLORS } from '../../src/styles/COLORS';
 
 const SafeScreen = ( {children} ) => {
     const insets = useSafeAreaInsets();

@@ -1,15 +1,11 @@
-// CompareCard.js
-import { useState } from "react";
 import { View, Text, TouchableOpacity } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
-import { styles } from "../../src/styles/compareSimulacaoCard.styles.js";
-import { COLORS } from "../../src/styles/COLORS.js";
+import { styles } from "../styles/compareSimulacaoCard.styles.js";
+import { COLORS } from "../styles/COLORS.js";
 
 import { useWindowDimensions } from "react-native";
 
-
-
-export default function CompareSimulacoesCard({
+export default function CardCompareSimulacoes({
   comparar,
   setComparar,
   selectingSide,
@@ -19,34 +15,17 @@ export default function CompareSimulacoesCard({
 const { width } = useWindowDimensions();
 const isSmallScreen =  width < 600;
 
-
-  // Função para lidar com seleção/deseleção
-//   const handlePress = (side) => {
-//     const currentSim = comparar[side === "left" ? "sim1" : "sim2"];
-//     if (selectingSide === side && currentSim) {
-//       // Clicou novamente → desceleciona
-//       setComparar((prev) => ({
-//         ...prev,
-//         [side === "left" ? "sim1" : "sim2"]: null,
-//       }));
-//       setSelectingSide(null);
-//     } else {
-//       setSelectingSide(side);
-//     }
-//   };
   const handlePress = (side) => {
     const key = side === "left" ? "sim1" : "sim2";
     const currentSim = comparar[key];
 
     if (currentSim) {
-      // já existe simulação → desmarcar
       setComparar((prev) => ({
         ...prev,
         [key]: null,
       }));
       setSelectingSide(null);
     } else {
-      // ainda não tem → entra em modo de seleção
       setSelectingSide(side);
     }
   };
@@ -142,7 +121,6 @@ const BoxSimulacao = ({ sim }) => {
 
 
 
-// Placeholder
 const Placeholder = ({ text, isSelected}) => (
 
   <View style={[styles.comparePlaceholder,

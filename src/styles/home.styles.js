@@ -1,4 +1,3 @@
-// styles/home.styles.js
 import { StyleSheet } from "react-native";
 import { COLORS } from "./COLORS";
 
@@ -38,7 +37,7 @@ headerCenter: {
   flexDirection: "row",
   justifyContent: "space-between",
   alignItems: "center",
-  flexWrap: "nowrap", // evita quebra
+  flexWrap: "nowrap", 
   paddingHorizontal:10
 },
 
@@ -91,17 +90,14 @@ headerCenter: {
   addButton: {
     flexDirection: "row",
     alignItems: "center",
-
-    justifyContent: "center", // centraliza conteúdo horizontalmente
+    justifyContent: "center", 
     backgroundColor: COLORS.primary,
     paddingHorizontal: 16,
     paddingVertical: 10,
     borderRadius: 24,
     flexShrink: 1,
-    
-  alignSelf: "flex-end", // mantém o botão à direita quando há espaço
-
-  maxWidth: "100%", // permite que ele se ajuste ao espaço disponível
+  alignSelf: "flex-end", 
+  maxWidth: "100%",
 
   },
   
@@ -109,9 +105,7 @@ headerCenter: {
     color: COLORS.white,
     fontWeight: "600",
     flexWrap:"wrap",
-    
-  textAlign: "center", // centraliza o texto dentro do botão
-
+  textAlign: "center", 
     marginLeft: 4,
   },
 
@@ -329,18 +323,6 @@ divider: {
   marginHorizontal: 8,
 },
 
-// pickerContainer: {
-//   flex: 1,
-//   justifyContent: "center",
-//   borderBottomWidth: 1,
-//   borderBottomColor: "rgba(0,0,0,0.2)",
-// },
-
-// picker: {
-//   height: 40,
-//   color: COLORS.text,
-//   fontSize: 16,
-// },
 pickerContainer: {
   flex: 1,
   backgroundColor: "#F9F9F9",
@@ -420,7 +402,7 @@ clearButton: {
   flexDirection: "row",
   alignItems: "center",
   justifyContent: "center",
-  backgroundColor: "#FF4C4C",   // vermelho mais chamativo
+  backgroundColor: "#FF4C4C",   
   paddingVertical: 10,
   paddingHorizontal: 18,
   borderRadius: 25,
@@ -516,7 +498,7 @@ simularButtonText: {
   color: "#fff",
   fontWeight: "bold",
   textAlign: "center",
-  fontSize: 16, // antes 14
+  fontSize: 16, 
 },
 viewJuros:{
   alignSelf: "center",

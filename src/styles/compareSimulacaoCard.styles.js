@@ -33,7 +33,7 @@ inputRow: {
   flexDirection: "row",
   flexWrap: "wrap",
   alignItems: "center",
-  justifyContent: "space-between", // <- centraliza horizontalmente
+  justifyContent: "space-between", 
   alignContent: 'center',
   marginBottom: 16,
 },

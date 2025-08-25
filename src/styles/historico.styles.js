@@ -37,7 +37,7 @@ headerCenter: {
   flexDirection: "row",
   justifyContent: "space-between",
   alignItems: "center",
-  flexWrap: "nowrap", // evita quebra
+  flexWrap: "nowrap", 
   paddingHorizontal:10
 },
 
@@ -91,16 +91,16 @@ headerCenter: {
     flexDirection: "row",
     alignItems: "center",
 
-    justifyContent: "center", // centraliza conteúdo horizontalmente
+    justifyContent: "center", 
     backgroundColor: COLORS.primary,
     paddingHorizontal: 16,
     paddingVertical: 10,
     borderRadius: 24,
     flexShrink: 1,
     
-  alignSelf: "flex-end", // mantém o botão à direita quando há espaço
+  alignSelf: "flex-end", 
 
-  maxWidth: "100%", // permite que ele se ajuste ao espaço disponível
+  maxWidth: "100%", 
 
   },
   
@@ -109,7 +109,7 @@ headerCenter: {
     fontWeight: "600",
     flexWrap:"wrap",
     
-  textAlign: "center", // centraliza o texto dentro do botão
+  textAlign: "center",
 
     marginLeft: 4,
   },

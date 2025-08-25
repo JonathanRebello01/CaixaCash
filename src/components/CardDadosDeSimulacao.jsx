@@ -1,4 +1,3 @@
-// SimuleCard.js
 import React, { useEffect } from "react";
 import { View, Text, TextInput, TouchableOpacity } from "react-native";
 import { Picker } from "@react-native-picker/picker";
@@ -6,7 +5,7 @@ import { styles } from "../styles/home.styles";
 import { COLORS } from "../styles/COLORS";
 import { Ionicons } from "@expo/vector-icons";
 
-export const SimuleCard = ({onChangeValor, onChangeMeses}) => {
+export const CardDadosDeSimulacao = ({onChangeValor, onChangeMeses}) => {
   const [valor, setValor] = React.useState("");
   const [meses, setMeses] = React.useState();
   const parcela = valor && meses ? (parseFloat(valor) / meses).toFixed(2) : null;
@@ -31,7 +30,6 @@ export const SimuleCard = ({onChangeValor, onChangeMeses}) => {
 
       <View style={styles.inputRow}>
 
-        {/* Input de Valor */}
        <View style={styles.valorInputContainer}>
           <Text style={styles.currencySymbol}>R$:</Text>
           <TextInput
@@ -51,10 +49,8 @@ export const SimuleCard = ({onChangeValor, onChangeMeses}) => {
           />
         </View>
 
-        {/* Divider */}
         <View style={styles.divider} />
 
-        {/* Picker de Meses */}
            <View style={styles.mesesSelector}>
             <Text style={styles.textSelector}>
               Qual é o seu prazo de pagamento?
@@ -77,8 +73,6 @@ export const SimuleCard = ({onChangeValor, onChangeMeses}) => {
           </View>
       </View>
 
-
-{/* Chips de valores rápidos */}
 <View style={styles.quickValues}>
   {["500", "1000", "5000", "10000"].map((v) => (
     <TouchableOpacity
@@ -96,7 +90,6 @@ export const SimuleCard = ({onChangeValor, onChangeMeses}) => {
 </View>
 
 
-         {/* Pré-visualização */}
       <View style={styles.previewBox}>
         <Text style={styles.previewText}>Valor: {valor ? `R$ ${valor}` : "—"}</Text>
         <Text style={styles.previewText}>Prazo: {meses} meses</Text>
@@ -105,15 +98,6 @@ export const SimuleCard = ({onChangeValor, onChangeMeses}) => {
         )}
       </View>
 
-      {/* Botão Simular */}
-      {/* <TouchableOpacity
-        style={styles.simularButton}
-        onPress={() => onSimular?.({ valor, meses })}
-      >
-        <Text style={styles.simularButtonText}>Simular</Text>
-      </TouchableOpacity> */}
-
-   {/* Botão Limpar */}
 <TouchableOpacity
   style={styles.clearButton}
   onPress={() => {
@@ -126,8 +110,4 @@ export const SimuleCard = ({onChangeValor, onChangeMeses}) => {
 </TouchableOpacity>
     </View>
   );
-
-
- 
-
 };
