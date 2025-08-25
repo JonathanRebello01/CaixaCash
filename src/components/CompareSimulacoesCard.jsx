@@ -47,8 +47,15 @@ export default function CompareSimulacoesCard({
 
   return (
     <View style={styles.compareCard}>
+      <Text style={styles.simuleTitle}>Compare duas Simulações realizadas</Text>
+        <Text style={styles.helperText}>
+          Clique nos botões indicados para selecionar as simulações, depois verifique qual produto lhe atende melhor! (será usado tabela PRICE para simulações com financiamentos)
+        </Text>
+
+      <View style={styles.inputRow}>
+              
       <TouchableOpacity 
-        style={styles.comparePlaceholder}
+        style={styles.compareSelect}
         onPress={() => handlePress("left")}>
         {comparar.sim1 ? (
           <BoxSimulacao sim={comparar.sim1} isSelected={selectingSide === "left"} />
@@ -60,21 +67,18 @@ export default function CompareSimulacoesCard({
         )}
       </TouchableOpacity>
 
-       <TouchableOpacity
-        style={[
-          styles.compareIconContainer,
-          selectingSide ? { backgroundColor: COLORS.primary } : null,
-        ]}
+       <View
+        style={styles.compareIconContainer}
       >
         <Ionicons
           name="swap-horizontal-outline"
           size={32}
           color={selectingSide ? "#fff" : COLORS.text}
         />
-      </TouchableOpacity>
+      </View>
 
       <TouchableOpacity 
-      style={styles.comparePlaceholder}  
+      style={styles.compareSelect}  
       onPress={() => handlePress("right")}>
         {comparar.sim2 ? (
           <BoxSimulacao sim={comparar.sim2} isSelected={selectingSide === "right"} />
@@ -86,19 +90,50 @@ export default function CompareSimulacoesCard({
         )}
       </TouchableOpacity>
     </View>
+    </View>
   );
 }
 
-const BoxSimulacao = ({ sim }) => (
-  
-       <View style={styles.compareBox}>
-        <Text style={styles.compareValue}>R$ {sim.cliente.valorSimulacao}</Text>
-        <Text style={styles.comparePrazo}>{sim.cliente.mesesSimulacao} meses</Text>
-        <Text style={styles.compareParcela}>
-          Parcela: R$ {(sim.cliente.valorSimulacao / sim.cliente.mesesSimulacao).toFixed(2)}
-        </Text>
+const BoxSimulacao = ({ sim }) => {
+  const valor = parseFloat(sim.cliente.valorSimulacao);
+  const prazo = parseInt(sim.cliente.mesesSimulacao);
+  const parcela = parseFloat(sim.simulacaoPRICE.parcelaMensal);
+  const totalComJuros = parseFloat(sim.simulacaoPRICE.valorTotalComJuros);
+  const jurosMensal = parseFloat(sim.jurosMensal);
+
+  return (
+    <View style={styles.compareBox}>
+      <Text style={styles.cardTitle}>{sim.produto.title}</Text>
+
+      <View style={styles.infoRow}>
+        <Text style={styles.label}>Valor solicitado</Text>
+        <Text style={styles.value}>R$ {valor.toLocaleString("pt-BR", { minimumFractionDigits: 2 })}</Text>
       </View>
-);
+
+      <View style={styles.infoRow}>
+        <Text style={styles.label}>Prazo</Text>
+        <Text style={styles.value}>{prazo} meses</Text>
+      </View>
+
+      <View style={styles.infoRow}>
+        <Text style={styles.label}>Parcela mensal</Text>
+        <Text style={styles.value}>R$ {parcela.toLocaleString("pt-BR", { minimumFractionDigits: 2 })}</Text>
+      </View>
+
+      <View style={styles.infoRow}>
+        <Text style={styles.label}>Total com juros</Text>
+        <Text style={styles.value}>R$ {totalComJuros.toLocaleString("pt-BR", { minimumFractionDigits: 2 })}</Text>
+      </View>
+
+      <View style={styles.infoRow}>
+        <Text style={styles.label}>Juros mensal</Text>
+        <Text style={styles.value}>{jurosMensal.toFixed(2)}%</Text>
+      </View>
+    </View>
+  );
+};
+
+
 
 // Placeholder
 const Placeholder = ({ text, isSelected}) => (

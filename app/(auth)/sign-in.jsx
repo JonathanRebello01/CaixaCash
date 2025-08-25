@@ -10,7 +10,7 @@ export default function Page() {
 
 
   const onInviteSignIn=()=>{
-        router.replace('/(root)/HomeScreen')
+        router.replace('/(root)/ProdutosDisponiveis')
   }
 
 

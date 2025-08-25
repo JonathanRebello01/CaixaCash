@@ -44,8 +44,8 @@ export const EmprestimoItem = ({prazoCliente, item, onDelete, onSimular }) => {
     </Text>
   </View>
 
-  <TouchableOpacity style={styles.simularButtonsm} onPress={() => onSimular(item)}>
-    <Text style={styles.simularButtonTextsm}>Simular com juros</Text>
+  <TouchableOpacity style={[styles.simularButtonsm, disabled ? { backgroundColor: "black" } : {}]} onPress={() => onSimular(item)}>
+    <Text style={[styles.simularButtonTextsm, disabled ? { color: "white" } : {}  ]}>Simular Empréstimo</Text>
   </TouchableOpacity>
 </View>
 
@@ -69,7 +69,7 @@ export const EmprestimoItem = ({prazoCliente, item, onDelete, onSimular }) => {
 
           <View style={{ flexDirection: "column", marginEnd: 5,}}>
             <TouchableOpacity
-              style={[styles.simularButton, , disabled ? { backgroundColor: "black" } : {}   ]}
+              style={[styles.simularButton, disabled ? { backgroundColor: "black" } : {}   ]}
               onPress={() => onSimular(item)}
               
 

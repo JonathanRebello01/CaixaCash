@@ -8,13 +8,7 @@ export const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: COLORS.background,
   },
-  dir:{
-    flexDirection:"column",
-    justifyContent: "center",
-    border: 5,
-    borderColor:"bla",
-    alignItems:"center"
-  },  
+ 
   content: {
     paddingVertical: 20,
     paddingHorizontal: 40,
@@ -272,6 +266,8 @@ input: {
   borderWidth: 1,
   borderColor: COLORS.border,
 },
+
+
 simuleCard: {
   backgroundColor: COLORS.card,
   borderRadius: 16,
@@ -304,12 +300,7 @@ simuleCard: {
     fontWeight: "bold",
   },
 
-simuleTitle: {
-  fontSize: 20,
-  fontWeight: "600",
-  color: COLORS.text,
-  marginBottom: 16,
-},
+
 
 inputRow: {
   flexDirection: "row",
@@ -370,6 +361,12 @@ helperText: {
   fontSize: 14,
   color: COLORS.textLight,
   marginBottom: 12,
+},
+simuleTitle: {
+  fontSize: 20,
+  fontWeight: "600",
+  color: COLORS.text,
+  marginBottom: 16,
 },
 
 quickValues: {
@@ -538,7 +535,7 @@ emprestimoCardSmall: {
   marginHorizontal: 10,
   marginVertical: 8,
   padding: 16,
-  height: 200,
+  height: 220,
   alignItems: "baseline",
   justifyContent: "center",
   shadowColor: COLORS.shadow,
@@ -628,6 +625,7 @@ simularButtonsm: {
 simularButtonTextsm: {
   color: "#fff",
   fontWeight: "bold",
+  textAlign: "center",
   fontSize: 16,
 },
 

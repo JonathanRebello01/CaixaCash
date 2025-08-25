@@ -148,10 +148,9 @@ const CadastrarProduto = () => {
          
 
         <View style={styles.jurosContainer}>
-          <Text style={styles.currencySymbol}>%</Text>
           <TextInput
             style={styles.jurosInput}
-            placeholder="0.00 (a.a)"
+            placeholder="0.00 % (a.a)"
             placeholderTextColor={COLORS.textinLight}
             value={juros}
             onChangeText={(text) => {

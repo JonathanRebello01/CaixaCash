@@ -30,8 +30,8 @@ export default function ProdutosDisponiveis() {
   const [refreshing, setRefreshing] = useState(false);
   
   const [showModal, setShowModal] = useState(false);
-  const [showModalLogout, setShowModalLogout] = useState(false);
   const [selectedId, setSelectedId] = useState(null);
+  const [showModalLogout, setShowModalLogout] = useState(false);
   const [valorSimulacao, setValorSimulacao] = useState(1)
   const [mesesSimulacao, setMesesSimulacao] = useState()
 
@@ -286,8 +286,8 @@ useFocusEffect(
       <ConfirmDialog
         open={showModal}
         onOpenChange={setShowModal}
-        title="Excluir transação"
-        message="Tem certeza que deseja excluir esta transação?"
+        title="Excluir Produto"
+        message="Tem certeza que deseja excluir este produto?"
         onConfirm={() => {
           deleteEmprestimo(selectedId)
           setShowModal(false)

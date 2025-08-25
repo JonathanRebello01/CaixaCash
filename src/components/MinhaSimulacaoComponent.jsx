@@ -3,8 +3,11 @@ import { View, Text, FlatList, Switch, ActivityIndicator, TouchableOpacity } fro
 import { styles } from "../styles/simulacao.styles.js";
 import { COLORS } from "../styles/COLORS.js";
 import { Ionicons } from "@expo/vector-icons";
+import { useRouter } from "expo-router";
 
 export default function ScreenMinhaSimulacaoComponent({ id }) {
+    const router = useRouter();
+  
   const [simulacao, setSimulacao] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [usePrice, setUsePrice] = useState(true);
@@ -49,6 +52,14 @@ export default function ScreenMinhaSimulacaoComponent({ id }) {
 {simulacao.produto.category === "FINANCIAMENTO" || simulacao.produto.category === "FINANCIAMENTO_HAB" ? (
 
  <View style={styles.container}>
+  <View style={styles.header}>
+        <TouchableOpacity style={styles.backButton} onPress={() => router.back()}>
+          <Ionicons name="arrow-back" size={24} color={COLORS.text} />
+        </TouchableOpacity>
+        <Text style={styles.headerTitle}>Minha Simulação</Text>
+        <View></View>
+   
+      </View>
 {/* Título da página */}
 <View style={styles.header}>
   <Text style={styles.pageTitle}>Minha Simulação</Text>
@@ -173,10 +184,14 @@ export default function ScreenMinhaSimulacaoComponent({ id }) {
 
 (
  <View style={styles.container}>
-{/* Título da página */}
-<View style={styles.header}>
-  <Text style={styles.pageTitle}>Minha Simulação</Text>
-</View>
+  <View style={styles.header}>
+        <TouchableOpacity style={styles.backButton} onPress={() => router.back()}>
+          <Ionicons name="arrow-back" size={24} color={COLORS.text} />
+        </TouchableOpacity>
+        <Text style={styles.headerTitle}>Minha Simulação</Text>
+        <View></View>
+   
+      </View>
 
 {/* Cards lado a lado */}
 <View style={styles.cardsRow}>

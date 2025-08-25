@@ -7,7 +7,21 @@ export const styles = StyleSheet.create({
     backgroundColor: COLORS.background,
     padding: 16,
   },
-
+  header: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    paddingVertical: 15,
+  },
+  headerTitle: {
+    fontSize: 20,
+    fontWeight: "700",
+    marginEnd: 25,
+    color: COLORS.primary,
+  },
+  backButton: {
+    padding: 5,
+  },
   loadingContainer: {
     flex: 1,
     justifyContent: "center",
@@ -193,10 +207,7 @@ switchLabel: {
   fontWeight: "600",
   color: COLORS.text,
 },
-/* Título */
-header: {
-  marginBottom: 16,
-},
+
 pageTitle: {
   fontSize: 20,
   fontWeight: "bold",
