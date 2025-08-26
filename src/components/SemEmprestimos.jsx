@@ -1,6 +1,6 @@
 import { Ionicons } from "@expo/vector-icons";
 import { Text, TouchableOpacity, View } from "react-native";
-import { styles } from "../styles/home.styles"; 
+import { styles } from "../styles/home.styles.web"; 
 import { COLORS } from "../styles/COLORS"; 
 import { useRouter } from "expo-router";
 

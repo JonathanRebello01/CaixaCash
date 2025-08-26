@@ -1,5 +1,5 @@
 import { View, ActivityIndicator } from "react-native";
-import { styles } from "../styles/home.styles";
+import { styles } from "../styles/home.styles.web";
 import { COLORS } from "../styles/COLORS";
 const PageLoader = () => {
   return (

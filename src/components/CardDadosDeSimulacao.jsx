@@ -1,7 +1,8 @@
 import React, { useEffect } from "react";
 import { View, Text, TextInput, TouchableOpacity } from "react-native";
 import { Picker } from "@react-native-picker/picker";
-import { styles } from "../styles/home.styles";
+import { styles } from "../styles/home.styles.web";
+import { Platform } from "react-native";
 import { COLORS } from "../styles/COLORS";
 import { Ionicons } from "@expo/vector-icons";
 
@@ -53,7 +54,7 @@ export const CardDadosDeSimulacao = ({onChangeValor, onChangeMeses}) => {
 
            <View style={styles.mesesSelector}>
             <Text style={styles.textSelector}>
-              Qual é o seu prazo de pagamento?
+              Prazo de pagamento:
             </Text>
           
             <View style={styles.inputContainerMeses}>
@@ -72,22 +73,24 @@ export const CardDadosDeSimulacao = ({onChangeValor, onChangeMeses}) => {
             </View>
           </View>
       </View>
+{Platform.OS === "web" ? 
 
-<View style={styles.quickValues}>
-  {["500", "1000", "5000", "10000"].map((v) => (
-    <TouchableOpacity
-      key={v}
-      onPress={() => {
-        const atual = parseInt(valor || "0");
-        const novo = atual + parseInt(v);
-        setValor(String(novo));
-      }}
-      style={styles.chip}
-    >
-      <Text style={styles.chipText}>+ R$ {parseInt(v).toLocaleString()}</Text>
-    </TouchableOpacity>
-  ))}
-</View>
+    <>
+      <View style={styles.quickValues}>
+        {["500", "1000", "5000", "10000"].map((v) => (
+          <TouchableOpacity
+            key={v}
+            onPress={() => {
+              const atual = parseInt(valor || "0");
+              const novo = atual + parseInt(v);
+              setValor(String(novo));
+            }}
+            style={styles.chip}
+          >
+            <Text style={styles.chipText}>+ R$ {parseInt(v).toLocaleString()}</Text>
+          </TouchableOpacity>
+        ))}
+      </View>
 
 
       <View style={styles.previewBox}>
@@ -96,18 +99,23 @@ export const CardDadosDeSimulacao = ({onChangeValor, onChangeMeses}) => {
         {parcela && (
           <Text style={styles.previewHighlight}>Parcela sem juros: R$ {parcela}</Text>
         )}
-      </View>
+      </View> 
+            <TouchableOpacity
+        style={styles.clearButton}
+        onPress={() => {
+          setValor("");
+          setMeses(0);
+        }}
+      >
+          <Ionicons name="trash-outline" size={18} color="#fff" />
+        <Text style={styles.clearButtonText}>Limpar</Text>
+      </TouchableOpacity>
+      </>
+      :
 
-<TouchableOpacity
-  style={styles.clearButton}
-  onPress={() => {
-    setValor("");
-    setMeses(0);
-  }}
->
-    <Ionicons name="trash-outline" size={18} color="#fff" />
-  <Text style={styles.clearButtonText}>Limpar</Text>
-</TouchableOpacity>
+       <></>
+
+      }
     </View>
   );
 };

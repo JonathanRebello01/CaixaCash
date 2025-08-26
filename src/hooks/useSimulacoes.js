@@ -1,7 +1,7 @@
 import { useCallback, useState } from "react";
 import { Alert } from "react-native";
 
-const API_URL = "http://localhost:5001";
+const API_URL = "http://172.29.192.1:5001";
 
 export const useSimulacoes = () => {
   const [simulacoes, setSimulacoes] = useState([]);

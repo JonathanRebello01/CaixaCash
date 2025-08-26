@@ -4,16 +4,20 @@ import { useCallback, useEffect, useState } from "react";
 
 import { useEmprestimos } from "../../../src/hooks/useEmprestimos";
 import PageLoader from "../../../src/components/PageLoader.jsx";
-import { styles } from "../../../src/styles/home.styles.js";
+
+import { Platform } from "react-native";
+
+const styles = Platform.OS === "web"
+
+  ? require("../../../src/styles/home.styles.web.js").styles
+  : require("../../../src/styles/home.styles.mobile.js").styles;
+
 import { Ionicons } from "@expo/vector-icons";
 import { CardDadosDeSimulacao } from "../../../src/components/CardDadosDeSimulacao.jsx";
 import { CardProduto } from "../../../src/components/CardProduto.jsx";
 import SemEmprestimos from "../../../src/components/SemEmprestimos.jsx";
 import { COLORS } from "../../../src/styles/COLORS.js";
-
-import { ConfirmDialog } from "../../../src/components/ConfirmDialog.jsx";
-import FlashMessage, { showMessage } from "react-native-flash-message";
-import { ScrollView } from "react-native-web";
+import { showMessage } from "react-native-flash-message";
 import { useWindowDimensions } from "react-native";
 import showToast from "../../../src/utils/util.js";
 
@@ -196,10 +200,28 @@ useFocusEffect(
 
   
   return (
-    <ScrollView showsVerticalScrollIndicator={false} style={styles.container}>
-      <View style={styles.content}>
-     
-        <View style={styles.header}>
+    <FlatList
+      data={emprestimos}
+      numColumns={Platform.OS === "web" ? 2 : 1}
+      contentContainerStyle={{
+        paddingHorizontal: Platform.OS === "web" ? 30 : 10,
+        paddingBottom: 20,
+        flexGrow: 1,
+      }}
+         
+      keyExtractor={(item) => item.id.toString()}
+      renderItem={({ item }) => (
+        <CardProduto
+          prazoCliente={mesesSimulacao}
+          item={item}
+          onDelete={handleDelete}
+          onSimular={handleSimular}
+        />
+      )}
+      ListEmptyComponent={<SemEmprestimos />}
+      ListHeaderComponent={
+        <>
+          <View style={styles.header}>
           <View style={styles.headerLeft}>
             <Image
               source={require("../../../assets/images/icon.png")}
@@ -235,56 +257,23 @@ useFocusEffect(
             </TouchableOpacity>
 
           </View>
-        </View>
-
-        
-
-        <CardDadosDeSimulacao onChangeValor={setValorSimulacao} onChangeMeses={setMesesSimulacao} />
-
-
-
-        <View style={styles.emprestimosHeaderContainer}>
-          <Text style={styles.sectionTitle}>Seus produtos cadastrados:</Text>
-        </View>
-      </View>
-
-
-      <View style={styles.lista}>
-        <FlatList
-          style={styles.emprestimosList}
-          data={emprestimos}
-          numColumns={2}
-          renderItem={({ item }) => <CardProduto prazoCliente={mesesSimulacao} item={item} onDelete={handleDelete} onSimular={handleSimular} />}
-          ListEmptyComponent={<SemEmprestimos />}
-          showsVerticalScrollIndicator={false}
-          refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
-        />
-      </View>
- 
-      <ConfirmDialog
-        open={showModal}
-        onOpenChange={setShowModal}
-        title="Excluir Produto"
-        message="Tem certeza que deseja excluir este produto?"
-        onConfirm={() => {
-          deleteEmprestimo(selectedId)
-          setShowModal(false)
-        }}
-      />
-
-      <ConfirmDialog
-        open={showModalLogout}
-        onOpenChange={setShowModalLogout}
-        title="Deslogar"
-        message="Tem certeza que sair?"
-        onConfirm={() => {
-          router.replace('/(auth)/sign-in') 
-          setShowModalLogout(false)
-        }}
-      />
-
-      <FlashMessage position="bottom" />
-
-    </ScrollView>
+                    </View>
+  
+          <CardDadosDeSimulacao
+            onChangeValor={setValorSimulacao}
+            onChangeMeses={setMesesSimulacao}
+          />
+  
+          <View style={styles.emprestimosHeaderContainer}>
+            <Text style={styles.sectionTitle}>Seus produtos cadastrados:</Text>
+          </View>
+        </>
+      }
+      refreshControl={
+        <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+      }
+      showsVerticalScrollIndicator={false}
+    />
   );
+  
 }

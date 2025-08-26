@@ -200,7 +200,9 @@ headerCenter: {
 
   lista: {
     flex:1,
-    marginHorizontal: 50
+    marginBottom: 10,
+    paddingVertical: 5,
+    paddingHorizontal: 40
   },
 
   emprestimosList: {
@@ -229,9 +231,7 @@ simuleCard: {
     borderBottomColor: COLORS.border,
     paddingBottom: 0,
     marginBottom: 8,
-    fontFamily: 'caixa-regular',
-    outlineStyle: 'none', 
-
+    fontFamily: 'caixa-regular'
   },
 
   currencySymbol: {
@@ -245,8 +245,7 @@ simuleCard: {
     color: COLORS.income,
     fontSize: 36,
     fontWeight: "bold",
-    fontFamily: 'caixa-regular',
-    outlineStyle: 'none', 
+    fontFamily: 'caixa-regular'
 
   },
 
@@ -279,9 +278,11 @@ pickerContainer: {
 },
 
 picker: {
-  height: 48,
+  height: 62,
   paddingHorizontal: 10,
   fontSize: 16,
+  borderRadius: 16,
+  marginBottom: 30,
   color: COLORS.text,
 },
 

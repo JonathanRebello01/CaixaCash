@@ -45,22 +45,20 @@ headerCenter: {
 },
 
   headerLogo: {
-    width: 75,
-    height: 75,
+    width: 40,
+    height: 40,
   },
 
   welcomeText: {
-    fontSize: 12,
+    fontSize: 8,
     flexWrap:"wrap",
     color: COLORS.textLight,
-    marginBottom: 2,
-    marginStart: 0,
     fontFamily: 'caixa-regular',
   },
 
 
   usernameText: {
-    fontSize: 14,
+    fontSize: 12,
     flexWrap:"wrap",
     fontWeight: "600",
     color: COLORS.text,
@@ -94,8 +92,8 @@ headerCenter: {
     fontWeight: "600",
     flexWrap:"wrap",
   textAlign: "center", 
-    marginLeft: 4,
     fontFamily: 'caixa-regular',
+    fontSize: 10
 
   },
 
@@ -224,7 +222,7 @@ simuleCard: {
 },
 
  valorInputContainer: {
-  flex:2,
+  flex:5,
     flexDirection: "row",
     alignItems: "center",
     borderBottomWidth: 1,
@@ -243,7 +241,7 @@ simuleCard: {
   valorInpt: {
     flex: 1,
     color: COLORS.income,
-    fontSize: 36,
+    fontSize: 28,
     fontWeight: "bold",
     fontFamily: 'caixa-regular'
 
@@ -259,7 +257,6 @@ valorContainer: {
   flex: 2,
   marginRight: 8,
 },
-
 
 
 divider: {
@@ -278,14 +275,15 @@ pickerContainer: {
 },
 
 picker: {
-  height: 48,
+  height: 52,
+  borderRadius: 16,
   paddingHorizontal: 10,
-  fontSize: 16,
+  fontSize: 10,
   color: COLORS.text,
 },
 
 helperText: {
-  fontSize: 14,
+  fontSize: 8,
   color: COLORS.textLight,
   marginBottom: 12,
   fontFamily: 'caixa-regular'
@@ -293,10 +291,10 @@ helperText: {
 },
 
 simuleTitle: {
-  fontSize: 20,
+  fontSize: 16,
   fontWeight: "600",
   color: COLORS.text,
-  marginBottom: 16,
+  marginBottom: 8,
   fontFamily: 'caixa-bold'
 
 },
@@ -410,7 +408,7 @@ categoryIconContainer: {
   marginRight: 12,
 },
 emprestimoAmount: {
-  fontSize: 18,
+  fontSize: 16,
   fontWeight: "700",
   color: COLORS.expense,
   textAlign: "center",
