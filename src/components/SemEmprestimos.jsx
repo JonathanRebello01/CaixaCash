@@ -15,7 +15,7 @@ const SemEmprestimos = () => {
         color={COLORS.textLight}
         style={styles.emptyStateIcon}
       />
-      <Text style={styles.emptyStateTitle}>Voçe não tem empréstimos cadastrados</Text>
+      <Text style={styles.emptyStateTitle}>Você não tem empréstimos cadastrados</Text>
       <Text style={styles.emptyStateText}>
         Cadastre novos produtos de empréstimo
       </Text>

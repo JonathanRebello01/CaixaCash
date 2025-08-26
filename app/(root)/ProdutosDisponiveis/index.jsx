@@ -106,7 +106,7 @@ const salvarNoBanco = async (resultado) => {
     showToast("Simulação salva com sucesso");
 
     router.push({
-      pathname: "/(root)/ProdutosDisponiveis/ScreenMinhaSimulacao",
+      pathname: "/(root)/ProdutosDisponiveis/ScreenDetalhesSimulacao",
       params: { id: simulacaoCriada.id },
     });
 

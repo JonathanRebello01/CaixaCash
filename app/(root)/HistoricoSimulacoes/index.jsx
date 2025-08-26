@@ -129,7 +129,7 @@ export default function ScreenHistoricoSimulacoes() {
                 setSelectingSide(null); 
               } else {
                 router.push({
-                  pathname: "/(root)/HistoricoSimulacoes/ScreenMinhaSimulacao",
+                  pathname: "/(root)/HistoricoSimulacoes/ScreenDetalhesSimulacao",
                   params: { id: item.id },
                 });
               }
