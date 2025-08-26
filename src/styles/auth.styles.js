@@ -18,8 +18,8 @@ export const styles = StyleSheet.create({
     fontFamily:"caixa-regular"
   },
   illustration: {
-    height: 400,
-    width:1200
+    height: 200,
+    width: 600
   },
   title: {
     fontSize: 32,
@@ -40,6 +40,7 @@ export const styles = StyleSheet.create({
     color: COLORS.white,
     fontSize: 18,
     fontWeight: "600",
+    textAlign: "center",
     fontFamily: "caixa-bold"
   },
   footerContainer: {

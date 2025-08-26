@@ -5,11 +5,6 @@ const API_URL = "http://localhost:5001";
 
 export const useEmprestimos = () => {
   const [emprestimos, setEmprestimos] = useState([]);
-  const [summary, setSummary] = useState({
-    balance: 0,
-    income: 0,
-    expenses: 0,
-  });
   const [isLoading, setIsLoading] = useState(true);
 
   const fetchEmprestimos = useCallback(async () => {
@@ -23,29 +18,19 @@ export const useEmprestimos = () => {
     }
   }, []);
 
-  const fetchSummary = useCallback(async () => {
-    try {
-      const response = await fetch(`${API_URL}/summary?userId=`);
-      const data = await response.json();
-      if (data.length > 0) {
-        setSummary(data[0]); // json-server retorna array
-      }
-    } catch (error) {
-      console.error("Erro ao buscar resumo:", error);
-    }
-  }, []);
+
 
   const loadData = useCallback(async () => {
 
     setIsLoading(true);
     try {
-      await Promise.all([fetchEmprestimos(), fetchSummary()]);
+      await Promise.all([fetchEmprestimos()]);
     } catch (error) {
       console.error("Erro ao carregar dados:", error);
     } finally {
       setIsLoading(false);
     }
-  }, [fetchEmprestimos, fetchSummary]);
+  }, [fetchEmprestimos]);
 
   const deleteEmprestimo = async (id) => {
     try {
@@ -62,5 +47,5 @@ export const useEmprestimos = () => {
     }
   };
 
-  return { emprestimos, summary, isLoading, loadData, deleteEmprestimo };
+  return { emprestimos, isLoading, loadData, deleteEmprestimo };
 };

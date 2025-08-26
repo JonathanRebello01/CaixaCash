@@ -108,6 +108,8 @@ export const styles = StyleSheet.create({
     color: COLORS.text,
     fontFamily: 'caixa-regular',
 
+    outlineStyle: 'none', 
+
   },
 
   inputContainerName: {
@@ -129,6 +131,8 @@ export const styles = StyleSheet.create({
     color: COLORS.text,
     fontSize: 16,
     paddingVertical: 12,
+    outlineStyle: 'none', 
+    borderColor: "white"
   },
 
   inputContainerMeses: {
@@ -154,6 +158,7 @@ export const styles = StyleSheet.create({
     fontSize: 16,
     color: COLORS.text,
     fontFamily: 'caixa-regular',
+    outlineStyle: 'none', 
 
   },
 
