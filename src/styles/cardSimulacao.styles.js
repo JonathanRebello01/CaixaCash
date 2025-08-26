@@ -14,8 +14,8 @@ export const styles = StyleSheet.create({
     shadowOpacity: 0.12,
     shadowRadius: 4,
     elevation: 3,
+
   },
-  
   
   iconContainer: {
     width: 32,
@@ -32,6 +32,7 @@ export const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: "600",
     color: COLORS.text,
+    fontFamily: 'caixa-bold'
   },
   
   modeButton: {
@@ -45,37 +46,9 @@ export const styles = StyleSheet.create({
     color: "#fff",
     fontWeight: "600",
     fontSize: 12,
+    fontFamily: 'caixa-regular',
   },
-  
-  cardDetails: {
-    marginTop: 4,
-  },
-  
-  detailText: {
-    fontSize: 14,
-    color: COLORS.text,
-    marginBottom: 4,
-  },
-  
-  parcelaText: {
-    fontSize: 14,
-    fontWeight: "600",
-    color: COLORS.income,
-    marginTop: 4,
-  },
-  card: {
-    flex: 1,
-    backgroundColor: COLORS.card,
-    borderRadius: 16,
-    marginHorizontal: 10,
-    marginVertical: 8,
-    padding: 16,
-    shadowColor: COLORS.shadow,
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.12,
-    shadowRadius: 4,
-    elevation: 3,
-  },
+
   
   cardHeader: {
     flexDirection: "row",
@@ -85,66 +58,26 @@ export const styles = StyleSheet.create({
     marginBottom: 12,
   },
   
-  iconContainer: {
-    width: 32,
-    height: 32,
-    borderRadius: 16,
-    backgroundColor: "#F0F0F0",
-    alignItems: "center",
-    justifyContent: "center",
-    marginRight: 8,
-  },
-  
-  cardTitle: {
-    flex: 1,
-    fontSize: 16,
-    fontWeight: "600",
-    color: COLORS.text,
-  },
-  
-  modeButton: {
-    backgroundColor: COLORS.primary,
-    paddingHorizontal: 10,
-    paddingVertical: 4,
-    borderRadius: 8,
-  },
-  
-  modeButtonText: {
-    color: "#fff",
-    fontWeight: "600",
-    fontSize: 12,
-  },
-  
-  cardDetails: {
-    marginTop: 4,
-  },
-  
-  detailGroup: {
-    marginBottom: 8,
-  },
-  
-  label: {
-    fontSize: 13,
-    color: COLORS.textLight,
-  },
-  
   value: {
     fontSize: 14,
     fontWeight: "500",
     color: COLORS.text,
+    fontFamily: 'caixa-regular',
   },
-  
-  total: {
+  valuepreco: {
     fontSize: 14,
     fontWeight: "600",
     color: COLORS.primary,
+    fontFamily: 'caixa-regular',
   },
   
   parcela: {
     fontSize: 14,
     fontWeight: "600",
-    color: COLORS.income,
+    color: COLORS.expense,
+    fontFamily: 'caixa-regular',
   },
+
   quadrantContainer: {
     flexDirection: "row",
     flexWrap: "wrap",
@@ -167,30 +100,23 @@ export const styles = StyleSheet.create({
   
   label: {
     fontSize: 12,
-    color: COLORS.textLight,
+    color: COLORS.text,
     marginBottom: 4,
+    fontFamily: 'caixa-regular',
   },
   
-  value: {
-    fontSize: 14,
-    fontWeight: "500",
-    color: COLORS.text,
-  },
   
   total: {
     fontSize: 14,
     fontWeight: "600",
     color: COLORS.primary,
+    fontFamily: 'caixa-regular',
+
   },
   
-  parcela: {
-    fontSize: 14,
-    fontWeight: "600",
-    color: COLORS.income,
-  },
   deleteButton: {
     position: "relative",
-    backgroundColor: "#fff",
+    backgroundColor: COLORS.card,
     borderRadius: 16,
     padding: 4,
     elevation: 4,

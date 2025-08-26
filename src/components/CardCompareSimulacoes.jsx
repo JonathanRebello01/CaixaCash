@@ -59,7 +59,7 @@ const isSmallScreen =  width < 600;
         <Ionicons
           name="swap-horizontal-outline"
           size={32}
-          color={selectingSide ? "#fff" : COLORS.text}
+          color={ COLORS.text}
         />
       </View>
 

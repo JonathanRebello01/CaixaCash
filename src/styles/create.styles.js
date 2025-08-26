@@ -18,6 +18,8 @@ export const styles = StyleSheet.create({
     fontSize: 20,
     fontWeight: "700",
     color: COLORS.primary,
+    fontFamily: 'caixa-bold'
+
   },
   backButton: {
     padding: 5,
@@ -55,12 +57,14 @@ export const styles = StyleSheet.create({
     marginBottom: 20,
     gap: 10,
   },
-     textSelector: {
+    textSelector: {
     fontSize: 12,
     flexWrap:"wrap",
     color: COLORS.textLight,
     marginBottom: 2,
-    marginStart: 0
+    marginStart: 0,
+    fontFamily: 'caixa-regular',
+
   },
   typeButton: {
     flex: 1,
@@ -83,10 +87,10 @@ export const styles = StyleSheet.create({
     color: COLORS.text,
     fontSize: 16,
     fontWeight: "500",
+    fontFamily: 'caixa-regular',
+
   },
-  typeButtonTextActive: {
-    color: COLORS.white,
-  },
+
   jurosContainer: {
     flexDirection: "row",
     alignItems: "center",
@@ -94,19 +98,18 @@ export const styles = StyleSheet.create({
     borderBottomColor: COLORS.border,
     paddingBottom: 16,
     marginBottom: 20,
+    fontFamily: 'caixa-regular',
   },
-  currencySymbol: {
-    fontSize: 32,
-    fontWeight: "bold",
-    color: COLORS.text,
-    marginRight: 8,
-  },
+
   jurosInput: {
     flex: 1,
     fontSize: 36,
     fontWeight: "bold",
     color: COLORS.text,
+    fontFamily: 'caixa-regular',
+
   },
+
   inputContainerName: {
     flex: 2,
     flexDirection: "row",
@@ -117,13 +120,17 @@ export const styles = StyleSheet.create({
     padding: 4,
     marginBottom: 20,
     backgroundColor: COLORS.white,
+    fontFamily: 'caixa-regular',
+
   },
+
   picker: {
     flex: 1,
     color: COLORS.text,
     fontSize: 16,
     paddingVertical: 12,
   },
+
   inputContainerMeses: {
     flex: 1,
     flexDirection: "row",
@@ -134,16 +141,22 @@ export const styles = StyleSheet.create({
     padding: 4,
     marginBottom: 20,
     backgroundColor: COLORS.white,
+
   },
+
   inputIcon: {
     marginHorizontal: 12,
   },
+
   input: {
     flex: 1,
     padding: 12,
     fontSize: 16,
     color: COLORS.text,
+    fontFamily: 'caixa-regular',
+
   },
+
   sectionTitle: {
     fontSize: 18,
     fontWeight: "600",
@@ -152,12 +165,15 @@ export const styles = StyleSheet.create({
     marginTop: 10,
     flexDirection: "row",
     alignItems: "center",
+    fontFamily: 'caixa-bold'
   },
+
   categoryGrid: {
     flexDirection: "row",
     flexWrap: "wrap",
     gap: 10,
   },
+
   categoryButton: {
     flexDirection: "row",
     alignItems: "center",
@@ -168,20 +184,29 @@ export const styles = StyleSheet.create({
     borderColor: COLORS.border,
     backgroundColor: COLORS.white,
   },
+
   categoryButtonActive: {
     backgroundColor: COLORS.primary,
     borderColor: COLORS.primary,
   },
+
   categoryIcon: {
     marginRight: 6,
   },
+
   categoryButtonText: {
     color: COLORS.text,
     fontSize: 14,
+    fontFamily: 'caixa-regular',
+
   },
+
   categoryButtonTextActive: {
     color: COLORS.white,
+    fontFamily: 'caixa-regular',
+
   },
+
   loadingContainer: {
     padding: 20,
     alignItems: "center",

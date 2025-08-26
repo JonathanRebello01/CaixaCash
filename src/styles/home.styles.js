@@ -13,6 +13,7 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 40,
     paddingBottom: 0,
   },
+
   header: {
     flexDirection: "row",
     flex:1,
@@ -22,10 +23,12 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 0,
     paddingVertical: 12,
   },
+
   headerLeft: {
     flexDirection: "row",
     alignItems: "center",
   },
+
   headerRight: {
     flexDirection: "row-reverse",
     alignItems: "center",
@@ -41,43 +44,28 @@ headerCenter: {
   paddingHorizontal:10
 },
 
-  headerTitle: {
-    fontSize: 24,
-    fontWeight: "bold",
-    color: COLORS.text,
-  },
   headerLogo: {
     width: 75,
     height: 75,
   },
+
   welcomeText: {
     fontSize: 12,
     flexWrap:"wrap",
     color: COLORS.textLight,
     marginBottom: 2,
-    marginStart: 0
+    marginStart: 0,
+    fontFamily: 'caixa-regular',
   },
-    typeSelector: {
-    flexDirection: "row",
-    marginBottom: 20,
-    gap: 10,
-  },
-    mesesSelector: {
-    marginBottom: 20,
-    gap: 10,
-  },
-   textSelector: {
-    fontSize: 12,
-    flexWrap:"wrap",
-    color: COLORS.textLight,
-    marginBottom: 2,
-    marginStart: 0
-  },
+
+
   usernameText: {
     fontSize: 14,
     flexWrap:"wrap",
     fontWeight: "600",
     color: COLORS.text,
+    fontFamily: 'caixa-regular',
+
   },
 
   welcomeContainer: {
@@ -107,6 +95,8 @@ headerCenter: {
     flexWrap:"wrap",
   textAlign: "center", 
     marginLeft: 4,
+    fontFamily: 'caixa-regular',
+
   },
 
   logoutButton: {
@@ -119,71 +109,28 @@ headerCenter: {
     shadowRadius: 2,
     elevation: 1,
   },
-  balanceCard: {
-    backgroundColor: COLORS.card,
-    borderRadius: 20,
-    padding: 20,
-    marginBottom: 20,
-    shadowColor: COLORS.shadow,
-    shadowOffset: {
-      width: 0,
-      height: 2,
-    },
-    shadowOpacity: 0.1,
-    shadowRadius: 3,
-    elevation: 3,
-  },
-  balanceTitle: {
-    fontSize: 16,
-    color: COLORS.textLight,
-    marginBottom: 8,
-  },
-  balanceAmount: {
-    fontSize: 32,
-    fontWeight: "bold",
-    color: COLORS.text,
-    marginBottom: 20,
-  },
-  balanceStats: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-  },
-  balanceStatItem: {
-    flex: 1,
-    alignItems: "center",
-  },
-  statDivider: {
-    borderRightWidth: 1,
-    borderColor: COLORS.border,
-  },
-  balanceStatLabel: {
-    fontSize: 14,
-    color: COLORS.textLight,
-    marginBottom: 4,
-  },
-  balanceStatAmount: {
-    fontSize: 18,
-    fontWeight: "600",
-  },
+  
   sectionTitle: {
     fontSize: 18,
     fontWeight: "600",
     color: COLORS.text,
-    marginBottom: 15,
+    marginBottom: 8,
+    fontFamily: 'caixa-bold'
+
   },
-  emprestimoDate: {
-    fontSize: 12,
-    color: COLORS.textLight,
-  },
+
+
   emprestimosContainer: {
     marginBottom: 20,
   },
+
   loadingContainer: {
     flex: 1,
     justifyContent: "center",
     alignItems: "center",
     backgroundColor: COLORS.background,
   },
+
   emptyState: {
     backgroundColor: COLORS.card,
     borderRadius: 16,
@@ -197,22 +144,29 @@ headerCenter: {
     shadowRadius: 2,
     elevation: 2,
   },
+
   emptyStateIcon: {
     marginBottom: 16,
   },
+
   emptyStateTitle: {
     fontSize: 18,
     fontWeight: "600",
     color: COLORS.text,
     marginBottom: 8,
+    fontFamily: 'caixa-bold',
   },
+
   emptyStateText: {
     color: COLORS.textLight,
     fontSize: 14,
     textAlign: "center",
     marginBottom: 20,
     lineHeight: 20,
+    fontFamily: 'caixa-regular',
+
   },
+
   emptyStateButton: {
     backgroundColor: COLORS.primary,
     flexDirection: "row",
@@ -226,11 +180,15 @@ headerCenter: {
     shadowRadius: 3,
     elevation: 2,
   },
+
   emptyStateButtonText: {
     color: COLORS.white,
     fontWeight: "600",
     marginLeft: 6,
+    fontFamily: 'caixa-regular'
+
   },
+
   emprestimosHeaderContainer: {
     flexDirection: "row",
     justifyContent: "space-between",
@@ -239,27 +197,18 @@ headerCenter: {
     paddingHorizontal: 20,
     paddingBottom: 5,
   },
+
   lista: {
     flex:1,
     marginBottom: 10,
     paddingVertical: 5,
     paddingHorizontal: 40
   },
+
   emprestimosList: {
     flex: 1,
     width: "100%" 
   },
-input: {
-  backgroundColor: "#F5F5F5",
-  borderRadius: 10,
-  paddingVertical: 10,
-  paddingHorizontal: 14,
-  fontSize: 16,
-  color: COLORS.text,
-  marginBottom: 12,
-  borderWidth: 1,
-  borderColor: COLORS.border,
-},
 
 
 simuleCard: {
@@ -273,6 +222,7 @@ simuleCard: {
   shadowRadius: 3,
   elevation: 3,
 },
+
  valorInputContainer: {
   flex:2,
     flexDirection: "row",
@@ -281,20 +231,23 @@ simuleCard: {
     borderBottomColor: COLORS.border,
     paddingBottom: 0,
     marginBottom: 8,
+    fontFamily: 'caixa-regular'
   },
+
   currencySymbol: {
     fontSize: 32,
     color: COLORS.income,
     fontWeight: "bold",
   },
+
   valorInpt: {
     flex: 1,
     color: COLORS.income,
     fontSize: 36,
     fontWeight: "bold",
+    fontFamily: 'caixa-regular'
+
   },
-
-
 
 inputRow: {
   flexDirection: "row",
@@ -307,15 +260,7 @@ valorContainer: {
   marginRight: 8,
 },
 
-valorInput: {
-  fontSize: 18,
-  color: COLORS.text,
-  borderBottomWidth: 1,
-  borderBottomColor: "rgba(0,0,0,0.2)",
-  paddingVertical: 8,
-  minWidth: 100,
-  maxWidth: "100%",
-},
+
 
 divider: {
   width: 1,
@@ -343,12 +288,17 @@ helperText: {
   fontSize: 14,
   color: COLORS.textLight,
   marginBottom: 12,
+  fontFamily: 'caixa-regular'
+
 },
+
 simuleTitle: {
   fontSize: 20,
   fontWeight: "600",
   color: COLORS.text,
   marginBottom: 16,
+  fontFamily: 'caixa-bold'
+
 },
 
 quickValues: {
@@ -372,6 +322,8 @@ chipText: {
   fontSize: 14,
   fontWeight: "500",
   color: COLORS.text,
+  fontFamily: 'caixa-regular'
+
 },
 
 previewBox: {
@@ -385,8 +337,10 @@ previewBox: {
 
 previewText: {
   fontSize: 14,
-  color: COLORS.textLight,
+  color: COLORS.text,
   marginBottom: 4,
+  fontFamily: 'caixa-regular'
+
 },
 
 previewHighlight: {
@@ -402,7 +356,7 @@ clearButton: {
   flexDirection: "row",
   alignItems: "center",
   justifyContent: "center",
-  backgroundColor: "#FF4C4C",   
+  backgroundColor: COLORS.red,   
   paddingVertical: 10,
   paddingHorizontal: 18,
   borderRadius: 25,
@@ -419,6 +373,8 @@ clearButtonText: {
   fontWeight: "bold",
   color: "#fff",
   marginLeft: 6,
+  fontFamily: 'caixa-regular'
+
 },
 
 emprestimoCard: {
@@ -456,8 +412,10 @@ categoryIconContainer: {
 emprestimoAmount: {
   fontSize: 18,
   fontWeight: "700",
-  color: COLORS.income,
+  color: COLORS.expense,
   textAlign: "center",
+  fontFamily: 'caixa-regular'
+
   
 },
 
@@ -469,17 +427,23 @@ emprestimoTitlesm: {
   fontSize: 18,
   fontWeight: "600",
   color: COLORS.text,
-  marginEnd: 50
+  marginEnd: 50,
+  fontFamily: 'caixa-bold'
+
 
 },
 emprestimoCategorysm: {
   fontSize: 12, 
-  color: COLORS.textLight,
+  color: COLORS.text,
+  fontFamily: 'caixa-regular'
+
 },
 emprestimoPrazosm: {
   fontSize: 16, 
-  color: COLORS.textSecondary,
+  color: COLORS.text,
   marginTop: 6,
+  fontFamily: 'caixa-regular'
+
 },
 emprestimoRight: {
   alignItems: "flex-end",
@@ -499,6 +463,8 @@ simularButtonText: {
   fontWeight: "bold",
   textAlign: "center",
   fontSize: 16, 
+  fontFamily: 'caixa-regular'
+
 },
 viewJuros:{
   alignSelf: "center",
@@ -569,19 +535,25 @@ emprestimoTitle: {
   fontWeight: "600",
   color: COLORS.text,
   marginBottom: 6,
+  fontFamily: 'caixa-bold'
+
 },
 
 emprestimoCategory: {
   fontSize: 16,
-  color: COLORS.textLight,
-  flexWrap: "wrap"
+  color: COLORS.text,
+  flexWrap: "wrap",
+  fontFamily: 'caixa-regular'
+
 },
 
 emprestimoPrazo: {
   fontSize: 16,
-  color: COLORS.textSecondary,
+  color: COLORS.text,
   flexWrap: "wrap",
   marginTop: 6,
+  fontFamily: 'caixa-regular'
+
 },
 
 
@@ -591,7 +563,9 @@ emprestimoAmountsm: {
   textAlign: "center",
   marginTop: 8,
   marginBottom: 5,
-  color: COLORS.income
+  color: COLORS.expense,
+  fontFamily: 'caixa-regular'
+
 },
 
 simularButtonsm: {
@@ -609,6 +583,8 @@ simularButtonTextsm: {
   fontWeight: "bold",
   textAlign: "center",
   fontSize: 16,
+  fontFamily: 'caixa-regular'
+
 },
 
 });

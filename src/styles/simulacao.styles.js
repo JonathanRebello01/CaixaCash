@@ -18,6 +18,8 @@ export const styles = StyleSheet.create({
     fontWeight: "700",
     marginEnd: 25,
     color: COLORS.primary,
+   fontFamily: 'caixa-bold'
+
   },
   backButton: {
     padding: 5,
@@ -32,6 +34,8 @@ export const styles = StyleSheet.create({
     marginTop: 12,
     fontSize: 16,
     color: COLORS.textLight,
+  fontFamily: 'caixa-regular'
+
   },
   infoRow: {
     flexDirection: "row",
@@ -42,22 +46,30 @@ export const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: "600",
     color: COLORS.textLight,
+  fontFamily: 'caixa-regular'
+
   },
   value: {
     fontSize: 14,
     fontWeight: "bold",
     color: COLORS.text,
+  fontFamily: 'caixa-regular'
+
   },
 
   resumoText: {
     fontSize: 15,
     color: COLORS.text,
     marginBottom: 6,
+  fontFamily: 'caixa-regular'
+
   },
   resumoHighlight: {
     fontWeight: "bold",
     fontSize: 16,
     color: COLORS.primary,
+  fontFamily: 'caixa-regular'
+
   },
 
   switchRow: {
@@ -80,6 +92,8 @@ export const styles = StyleSheet.create({
     marginBottom: 12,
     color: COLORS.text,
     textAlign: "center",
+  fontFamily: 'caixa-bold'
+
   },
   row: {
     flexDirection: "row",
@@ -106,6 +120,7 @@ export const styles = StyleSheet.create({
     paddingVertical: 8,
     borderRadius: 8,
     marginBottom: 6,
+    
   },
   tableRow: {
     flexDirection: "row",
@@ -137,11 +152,15 @@ export const styles = StyleSheet.create({
   pageButtonText: {
     color: COLORS.white,
     fontWeight: "bold",
+  fontFamily: 'caixa-regular'
+
   },
   pageInfo: {
     fontSize: 14,
     fontWeight: "600",
     color: COLORS.text,
+  fontFamily: 'caixa-regular'
+    
   },
 tableRowHeader: {
   flexDirection: "row",
@@ -171,7 +190,7 @@ tableHeaderCell: {
 },
 cellHighlight: {
   fontWeight: "bold",
-  color: COLORS.primary,
+  color: COLORS.expense,
 },
 
 cardsRow: {
@@ -200,6 +219,8 @@ switchLabel: {
   fontSize: 15,
   fontWeight: "600",
   color: COLORS.text,
+  fontFamily: 'caixa-regular'
+
 },
 
 pageTitle: {
@@ -207,6 +228,8 @@ pageTitle: {
   fontWeight: "bold",
   color: COLORS.text,
   textAlign: "center",
+  fontFamily: 'caixa-bold'
+
 },
 
 cardsRow: {
@@ -233,6 +256,8 @@ produtoTitle: {
   color: COLORS.primary,
   marginBottom: 12,
   textAlign: "center",
+  fontFamily: 'caixa-bold'
+
 },
 produtoBottom: {
   flexDirection: "row",
@@ -281,19 +306,25 @@ cardTitle: {
   textAlign: "center",
   fontSize: 13,
   fontWeight: "600",
-  color: COLORS.textLight,
+  color: COLORS.text,
   marginBottom: 4,
+  fontFamily: 'caixa-regular'
+
 },
 cardValue: {
   fontSize: 15,
   fontWeight: "600",
-  color: COLORS.text,
+  color: COLORS.primary,
+  fontFamily: 'caixa-regular'
+
 },
 cardValueHighlight: {
   fontSize: 18,
   fontWeight: "bold",
-  color: COLORS.primary,
+  color: COLORS.expense,
   marginBottom: 6,
+  fontFamily: 'caixa-regular'
+
 },
 
 

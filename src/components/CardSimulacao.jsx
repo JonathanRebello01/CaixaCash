@@ -41,14 +41,14 @@ export default function CardSimulacao({ item, mode, onToggle, onPress, onDelete 
         </TouchableOpacity>
       )}
   <TouchableOpacity style={styles.deleteButton} onPress={() => handleDelete(item.id)}>
-    <Ionicons name="close" size={24} color={COLORS.expense} />
+    <Ionicons name="close" size={24} color={COLORS.red} />
   </TouchableOpacity>
     </View>
   
     <View style={styles.quadrantContainer}>
       <View style={styles.quadrant}>
         <Text style={styles.label}>Valor solicitado</Text>
-        <Text style={styles.value}>R$ {parseFloat(item.cliente.valorSimulacao).toLocaleString("pt-BR", { minimumFractionDigits: 2 })}</Text>
+        <Text style={styles.valuepreco}>R$ {parseFloat(item.cliente.valorSimulacao).toLocaleString("pt-BR", { minimumFractionDigits: 2 })}</Text>
       </View>
   
       <View style={styles.quadrant}>

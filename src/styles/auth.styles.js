@@ -14,7 +14,8 @@ export const styles = StyleSheet.create({
     justifyContent: "center",
   },
   textOi:{
-    paddingTop: 80
+    paddingTop: 80,
+    fontFamily:"caixa-regular"
   },
   illustration: {
     height: 400,

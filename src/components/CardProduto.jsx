@@ -19,7 +19,7 @@ export const CardProduto = ({prazoCliente, item, onDelete, onSimular }) => {
 
 <View style={styles.emprestimoCardSmall} key={item.id}>
   <TouchableOpacity style={styles.closeButton} onPress={() => onDelete(item.id)}>
-    <Ionicons name="close" size={24} color={COLORS.expense} />
+    <Ionicons name="close" size={24} color={COLORS.red} />
   </TouchableOpacity>
 
   <View style={styles.emprestimoHeadersm}>
@@ -86,7 +86,7 @@ export const CardProduto = ({prazoCliente, item, onDelete, onSimular }) => {
           style={styles.deleteButton}
           onPress={() => onDelete(item.id)}
         >
-          <Ionicons name="trash-outline" size={30} color={COLORS.expense} />
+          <Ionicons name="trash-outline" size={30} color={COLORS.red} />
         </TouchableOpacity>
         </View>
       </View>

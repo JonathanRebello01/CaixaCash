@@ -1,8 +1,9 @@
 import { Tabs } from "expo-router";
 import { Text, StyleSheet } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
-import { COLORS } from "../../src/styles/COLORS";
+import  { COLORS } from "../../src/styles/COLORS";
 import FlashMessage from 'react-native-flash-message';
+import { Background } from "@react-navigation/elements";
 
 export default function Layout() {
 

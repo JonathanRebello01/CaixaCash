@@ -21,12 +21,16 @@ helperText: {
   fontSize: 14,
   color: COLORS.textLight,
   marginBottom: 12,
+  fontFamily: 'caixa-regular',
+
 },
 simuleTitle: {
   fontSize: 20,
   fontWeight: "600",
   color: COLORS.text,
   marginBottom: 8,
+  fontFamily: 'caixa-bold'
+
 },
 
 inputRow: {
@@ -36,6 +40,7 @@ inputRow: {
   justifyContent: "space-between", 
   alignContent: 'center',
   marginBottom: 16,
+
 },
 
 
@@ -62,6 +67,7 @@ cardTitle: {
   color: COLORS.primary,
   marginBottom: 12,
   textAlign: "center",
+  fontFamily: 'caixa-bold'
 },
 
 infoRow: {
@@ -75,12 +81,16 @@ label: {
   fontSize: 13,
   marginEnd: 50,
   color: COLORS.textLight,
+  fontFamily: 'caixa-regular',
+
 },
 
 value: {
   fontSize: 14,
   fontWeight: "500",
   color: COLORS.text,
+  fontFamily: 'caixa-regular',
+
 },
 
 compareSelect: {
@@ -112,13 +122,15 @@ comparePlaceholderText: {
   color: COLORS.textLight,
   marginTop: 6,
   textAlign: "center",
+  fontFamily: 'caixa-regular',
+
 },
 
 compareIconContainer: {
   width: 50,
   height: 50,
   borderRadius: 25,
-  backgroundColor: "#F0F0F0",
+  backgroundColor: COLORS.background,
   alignItems: "center",
   justifyContent: "center",
   marginHorizontal: 6,

@@ -1,6 +1,4 @@
-import { useEffect, useState } from 'react';
 import { Redirect } from 'expo-router';
-import { View, Text } from 'react-native';
 import { useFonts } from 'expo-font';
 
 export default function Page() { 
