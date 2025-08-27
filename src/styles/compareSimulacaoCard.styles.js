@@ -16,7 +16,7 @@ export const styles = StyleSheet.create({
     shadowRadius: 3,
     elevation: 3,
     width: '100%',
-    maxWidth: Platform.OS === "web" ? 600 : undefined, // menor largura na web
+    maxWidth: Platform.OS === "web" ? 600 : undefined, 
     alignSelf: "center",
     alignItems: "center",
   },
@@ -35,7 +35,7 @@ export const styles = StyleSheet.create({
     fontFamily: 'caixa-bold',
     textAlign: "center",
     width: "100%",
-    alignSelf: "center", // garante centralização
+    alignSelf: "center", 
   },
   inputRow: {
     flexDirection: "row",
@@ -61,7 +61,7 @@ compareBox: {
   elevation: 2,
   minHeight: 100,
   flexShrink: 1,
-  width: Platform.OS === "web" ? 260 : '100%', // ocupa 90% da largura no celular
+  width: Platform.OS === "web" ? 260 : '100%', 
   maxWidth: Platform.OS === "web" ? 260 : '150%',
   justifyContent: "center",
 },

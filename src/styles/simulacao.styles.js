@@ -124,16 +124,7 @@ export const styles = StyleSheet.create({
     marginBottom: 6,
     
   },
-  tableRow: {
-    flexDirection: "row",
-    backgroundColor: COLORS.white,
-    paddingVertical: 10,
-    borderBottomWidth: 1,
-    borderBottomColor: "#eee",
-    borderRadius: 8,
-    marginBottom: 4,
-    elevation: 1,
-  },
+
 
   pagination: {
     flexDirection: "row",

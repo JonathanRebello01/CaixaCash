@@ -1,5 +1,14 @@
 {
-  "produtos": [],
+  "produtos": [
+    {
+      "id": "d303",
+      "user_id": "USER-ID",
+      "title": "Yeey",
+      "juros": 646,
+      "category": "FINANCIAMENTO",
+      "prazo": 16
+    }
+  ],
   "simulacoes": [
     {
       "id": "f01b",

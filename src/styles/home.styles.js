@@ -4,102 +4,6 @@ import { COLORS } from "./COLORS";
 const isWeb = Platform.OS === "web";
 
 export const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: COLORS.background,
-    paddingHorizontal: isWeb ? 30 : 10,
-    paddingTop: isWeb ? 20 : 0,
-  },
-  content: {
-    paddingVertical: isWeb ? 10 : 20,
-    paddingHorizontal: isWeb ? 0 : 40,
-    paddingBottom: 0,
-    width: "100%",
-    flex: 1,
-  },
-  header: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-    marginBottom: isWeb ? 10 : 20,
-    paddingHorizontal: isWeb ? 30 : 0,
-    paddingVertical: 12,
-    backgroundColor: COLORS.card,
-    borderRadius: 16,
-    elevation: 2,
-    flex: isWeb ? undefined : 1,
-  },
-  headerLeft: {
-    flexDirection: "row",
-    alignItems: "center",
-  },
-  headerLogo: {
-    width: 40,
-    height: 40,
-  },
-  headerCenter: {
-    flex: isWeb ? 1 : 10,
-    flexDirection: isWeb ? "column" : "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-    flexWrap: isWeb ? "wrap" : "nowrap",
-    paddingHorizontal: isWeb ? 0 : 10,
-  },
-  welcomeContainer: {
-    flexGrow: 1,
-    flexShrink: 1,
-    marginRight: isWeb ? 0 : 12,
-    marginBottom: isWeb ? 4 : 0,
-  },
-  welcomeText: {
-    fontSize: isWeb ? 16 : 8,
-    flexWrap: "wrap",
-    color: isWeb ? COLORS.text : COLORS.textLight,
-    fontFamily: 'caixa-regular',
-  },
-  usernameText: {
-    fontSize: isWeb ? 13 : 12,
-    flexWrap: "wrap",
-    fontWeight: isWeb ? "normal" : "600",
-    color: isWeb ? COLORS.textLight : COLORS.text,
-    fontFamily: 'caixa-regular',
-  },
-  addButton: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-    backgroundColor: COLORS.primary,
-    paddingHorizontal: isWeb ? 12 : 16,
-    paddingVertical: isWeb ? 6 : 10,
-    borderRadius: isWeb ? 8 : 24,
-    alignSelf: isWeb ? "flex-start" : "flex-end",
-    maxWidth: "100%",
-    marginTop: isWeb ? 4 : 0,
-  },
-  addButtonText: {
-    color: COLORS.white,
-    fontWeight: isWeb ? "bold" : "600",
-    flexWrap: "wrap",
-    textAlign: "center",
-    fontFamily: 'caixa-regular',
-    fontSize: isWeb ? 14 : 10,
-  },
-  headerRight: {
-    flexDirection: isWeb ? "row" : "row-reverse",
-    alignItems: "center",
-    gap: isWeb ? 8 : 14,
-    marginLeft: isWeb ? 10 : 0,
-  },
-  logoutButton: {
-    padding: isWeb ? 6 : 10,
-    borderRadius: isWeb ? 0 : 20,
-    backgroundColor: isWeb ? undefined : COLORS.card,
-    shadowColor: isWeb ? undefined : "#000",
-    shadowOffset: isWeb ? undefined : { width: 0, height: 1 },
-    shadowOpacity: isWeb ? undefined : 0.05,
-    shadowRadius: isWeb ? undefined : 2,
-    elevation: isWeb ? undefined : 1,
-  },
   emprestimosHeaderContainer: {
     flexDirection: "row",
     justifyContent: "space-between",
@@ -356,11 +260,6 @@ export const styles = StyleSheet.create({
     textAlign: "center",
     fontFamily: 'caixa-regular',
   },
- emprestimoLeft: {
-  flex: 1,
-  flexWrap: "wrap",
-  minWidth: 0,            
-},
 
   emprestimoTitlesm: {
     fontSize: 18,
@@ -374,14 +273,6 @@ export const styles = StyleSheet.create({
     color: COLORS.text,
     fontFamily: 'caixa-regular',
   },
-  emprestimoPrazo: {
-  fontSize: 16,
-  color: COLORS.text,
-  flexWrap: "wrap",
-  marginTop: 6,
-  fontFamily: 'caixa-regular',
-  flexShrink: 1,          
-},
 
 
   emprestimoRight: {
@@ -457,6 +348,10 @@ export const styles = StyleSheet.create({
     marginRight: 12,
   },
   emprestimoLeft: {
+    flex: 1,
+    flexWrap: "wrap",
+  },
+   emprestimoLeftsm: {
     flex: 1,
     flexWrap: "wrap",
   },
