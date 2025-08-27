@@ -1,11 +1,9 @@
-// CardProduto.test.jsx
 import React from "react";
 import { render, fireEvent } from "@testing-library/react-native";
 import { CardProduto } from "../src/components/CardProduto.jsx";
 import { CATEGORIES } from "../utils/CONSTANTS";
 import { Dimensions } from "react-native";
 
-// Mock do Ionicons
 jest.mock("@expo/vector-icons", () => ({
   Ionicons: ({ name }) => <>{name}</>,
 }));

@@ -1,47 +1,51 @@
-import { StyleSheet } from "react-native";
+import { StyleSheet, Platform } from "react-native";
 import { COLORS } from "../../src/styles/COLORS";
+
+const isWeb = Platform.OS === "web";
 
 export const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: COLORS.background,
+    padding: isWeb ? 24 : 8,
   },
   header: {
     flexDirection: "row",
-    justifyContent: "space-between",
+    justifyContent: "center",
     alignItems: "center",
-    padding: 20,
-    borderBottomWidth: 1,
-    borderBottomColor: COLORS.border,
+    padding: isWeb ? 20 : 10,
+    borderBottomWidth:0.4,
   },
+
   headerTitle: {
-    fontSize: 20,
+    fontSize: isWeb ? 24 : 18,
     fontWeight: "700",
     color: COLORS.primary,
-    fontFamily: 'caixa-bold'
-
+    fontFamily: 'caixa-bold',
+    textAlign: "center",
+    flex: 1,
   },
   backButton: {
-    padding: 5,
+    padding: isWeb ? 8 : 5,
   },
   saveButtonContainer: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 4,
+    flexDirection: "row-reverse",
   },
+  
   saveButtonDisabled: {
     opacity: 0.5,
   },
   saveButton: {
-    fontSize: 16,
+    fontSize: isWeb ? 18 : 16,
     color: COLORS.primary,
     fontWeight: "600",
+    marginRight: 6,
   },
   card: {
     backgroundColor: COLORS.card,
-    margin: 16,
+    margin: isWeb ? 24 : 8,
     borderRadius: 16,
-    padding: 16,
+    padding: isWeb ? 24 : 12,
     shadowColor: "#000",
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
@@ -49,29 +53,70 @@ export const styles = StyleSheet.create({
     elevation: 3,
   },
   typeSelector: {
-    flexDirection: "row",
-    marginBottom: 20,
-    gap: 10,
-  },
-    mesesSelector: {
-    marginBottom: 20,
-    gap: 10,
-  },
-    textSelector: {
-    fontSize: 12,
-    flexWrap:"wrap",
+  flexDirection: isWeb ? "row" : "column", 
+  marginBottom: isWeb ? 24 : 12,
+  gap: isWeb ? 16 : 0,
+  height: isWeb ? undefined : 150,
+  flexWrap: "wrap",
+},
+
+inputContainerName: {
+  flex: 1,
+  flexDirection: "row",
+  alignItems: "center",
+  borderWidth: 1,
+  borderColor: COLORS.border,
+  borderRadius: 12,
+  padding: isWeb ? 8 : 6,
+  marginBottom: isWeb ? 0 : 12, 
+  backgroundColor: COLORS.white,
+  
+},
+
+mesesSelector: {
+  flex: 1,
+  marginBottom: isWeb ? 0 : 12,
+
+},
+
+inputContainerMeses: {
+  flexDirection: "row",
+  alignItems: "center",
+  borderWidth: 1,
+  borderColor: COLORS.border,
+  borderRadius: 12,
+  padding: isWeb ? 8 : 6,
+  backgroundColor: COLORS.white,
+  height: isWeb ? undefined : 50,
+
+},
+
+picker: {
+  flex: 1,
+  color: COLORS.text,
+  fontSize: isWeb ? 16 : 14,
+  height: isWeb ? undefined : 50,
+  border: 'none',
+
+},
+
+  
+ 
+  textSelector: {
+    flex:1,
+    fontSize: isWeb ? 14 : 12,
+    flexWrap: "wrap",
     color: COLORS.textLight,
     marginBottom: 2,
     marginStart: 0,
     fontFamily: 'caixa-regular',
-
   },
   typeButton: {
     flex: 1,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
-    paddingVertical: 12,
+    paddingVertical: isWeb ? 14 : 10,
     borderRadius: 25,
     borderWidth: 1,
     borderColor: COLORS.border,
@@ -85,135 +130,87 @@ export const styles = StyleSheet.create({
   },
   typeButtonText: {
     color: COLORS.text,
-    fontSize: 16,
+    fontSize: isWeb ? 16 : 14,
     fontWeight: "500",
     fontFamily: 'caixa-regular',
-
   },
-
   jurosContainer: {
     flexDirection: "row",
     alignItems: "center",
     borderBottomWidth: 1,
     borderBottomColor: COLORS.border,
-    paddingBottom: 16,
-    marginBottom: 20,
+    paddingBottom: isWeb ? 20 : 12,
+    marginBottom: isWeb ? 24 : 12,
     fontFamily: 'caixa-regular',
   },
-
   jurosInput: {
     flex: 1,
-    fontSize: 36,
+    fontSize: isWeb ? 40 : 28,
     fontWeight: "bold",
     color: COLORS.text,
     fontFamily: 'caixa-regular',
-
-    outlineStyle: 'none', 
-
+    outlineStyle: 'none',
+    paddingVertical: isWeb ? 10 : 6,
   },
 
-  inputContainerName: {
-    flex: 2,
-    flexDirection: "row",
-    alignItems: "center",
-    borderWidth: 1,
-    borderColor: COLORS.border,
-    borderRadius: 12,
-    padding: 4,
-    marginBottom: 20,
-    backgroundColor: COLORS.white,
-    fontFamily: 'caixa-regular',
-
-  },
-
-  picker: {
-    flex: 1,
-    color: COLORS.text,
-    fontSize: 16,
-    paddingVertical: 12,
-    outlineStyle: 'none', 
-    borderColor: "white"
-  },
-
-  inputContainerMeses: {
-    flex: 1,
-    flexDirection: "row",
-    alignItems: "center",
-    borderWidth: 1,
-    borderColor: COLORS.border,
-    borderRadius: 12,
-    padding: 4,
-    marginBottom: 20,
-    backgroundColor: COLORS.white,
-
-  },
 
   inputIcon: {
-    marginHorizontal: 12,
+    marginHorizontal: isWeb ? 16 : 12,
   },
-
   input: {
     flex: 1,
-    padding: 12,
-    fontSize: 16,
+    padding: isWeb ? 16 : 12,
+    fontSize: isWeb ? 18 : 16,
     color: COLORS.text,
     fontFamily: 'caixa-regular',
-    outlineStyle: 'none', 
-
+    outlineStyle: 'none',
   },
-
   sectionTitle: {
-    fontSize: 18,
+    fontSize: isWeb ? 20 : 18,
     fontWeight: "600",
     color: COLORS.text,
-    marginBottom: 15,
-    marginTop: 10,
+    marginBottom: isWeb ? 20 : 15,
+    marginTop: isWeb ? 16 : 10,
     flexDirection: "row",
     alignItems: "center",
-    fontFamily: 'caixa-bold'
+    fontFamily: 'caixa-bold',
+    textAlign: "center",
   },
-
   categoryGrid: {
     flexDirection: "row",
     flexWrap: "wrap",
-    gap: 10,
+    gap: isWeb ? 16 : 8,
   },
-
   categoryButton: {
     flexDirection: "row",
     alignItems: "center",
-    paddingHorizontal: 16,
-    paddingVertical: 10,
+    paddingHorizontal: isWeb ? 20 : 12,
+    paddingVertical: isWeb ? 12 : 8,
     borderRadius: 20,
     borderWidth: 1,
     borderColor: COLORS.border,
     backgroundColor: COLORS.white,
+    marginRight: isWeb ? 12 : 6,
+    marginBottom: isWeb ? 12 : 6,
   },
-
   categoryButtonActive: {
     backgroundColor: COLORS.primary,
     borderColor: COLORS.primary,
   },
-
   categoryIcon: {
     marginRight: 6,
   },
-
   categoryButtonText: {
     color: COLORS.text,
-    fontSize: 14,
+    fontSize: isWeb ? 16 : 14,
     fontFamily: 'caixa-regular',
-
   },
-
   categoryButtonTextActive: {
     color: COLORS.white,
     fontFamily: 'caixa-regular',
-
   },
-
   loadingContainer: {
-    padding: 20,
+    padding: isWeb ? 32 : 20,
     alignItems: "center",
     justifyContent: "center",
   },

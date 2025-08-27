@@ -1,142 +1,48 @@
-import { StyleSheet } from "react-native";
+import { StyleSheet, Platform } from "react-native";
 import { COLORS } from "./COLORS";
 
+const isWeb = Platform.OS === "web";
 
 export const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: COLORS.background,
-  },
- 
-  content: {
-    paddingVertical: 20,
-    paddingHorizontal: 40,
-    paddingBottom: 0,
-  },
-
-  header: {
+  emprestimosHeaderContainer: {
     flexDirection: "row",
-    flex:1,
     justifyContent: "space-between",
     alignItems: "center",
-    marginBottom: 20,
-    paddingHorizontal: 0,
-    paddingVertical: 12,
+    marginTop: isWeb ? 20 : 0,
+    marginBottom: isWeb ? 10 : 10,
+    paddingHorizontal: isWeb ? 10 : 20,
+    paddingBottom: isWeb ? 5 : 5,
   },
-
-  headerLeft: {
-    flexDirection: "row",
-    alignItems: "center",
-  },
-
-  headerRight: {
-    flexDirection: "row-reverse",
-    alignItems: "center",
-    gap: 14,
-  },
- 
-headerCenter: {
-  flex: 10,
-  flexDirection: "row",
-  justifyContent: "space-between",
-  alignItems: "center",
-  flexWrap: "nowrap", 
-  paddingHorizontal:10
-},
-
-  headerLogo: {
-    width: 75,
-    height: 75,
-  },
-
-  welcomeText: {
-    fontSize: 12,
-    flexWrap:"wrap",
-    color: COLORS.textLight,
-    marginBottom: 2,
-    marginStart: 0,
-    fontFamily: 'caixa-regular',
-  },
-
-
-  usernameText: {
-    fontSize: 14,
-    flexWrap:"wrap",
-    fontWeight: "600",
-    color: COLORS.text,
-    fontFamily: 'caixa-regular',
-
-  },
-
-  welcomeContainer: {
-    flexGrow: 1,
-    flexShrink: 1,
-    marginRight: 12,
-  },
-  
-
-  addButton: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center", 
-    backgroundColor: COLORS.primary,
-    paddingHorizontal: 16,
-    paddingVertical: 10,
-    borderRadius: 24,
-    flexShrink: 1,
-  alignSelf: "flex-end", 
-  maxWidth: "100%",
-
-  },
-  
-  addButtonText: {
-    color: COLORS.white,
-    fontWeight: "600",
-    flexWrap:"wrap",
-  textAlign: "center", 
-    marginLeft: 4,
-    fontFamily: 'caixa-regular',
-
-  },
-
-  logoutButton: {
-    padding: 10,
-    borderRadius: 20,
-    backgroundColor: COLORS.card,
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.05,
-    shadowRadius: 2,
-    elevation: 1,
-  },
-  
   sectionTitle: {
-    fontSize: 18,
-    fontWeight: "600",
+    fontSize: isWeb ? 18 : 18,
+    fontWeight: isWeb ? "bold" : "600",
     color: COLORS.text,
     marginBottom: 8,
-    fontFamily: 'caixa-bold'
-
+    fontFamily: 'caixa-bold',
   },
-
-
-  emprestimosContainer: {
-    marginBottom: 20,
+  lista: {
+    flex: 1,
+    marginBottom: 10,
+    paddingVertical: 5,
+    paddingHorizontal: isWeb ? 0 : 40,
   },
-
+  emprestimosList: {
+    flex: 1,
+    width: "100%",
+  },
   loadingContainer: {
     flex: 1,
     justifyContent: "center",
     alignItems: "center",
     backgroundColor: COLORS.background,
   },
-
   emptyState: {
-    backgroundColor: COLORS.card,
+    backgroundColor: isWeb ? COLORS.card : COLORS.card,
     borderRadius: 16,
-    padding: 30,
+    padding: isWeb ? 40 : 30,
     alignItems: "center",
     justifyContent: "center",
+    alignContent: "center",
     marginTop: 10,
     shadowColor: COLORS.shadow,
     shadowOffset: { width: 0, height: 1 },
@@ -144,447 +50,385 @@ headerCenter: {
     shadowRadius: 2,
     elevation: 2,
   },
-
   emptyStateIcon: {
-    marginBottom: 16,
+    marginBottom: isWeb ? 10 : 16,
   },
-
   emptyStateTitle: {
-    fontSize: 18,
-    fontWeight: "600",
+    fontSize: isWeb ? 18 : 14,
+    fontWeight: isWeb ? "bold" : "600",
     color: COLORS.text,
     marginBottom: 8,
     fontFamily: 'caixa-bold',
+    textAlign: "center",
   },
-
   emptyStateText: {
     color: COLORS.textLight,
-    fontSize: 14,
+    fontSize: isWeb ? 15 : 12,
     textAlign: "center",
-    marginBottom: 20,
-    lineHeight: 20,
+    marginBottom: isWeb ? 16 : 20,
+    lineHeight: isWeb ? undefined : 20,
     fontFamily: 'caixa-regular',
-
   },
-
   emptyStateButton: {
     backgroundColor: COLORS.primary,
     flexDirection: "row",
     alignItems: "center",
-    paddingVertical: 10,
-    paddingHorizontal: 16,
-    borderRadius: 20,
+    paddingVertical: isWeb ? 8 : 10,
+    paddingHorizontal: isWeb ? 16 : 16,
+    borderRadius: isWeb ? 8 : 20,
+    marginTop: 10,
     shadowColor: "#000",
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 3,
     elevation: 2,
   },
-
   emptyStateButtonText: {
     color: COLORS.white,
-    fontWeight: "600",
+    fontWeight: isWeb ? "bold" : "600",
     marginLeft: 6,
-    fontFamily: 'caixa-regular'
-
+    fontFamily: 'caixa-regular',
+  },
+  simuleCard: {
+    backgroundColor: COLORS.card,
+    borderRadius: 16,
+    padding: 20,
+    marginBottom: 20,
+    shadowColor: COLORS.shadow,
+    shadowOffset: { width: 0, height: 2 },
+    marginTop: 10,
+    shadowOpacity: 0.1,
+    shadowRadius: 3,
+    elevation: 3,
+  },
+  inputContainerMeses:{
+    flex: 0.5,
+    borderWidth: 1,
+    borderColor: COLORS.border,
+    borderRadius: 12,
+    backgroundColor: COLORS.white,
   },
 
-  emprestimosHeaderContainer: {
+   valorInputContainer: {
+    flex: 5,
     flexDirection: "row",
-    justifyContent: "space-between",
     alignItems: "center",
-    marginBottom: 10,
-    paddingHorizontal: 20,
-    paddingBottom: 5,
-  },
-
-  lista: {
-    flex:1,
-    marginBottom: 10,
-    paddingVertical: 5,
-    paddingHorizontal: 40
-  },
-
-  emprestimosList: {
+    backgroundColor: COLORS.background,
+    borderRadius: 8,
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+    marginRight: 8,
+    fontFamily: 'caixa-bold',
     flex: 1,
-    width: "100%" 
   },
-
-
-simuleCard: {
-  backgroundColor: COLORS.card,
-  borderRadius: 16,
-  padding: 20,
-  marginBottom: 20,
-  shadowColor: COLORS.shadow,
-  shadowOffset: { width: 0, height: 2 },
-  shadowOpacity: 0.1,
-  shadowRadius: 3,
-  elevation: 3,
-},
-
- valorInputContainer: {
-  flex:2,
-    flexDirection: "row",
-    alignItems: "center",
-    borderBottomWidth: 1,
-    borderBottomColor: COLORS.border,
-    paddingBottom: 0,
-    marginBottom: 8,
-    fontFamily: 'caixa-regular'
-  },
-
-  currencySymbol: {
-    fontSize: 32,
-    color: COLORS.income,
+   currencySymbol: {
+    fontSize: 20,
+    color: COLORS.expense,
+    marginRight: 4,
+    fontFamily: "caixa-rebular",
     fontWeight: "bold",
+
   },
+
 
   valorInpt: {
-    flex: 1,
-    color: COLORS.income,
-    fontSize: 36,
+    flex: 2,
+    fontSize: 20,
+    color: COLORS.expense,
+    fontFamily: "caixa-rebular",
     fontWeight: "bold",
-    fontFamily: 'caixa-regular'
-
   },
 
-inputRow: {
-  flexDirection: "row",
-  alignItems: "center",
-  marginBottom: 16,
-},
 
-valorContainer: {
-  flex: 2,
-  marginRight: 8,
-},
+    inputRow: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    alignItems: "center",
+    justifyContent: "center",
+    alignContent: "center",
+    marginBottom: 16,
+    width: "100%",
+  },
+
+  valorContainer: {
+    flex: 2,
+    marginRight: 8,
+  },
+ 
+  pickerContainer: {
+    flex: 1,
+    backgroundColor: "#F9F9F9",
+    borderRadius: 12,
+    overflow: "hidden",
+  },
+   picker: {
+    flex: 1,
+  },
 
 
+  helperText: {
+    fontSize: 12,
+    color: COLORS.textLight,
+    marginBottom: 12,
+    fontFamily: 'caixa-regular',
+  },
+  simuleTitle: {
+    fontSize: 16,
+    fontWeight: "600",
+    color: COLORS.text,
+    marginBottom: 8,
+    fontFamily: 'caixa-bold',
+  },
+  quickValues: {
+    flexDirection: "row",
+    flexWrap: isWeb ? "wrap" : "nowrap", 
+    justifyContent: "center",
+    gap: isWeb ? 8 : 4, 
+    marginBottom: 16,
+  },
+  chip: {
+    backgroundColor: "#F2F2F2",
+    paddingVertical: isWeb ? 6 : 4, 
+    paddingHorizontal: isWeb ? 12 : 8, 
+    borderRadius: 20,
+    borderWidth: 1,
+    borderColor: "rgba(0,0,0,0.1)",
+    marginHorizontal: isWeb ? 4 : 2, 
+  },
+  chipText: {
+    fontSize: isWeb ? 14 : 12, 
+    fontWeight: "500",
+    color: COLORS.text,
+    fontFamily: 'caixa-regular'
+  },
+  previewBox: {
+    marginTop: 16,
+    backgroundColor: "#F9F9F9",
+    padding: 12,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: "rgba(0,0,0,0.05)",
+  },
+  previewText: {
+    fontSize: 14,
+    color: COLORS.text,
+    marginBottom: 4,
+    fontFamily: 'caixa-regular',
+  },
+  previewHighlight: {
+    fontSize: 16,
+    fontWeight: "600",
+    color: COLORS.primary,
+  },
+ 
+  emprestimoCard: {
+    flex: 1,
+    backgroundColor: COLORS.card,
+    borderRadius: 16,
+    marginBottom: 12,
+    marginHorizontal: 10,
+    marginVertical: 5,
+    flexDirection: "row",
+    alignItems: "center",
+    shadowColor: COLORS.shadow,
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.12,
+    shadowRadius: 4,
+    elevation: 3,
+    height: 140,
+  },
+  emprestimoContent: {
+    flex: 1,
+    flexDirection: "row",
+    alignItems: "center",
+    flexWrap: "wrap",
+    justifyContent: "space-between",
+  },
+  categoryIconContainer: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    backgroundColor: "#F5F5F5",
+    justifyContent: "center",
+    alignItems: "center",
+    marginRight: 12,
+  },
+  emprestimoAmount: {
+    fontSize: 16,
+    fontWeight: "700",
+    color: COLORS.expense,
+    textAlign: "center",
+    fontFamily: 'caixa-regular',
+  },
 
-divider: {
-  width: 1,
-  backgroundColor: "rgba(0,0,0,0.1)",
-  marginHorizontal: 8,
-},
+  emprestimoTitlesm: {
+    fontSize: 18,
+    fontWeight: "600",
+    color: COLORS.text,
+    marginEnd: 50,
+    fontFamily: 'caixa-bold',
+  },
+  emprestimoCategorysm: {
+    fontSize: 12,
+    color: COLORS.text,
+    fontFamily: 'caixa-regular',
+  },
 
-pickerContainer: {
-  flex: 1,
-  backgroundColor: "#F9F9F9",
-  borderRadius: 12,
-  borderWidth: 1,
-  borderColor: "rgba(0,0,0,0.1)",
-  overflow: "hidden",
-},
 
-picker: {
-  height: 48,
-  paddingHorizontal: 10,
+  emprestimoRight: {
+    alignItems: "flex-end",
+  },
+  simularButton: {
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: COLORS.primary,
+    paddingVertical: 6,
+    paddingHorizontal: 14,
+    borderRadius: 6,
+    width: 120,
+    alignSelf: "flex-start",
+  },
+  simularButtonText: {
+    color: "#fff",
+    fontWeight: "bold",
+    textAlign: "center",
+    fontSize: 16,
+    fontFamily: 'caixa-regular',
+  },
+  viewJuros: {
+    alignSelf: "center",
+  },
+  deleteButton: {
+    padding: 10,
+    borderLeftWidth: 1,
+    borderLeftColor: COLORS.border,
+  },
+  emprestimoCardSmall: {
+    flex: 1,
+    backgroundColor: COLORS.card,
+    borderRadius: 16,
+    marginHorizontal: 10,
+    marginVertical: 8,
+    padding: 16,
+    height: 220,
+    alignItems: "baseline",
+    justifyContent: "center",
+    shadowColor: COLORS.shadow,
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.12,
+    shadowRadius: 4,
+    elevation: 3,
+    position: "relative",
+  },
+  closeButton: {
+    position: "absolute",
+    top: 10,
+    right: 10,
+    zIndex: 1,
+  },
+ 
+  emprestimoHeadersm: {
+    flexDirection: "row",
+    marginTop: 5,
+    alignItems: "flex-start",
+    marginBottom: 0,
+  },
+  categoryIconContainersm: {
+    width: 30,
+    height: 30,
+    borderRadius: 20,
+    backgroundColor: "#F5F5F5",
+    justifyContent: "center",
+    alignItems: "center",
+    marginRight: 12,
+  },
+  emprestimoLeft: {
+    flex: 1,
+    flexWrap: "wrap",
+  },
+ 
+   detalhessm: {
+    flexDirection: "column",
+    marginTop: 5,
+      flexWrap: "wrap",       
+    alignItems: "flex-start",
+    marginBottom: 5,
+  },
+  emprestimoTitle: {
+    fontSize: 18,
+    fontWeight: "600",
+    color: COLORS.text,
+    marginBottom: 6,
+    fontFamily: 'caixa-bold',
+  },
+  emprestimoCategory: {
+    fontSize: 16,
+    color: COLORS.text,
+    flexWrap: "wrap",
+    fontFamily: 'caixa-regular',
+  },
+  emprestimoPrazo: {
+    fontSize: 16,
+    color: COLORS.text,
+    flexWrap: "wrap",
+    marginTop: 6,
+    fontFamily: 'caixa-regular',
+  },
+  emprestimoPrazosm: {
   fontSize: 16,
-  color: COLORS.text,
-},
-
-helperText: {
-  fontSize: 14,
-  color: COLORS.textLight,
-  marginBottom: 12,
-  fontFamily: 'caixa-regular'
-
-},
-
-simuleTitle: {
-  fontSize: 20,
-  fontWeight: "600",
-  color: COLORS.text,
-  marginBottom: 16,
-  fontFamily: 'caixa-bold'
-
-},
-
-quickValues: {
-  flexDirection: "row",
-  flexWrap: "wrap",
-  justifyContent: "space-around",
-  gap: 8,
-  marginBottom: 16,
-},
-
-chip: {
-  backgroundColor: "#F2F2F2",
-  paddingVertical: 6,
-  paddingHorizontal: 12,
-  borderRadius: 20,
-  borderWidth: 1,
-  borderColor: "rgba(0,0,0,0.1)",
-},
-
-chipText: {
-  fontSize: 14,
-  fontWeight: "500",
-  color: COLORS.text,
-  fontFamily: 'caixa-regular'
-
-},
-
-previewBox: {
-  marginTop: 16,
-  backgroundColor: "#F9F9F9",
-  padding: 12,
-  borderRadius: 12,
-  borderWidth: 1,
-  borderColor: "rgba(0,0,0,0.05)",
-},
-
-previewText: {
-  fontSize: 14,
-  color: COLORS.text,
-  marginBottom: 4,
-  fontFamily: 'caixa-regular'
-
-},
-
-previewHighlight: {
-  fontSize: 16,
-  fontWeight: "600",
-  color: COLORS.primary,
-},
-
-clearButton: {
-  position: "absolute",
-  bottom: 36,
-  right: 36,
-  flexDirection: "row",
-  alignItems: "center",
-  justifyContent: "center",
-  backgroundColor: COLORS.red,   
-  paddingVertical: 10,
-  paddingHorizontal: 18,
-  borderRadius: 25,
-  width: 120,
-  shadowColor: "#000",
-  shadowOffset: { width: 0, height: 2 },
-  shadowOpacity: 0.1,
-  shadowRadius: 4,
-  elevation: 4,
-},
-
-clearButtonText: {
-  fontSize: 15,
-  fontWeight: "bold",
-  color: "#fff",
-  marginLeft: 6,
-  fontFamily: 'caixa-regular'
-
-},
-
-emprestimoCard: {
-  flex: 1,
-  backgroundColor: COLORS.card,
-  borderRadius: 16,
-  marginBottom: 12,
-  marginHorizontal: 10,
-  marginVertical: 5,
-  flexDirection: "row",
-  alignItems: "center",
-  shadowColor: COLORS.shadow,
-  shadowOffset: { width: 0, height: 2 },
-  shadowOpacity: 0.12,
-  shadowRadius: 4,
-  elevation: 3,
-  height: 140,
-},
-emprestimoContent: {
-  flex: 1,
-  flexDirection: "row",
-  alignItems: "center",
-  flexWrap: "wrap",
-  justifyContent: "space-between",
-},
-categoryIconContainer: {
-  width: 40,
-  height: 40,
-  borderRadius: 20,
-  backgroundColor: "#F5F5F5",
-  justifyContent: "center",
-  alignItems: "center",
-  marginRight: 12,
-},
-emprestimoAmount: {
-  fontSize: 18,
-  fontWeight: "700",
-  color: COLORS.expense,
-  textAlign: "center",
-  fontFamily: 'caixa-regular'
-
-  
-},
-
-emprestimoLeftsm: {
-  flex: 1,
-  flexWrap: "wrap",
-},
-emprestimoTitlesm: {
-  fontSize: 18,
-  fontWeight: "600",
-  color: COLORS.text,
-  marginEnd: 50,
-  fontFamily: 'caixa-bold'
-
-
-},
-emprestimoCategorysm: {
-  fontSize: 12, 
-  color: COLORS.text,
-  fontFamily: 'caixa-regular'
-
-},
-emprestimoPrazosm: {
-  fontSize: 16, 
   color: COLORS.text,
   marginTop: 6,
-  fontFamily: 'caixa-regular'
-
+  fontFamily: 'caixa-regular',
+  flexShrink: 1,          
 },
-emprestimoRight: {
-  alignItems: "flex-end",
-},
-simularButton: {
-  alignItems: "center",
-  justifyContent: "center",
-  backgroundColor: COLORS.primary,
-  paddingVertical: 6,
-  paddingHorizontal: 14,
-  borderRadius: 6,
-  width: 120,
-  alignSelf: "flex-start",
-},
-simularButtonText: {
-  color: "#fff",
-  fontWeight: "bold",
-  textAlign: "center",
-  fontSize: 16, 
-  fontFamily: 'caixa-regular'
-
-},
-viewJuros:{
-  alignSelf: "center",
-},
-
-deleteButton: {
-  padding: 10,
-  borderLeftWidth: 1,
-  borderLeftColor: COLORS.border,
-},
-
-emprestimoCardSmall: {
-  flex: 1,
-  backgroundColor: COLORS.card,
-  borderRadius: 16,
-  marginHorizontal: 10,
-  marginVertical: 8,
-  padding: 16,
-  height: 220,
-  alignItems: "baseline",
-  justifyContent: "center",
-  shadowColor: COLORS.shadow,
-  shadowOffset: { width: 0, height: 2 },
-  shadowOpacity: 0.12,
-  shadowRadius: 4,
-  elevation: 3,
-  position: "relative",
-},
-
-closeButton: {
-  position: "absolute",
-  top: 10,
-  right: 10,
-  zIndex: 1,
-},
-
-detalhessm: {
-  flexDirection: "row",
-  marginTop:5,
-  alignItems: "flex-start",
-  marginBottom: 5
-},
-
-emprestimoHeadersm: {
-  flexDirection: "row",
-  marginTop:5,
-  alignItems: "flex-start",
-  marginBottom: 0
-},
-
-categoryIconContainersm: {
-  width: 30,
-  height: 30,
-  borderRadius: 20,
-  backgroundColor: "#F5F5F5",
-  justifyContent: "to",
-  alignItems: "center",
-  marginRight: 12,
-},
-
-emprestimoLeft: {
-  flex: 1,
-  flexWrap: "wrap",
-},
-
-emprestimoTitle: {
-  fontSize: 18,
-  fontWeight: "600",
-  color: COLORS.text,
-  marginBottom: 6,
-  fontFamily: 'caixa-bold'
-
-},
-
-emprestimoCategory: {
-  fontSize: 16,
-  color: COLORS.text,
-  flexWrap: "wrap",
-  fontFamily: 'caixa-regular'
-
-},
-
-emprestimoPrazo: {
-  fontSize: 16,
-  color: COLORS.text,
-  flexWrap: "wrap",
-  marginTop: 6,
-  fontFamily: 'caixa-regular'
-
-},
-
-
-emprestimoAmountsm: {
-  fontSize: 18, 
-  fontWeight: "700",
-  textAlign: "center",
-  marginTop: 8,
-  marginBottom: 5,
-  color: COLORS.expense,
-  fontFamily: 'caixa-regular'
-
-},
-
-simularButtonsm: {
-  alignItems: "center",
-  justifyContent: "center",
-  backgroundColor: COLORS.primary,
-  paddingVertical: 8,
-  paddingHorizontal: 16,
-  borderRadius: 10,
-  alignSelf: "center",
-},
-
-simularButtonTextsm: {
-  color: "#fff",
-  fontWeight: "bold",
-  textAlign: "center",
-  fontSize: 16,
-  fontFamily: 'caixa-regular'
-
-},
-
+  emprestimoAmountsm: {
+    fontSize: 18,
+    fontWeight: "700",
+    textAlign: "center",
+    marginTop: 8,
+    marginBottom: 5,
+    color: COLORS.expense,
+    fontFamily: 'caixa-regular',
+  },
+  simularButtonsm: {
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: COLORS.primary,
+    paddingVertical: 8,
+    paddingHorizontal: 16,
+    borderRadius: 10,
+    alignSelf: "center",
+  },
+  simularButtonTextsm: {
+    color: "#fff",
+    fontWeight: "bold",
+    textAlign: "center",
+    fontSize: 16,
+    fontFamily: 'caixa-regular',
+  },
+  clearButton: {
+    position: "absolute",
+    bottom: 36,
+    right: 36,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: COLORS.red,
+    paddingVertical: 10,
+    paddingHorizontal: 18,
+    width: 120,
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+    elevation: 4,
+    borderRadius: 8,
+  },
+  clearButtonText: {
+    fontSize: 15,
+    fontWeight: "bold",
+    color: "#fff",
+    marginLeft: 6,
+    fontFamily: 'caixa-regular',
+  },
 });

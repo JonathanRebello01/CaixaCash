@@ -1,4 +1,3 @@
-// ConfirmDialog.test.jsx
 import React from 'react';
 import { render, fireEvent } from '@testing-library/react-native';
 import { ConfirmDialog } from '../src/components/ConfirmDialog.jsx';

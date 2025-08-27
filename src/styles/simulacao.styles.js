@@ -11,7 +11,9 @@ export const styles = StyleSheet.create({
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
-    paddingVertical: 15,
+    paddingVertical: 5,
+    borderBottomWidth: 0.4,
+    borderBottomColor: COLORS.textLight,
   },
   headerTitle: {
     fontSize: 20,
@@ -122,16 +124,7 @@ export const styles = StyleSheet.create({
     marginBottom: 6,
     
   },
-  tableRow: {
-    flexDirection: "row",
-    backgroundColor: COLORS.white,
-    paddingVertical: 10,
-    borderBottomWidth: 1,
-    borderBottomColor: "#eee",
-    borderRadius: 8,
-    marginBottom: 4,
-    elevation: 1,
-  },
+
 
   pagination: {
     flexDirection: "row",
@@ -197,6 +190,7 @@ cardsRow: {
   flexDirection: "row",
   justifyContent: "space-between",
   marginBottom: 20,
+  marginTop: 10,
   gap: 12,
 },
 
@@ -232,12 +226,6 @@ pageTitle: {
 
 },
 
-cardsRow: {
-  flexDirection: "row",
-  justifyContent: "space-between",
-  gap: 12,
-  marginBottom: 20,
-},
 
 produtoCard: {
   flex: 1,
@@ -279,24 +267,11 @@ resumoCard: {
   shadowRadius: 6,
   elevation: 3,
   flexDirection: "row",
-  justifyContent: "space-between",
+  justifyContent: "center",
   alignItems: "center",
 },
-resumoCardView: {
-  flex: 1,
-  padding: 16,
-  flexDirection: "row",
-  justifyContent: "space-between",
-  alignItems: "center",
-},
-resumoColumn: {
-  flex: 1,
-  alignItems: "center",
-},
-resumoColumnCenter: {
-  flex: 0.5,
-  alignItems: "center",
-},
+
+
 iconText: {
   fontSize: 28,
   color: COLORS.primary,
@@ -304,7 +279,7 @@ iconText: {
 
 cardTitle: {
   textAlign: "center",
-  fontSize: 13,
+  fontSize: 14,
   fontWeight: "600",
   color: COLORS.text,
   marginBottom: 4,
@@ -312,19 +287,37 @@ cardTitle: {
 
 },
 cardValue: {
-  fontSize: 15,
+  fontSize: 14,
   fontWeight: "600",
   color: COLORS.primary,
   fontFamily: 'caixa-regular'
 
 },
 cardValueHighlight: {
-  fontSize: 18,
+  fontSize: 14,
   fontWeight: "bold",
   color: COLORS.expense,
   marginBottom: 6,
   fontFamily: 'caixa-regular'
 
+},
+
+resumoCardView: {
+  flexDirection: "row",
+  alignItems: "center",
+  justifyContent: "center",
+  justifyContent: "space-between",
+},
+
+resumoColumn: {
+  flex: 1,
+  alignItems: "center",
+},
+
+resumoColumnCenter: {
+  justifyContent: "center",
+  alignItems: "center",
+  marginHorizontal: 8,
 },
 
 

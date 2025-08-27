@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
-import { View, Text, FlatList, Switch, ActivityIndicator, TouchableOpacity } from "react-native";
+import { View, Text, FlatList, Switch, ActivityIndicator, TouchableOpacity, Platform } from "react-native";
 import { styles } from "../styles/simulacao.styles.js";
 import { COLORS } from "../styles/COLORS.js";
 import { Ionicons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
+import { API_ENDPOINTS } from "../utils/CONSTANTS";
 
 export default function DetalhesSimulacaoComponent({ id }) {
     const router = useRouter();
@@ -16,7 +17,8 @@ export default function DetalhesSimulacaoComponent({ id }) {
   useEffect(() => {
     const fetchSimulacao = async () => {
       try {
-        const response = await fetch(`http://localhost:5001/simulacoes/${id}`);
+        const API_URL = Platform.OS === "web" ? API_ENDPOINTS.WEB : API_ENDPOINTS.MOBILE;
+        const response = await fetch(`${API_URL}/simulacoes/${id}`);
         const data = await response.json();
         setSimulacao(data);
       } catch (err) {
@@ -60,9 +62,7 @@ export default function DetalhesSimulacaoComponent({ id }) {
         <View></View>
    
       </View>
-<View style={styles.header}>
-  <Text style={styles.pageTitle}>Minha Simulação</Text>
-</View>
+
 
 <View style={styles.cardsRow}>
   <View style={styles.produtoCard}>
@@ -83,33 +83,35 @@ export default function DetalhesSimulacaoComponent({ id }) {
       </View>
     </View>
   </View>
-<TouchableOpacity style={styles.resumoCard}
-  onPress={() => setUsePrice(!usePrice)}
->
-  <View style={styles.resumoCardView}>
-    <View style={styles.resumoColumn}>
-      <Text style={styles.cardTitle}>Total com juros</Text>
-      <Text style={styles.cardValueHighlight}>
-        R$ {dados.valorTotalComJuros}
-      </Text>
-      {usePrice && (
-        <>
-          <Text style={styles.cardTitle}>Parcela mensal</Text>
-          <Text style={styles.cardValueHighlight}>R$ {dados.parcelaMensal}</Text>
-        </>
-      )}
-    </View>
+ <TouchableOpacity
+      style={styles.resumoCard}
+      onPress={() => setUsePrice(!usePrice)}
+    >
+      <View
+        style={[
+          styles.resumoCardView,
+          !(Platform.OS === "web") && { flexDirection: "column", gap: 12 }, // muda para linhas
+        ]}
+      >
+        <View style={styles.resumoColumn}>
+          <Text style={styles.cardTitle}>Total com juros</Text>
+          <Text style={styles.cardValueHighlight}>
+            R$ {dados.valorTotalComJuros}
+          </Text>
+      
+        </View>
 
-    <View style={styles.resumoColumnCenter}>
-      <Ionicons size={36} name="swap-horizontal" />
-    </View>
-    <View style={styles.resumoColumn}>
-      <Text style={styles.cardTitle}>Exibindo</Text>
-      <Text style={styles.cardValueHighlight}>
-        {usePrice ? "PRICE" : "SAC"}
-      </Text>
-    </View>
-  </View>
+        <View style={styles.resumoColumnCenter}>
+          <Ionicons size={36} name="swap-horizontal" />
+        </View>
+
+        <View style={styles.resumoColumn}>
+          <Text style={styles.cardTitle}>Exibindo</Text>
+          <Text style={styles.cardValueHighlight}>
+            {usePrice ? "PRICE" : "SAC"}
+          </Text>
+        </View>
+      </View>
     </TouchableOpacity>
 
 </View>

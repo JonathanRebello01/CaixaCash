@@ -4,6 +4,7 @@ import {
   TouchableOpacity,
   TextInput,
   ActivityIndicator,
+  Platform,
 } from "react-native";
 import { useRouter } from "expo-router";
 import { useState } from "react";
@@ -14,7 +15,7 @@ import { styles } from "../../../src/styles/create.styles";
 
 import { Picker } from "@react-native-picker/picker";
 import FlashMessage, { showMessage } from "react-native-flash-message";
-import { CATEGORIES } from "../../../src/utils/CONSTANTS";
+import { API_ENDPOINTS, CATEGORIES } from "../../../src/utils/CONSTANTS";
 import showToast from "../../../src/utils/util";
 
 
@@ -41,7 +42,8 @@ const CadastrarProduto = () => {
   setIsLoading(true);
 
   try {
-    const response = await fetch(`http://localhost:5001/produtos`, {
+    const API_URL = Platform.OS === "web" ? API_ENDPOINTS.WEB : API_ENDPOINTS.MOBILE;
+    const response = await fetch(`${API_URL}/produtos`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -79,7 +81,9 @@ const CadastrarProduto = () => {
     <View style={styles.container}>
       <View style={styles.header}>
         <TouchableOpacity style={styles.backButton} onPress={() => router.back()}>
-          <Ionicons name="arrow-back" size={24} color={COLORS.text} />
+          <Ionicons name="arrow-back" size={24} 
+          color={COLORS.text} 
+          />
         </TouchableOpacity>
         <Text style={styles.headerTitle}>Novo Empréstimo</Text>
         <TouchableOpacity
@@ -88,53 +92,58 @@ const CadastrarProduto = () => {
           disabled={isLoading}
         >
           <Text style={styles.saveButton}>{isLoading ? "Salvando..." : "Salvar"}</Text>
-          {!isLoading && <Ionicons name="checkmark" size={18} color={COLORS.primary} />}
+          {!isLoading && <Ionicons name="checkmark" size={18} 
+          color={COLORS.primary} 
+          />}
         </TouchableOpacity>
       </View>
 
       <View style={styles.card}>
            
-        <View style={styles.typeSelector}>
+      <View style={styles.typeSelector}>
+  <View style={styles.inputContainerName}>
+    <Ionicons
+      name="create-outline"
+      size={22}
+      color={COLORS.textLight}
+      style={styles.inputIcon}
+    />
+    <TextInput
+      style={styles.input}
+      placeholder="Título do produto"
+      placeholderTextColor={COLORS.textLight}
+      value={title}
+      onChangeText={setTitle}
+    />
+  </View>
 
-
-    <View style={styles.inputContainerName}>
-          <Ionicons
-            name="create-outline"
-            size={22}
-            color={COLORS.textLight}
-            style={styles.inputIcon}
+  <View style={styles.mesesSelector}>
+    <Text style={styles.textSelector}>Prazo máximo</Text>
+    <View style={styles.inputContainerMeses}>
+      <Picker
+        selectedValue={prazo}
+        onValueChange={(itemValue) => setPrazo(itemValue)}
+        style={[styles.picker , Platform.OS === "web" && { 
+                appearance: "none", // remove estilo padrão
+                borderRadius: 12,
+                backgroundColor: "#F9F9F9",
+                borderWidth: 1,
+                padding: 8,
+              }]}
+      >
+        <Picker.Item label="Selecione o prazo" value="" />
+        {Array.from({ length: 411 }, (_, i) => i + 10).map((mes) => (
+          <Picker.Item
+            key={mes}
+            label={`${mes} meses`}
+            value={mes.toString()}
           />
-          <TextInput
-            style={styles.input}
-            placeholder="Título do produto"
-            placeholderTextColor={COLORS.textLight}
-            value={title}
-            onChangeText={setTitle}
-          />
-        </View>
+        ))}
+      </Picker>
+    </View>
+  </View>
+</View>
 
-           <View style={styles.mesesSelector}>
-            <Text style={styles.textSelector}>
-               Escolha o prazo máximo de pagamento que o produto aceita
-            </Text>
-          
-            <View style={styles.inputContainerMeses}>
-             
-              <Picker
-                selectedValue={prazo}
-                onValueChange={(itemValue) => setPrazo(itemValue)}
-                style={styles.picker}
-                dropdownIconColor={COLORS.textLight}
-              >
-                <Picker.Item label="Selecione o prazo" value="" /> 
-                {Array.from({ length: 411 }, (_, i) => i + 10).map((mes) => (
-                  <Picker.Item key={mes} label={`${mes} meses`} value={mes.toString()} />
-                ))}
-              </Picker>
-            </View>
-          </View>       
-        
-        </View>
 
          
 
@@ -142,7 +151,7 @@ const CadastrarProduto = () => {
           <TextInput
             style={styles.jurosInput}
             placeholder="0.00 % (a.a)"
-            placeholderTextColor={COLORS.textinLight}
+            placeholderTextColor={COLORS.textLight}
             value={juros}
             onChangeText={(text) => {
               const numericText = text.replace(/[^0-9.]/g, '');
@@ -159,7 +168,9 @@ const CadastrarProduto = () => {
 
 
         <Text style={styles.sectionTitle}>
-          <Ionicons name="pricetag-outline" size={16} color={COLORS.text} /> Categoria
+          <Ionicons name="pricetag-outline" size={16} 
+          color={COLORS.text} 
+          /> Categoria
         </Text>
 
         <View style={styles.categoryGrid}>
@@ -193,7 +204,10 @@ const CadastrarProduto = () => {
 
       {isLoading && (
         <View style={styles.loadingContainer}>
-          <ActivityIndicator size="large" color={COLORS.primary} />
+          <ActivityIndicator size="large" 
+          color={COLORS.primary} 
+          />
+
         </View>
       )}
 

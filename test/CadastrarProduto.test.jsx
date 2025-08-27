@@ -1,15 +1,12 @@
 import React from "react";
 import { render, fireEvent, waitFor } from "@testing-library/react-native";
-import CadastrarProduto from "../app/(root)/ProdutosDisponiveis/CadastrarProduto.jsx"; // ajuste o caminho
-import { showMessage } from "react-native-flash-message";
+import CadastrarProduto from "../app/(root)/ProdutosDisponiveis/CadastrarProduto.jsx"; 
 import showToast from "../../../src/utils/util";
 
-// Mock do router
 jest.mock("expo-router", () => ({
   useRouter: () => ({ back: jest.fn() }),
 }));
 
-// Mock das funções de toast e flash
 jest.mock("../../../src/utils/util", () => jest.fn());
 jest.mock("react-native-flash-message", () => ({
   showMessage: jest.fn(),
@@ -57,11 +54,9 @@ describe("CadastrarProduto Component", () => {
     fireEvent.changeText(titleInput, "Empréstimo Teste");
     fireEvent.changeText(jurosInput, "10");
 
-    // Simular seleção de categoria
-    const categoryButton = getByText("Financeiro"); // ajuste de acordo com seus CATEGORIES
+    const categoryButton = getByText("Financeiro"); 
     fireEvent.press(categoryButton);
 
-    // Simular salvar
     const salvarButton = getByText("Salvar");
     fireEvent.press(salvarButton);
 

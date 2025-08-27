@@ -116,10 +116,7 @@ export const styles = StyleSheet.create({
   
   deleteButton: {
     position: "relative",
-    backgroundColor: COLORS.card,
-    borderRadius: 16,
-    padding: 4,
-    elevation: 4,
+    paddingStart: 12,
   },
   
     

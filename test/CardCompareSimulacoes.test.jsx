@@ -1,14 +1,11 @@
-// CardCompareSimulacoes.test.jsx
 import React from "react";
 import { render, fireEvent } from "@testing-library/react-native";
 import CardCompareSimulacoes from "../src/components/CardCompareSimulacoes.jsx";
 
-// Mock do Ionicons
 jest.mock("@expo/vector-icons", () => ({
   Ionicons: ({ name }) => <>{name}</>,
 }));
 
-// Mock do useWindowDimensions
 jest.mock("react-native", () => {
   const RN = jest.requireActual("react-native");
   return {

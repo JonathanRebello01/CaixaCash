@@ -31,10 +31,8 @@ export const CardProduto = ({prazoCliente, item, onDelete, onSimular }) => {
   </View>
 
   <View style={styles.detalhessm}>
-    <View style={styles.emprestimoLeftsm}>
       <Text style={styles.emprestimoPrazosm}>Prazo: {item.prazo} meses</Text>
       <Text style={styles.emprestimoCategorysm}>Categoria: {!item.category ? "Não definido" : item.category}</Text>
-    </View>
   </View>
 
 

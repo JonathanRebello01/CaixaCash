@@ -1,6 +1,6 @@
 import { Ionicons } from "@expo/vector-icons";
 import { Text, TouchableOpacity, View } from "react-native";
-import { styles } from "../styles/home.styles"; 
+import { styles } from "../styles/home.styles";
 import { COLORS } from "../styles/COLORS"; 
 import { useRouter } from "expo-router";
 
@@ -13,7 +13,6 @@ const SemEmprestimos = () => {
         name="receipt-outline"
         size={60}
         color={COLORS.textLight}
-        style={styles.emptyStateIcon}
       />
       <Text style={styles.emptyStateTitle}>Você não tem empréstimos cadastrados</Text>
       <Text style={styles.emptyStateText}>
