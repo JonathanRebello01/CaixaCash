@@ -326,12 +326,7 @@ export const styles = StyleSheet.create({
     right: 10,
     zIndex: 1,
   },
-  detalhessm: {
-    flexDirection: "row",
-    marginTop: 5,
-    alignItems: "flex-start",
-    marginBottom: 5,
-  },
+ 
   emprestimoHeadersm: {
     flexDirection: "row",
     marginTop: 5,
@@ -351,9 +346,13 @@ export const styles = StyleSheet.create({
     flex: 1,
     flexWrap: "wrap",
   },
-   emprestimoLeftsm: {
-    flex: 1,
-    flexWrap: "wrap",
+ 
+   detalhessm: {
+    flexDirection: "column",
+    marginTop: 5,
+      flexWrap: "wrap",       
+    alignItems: "flex-start",
+    marginBottom: 5,
   },
   emprestimoTitle: {
     fontSize: 18,

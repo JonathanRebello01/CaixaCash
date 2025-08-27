@@ -279,7 +279,7 @@ iconText: {
 
 cardTitle: {
   textAlign: "center",
-  fontSize: 13,
+  fontSize: 14,
   fontWeight: "600",
   color: COLORS.text,
   marginBottom: 4,
@@ -287,14 +287,14 @@ cardTitle: {
 
 },
 cardValue: {
-  fontSize: 15,
+  fontSize: 14,
   fontWeight: "600",
   color: COLORS.primary,
   fontFamily: 'caixa-regular'
 
 },
 cardValueHighlight: {
-  fontSize: 18,
+  fontSize: 14,
   fontWeight: "bold",
   color: COLORS.expense,
   marginBottom: 6,
