@@ -279,17 +279,7 @@ resumoCard: {
   justifyContent: "center",
   alignItems: "center",
 },
-resumoCardView: {
-  flex: 1,
-  padding: 16,
-  flexDirection: "row",
-  justifyContent: "center",
-  alignItems: "center",
-},
-resumoColumn: {
-  flex: 1,
-  alignItems: "center",
-},
+
 
 iconText: {
   fontSize: 28,

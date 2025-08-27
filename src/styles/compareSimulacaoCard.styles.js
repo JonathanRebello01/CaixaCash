@@ -84,18 +84,18 @@ compareBox: {
   flexDirection: "row",
   justifyContent: "space-between",
   alignItems: "center",
-  marginBottom: 8,
-  flexWrap: "wrap",
+  textAlign: "center",
+  flexWrap: "nowrap",
 },
 
   label: {
-    fontSize: 13,
+    fontSize: 12,
     marginEnd: 50,
     color: COLORS.textLight,
     fontFamily: 'caixa-regular',
   },
   value: {
-    fontSize: 14,
+    fontSize: 11,
     fontWeight: "500",
     color: COLORS.text,
     fontFamily: 'caixa-regular',

@@ -123,7 +123,13 @@ const CadastrarProduto = () => {
       <Picker
         selectedValue={prazo}
         onValueChange={(itemValue) => setPrazo(itemValue)}
-        style={styles.picker}
+        style={[styles.picker , Platform.OS === "web" && { 
+                appearance: "none", // remove estilo padrão
+                borderRadius: 12,
+                backgroundColor: "#F9F9F9",
+                borderWidth: 1,
+                padding: 8,
+              }]}
       >
         <Picker.Item label="Selecione o prazo" value="" />
         {Array.from({ length: 411 }, (_, i) => i + 10).map((mes) => (

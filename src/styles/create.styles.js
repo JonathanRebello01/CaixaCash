@@ -96,9 +96,7 @@ picker: {
   color: COLORS.text,
   fontSize: isWeb ? 16 : 14,
   height: isWeb ? undefined : 50,
-  backgroundColor: COLORS.white,
-    outlineStyle: "none", 
-  border: "none", 
+  border: 'none',
 
 },
 

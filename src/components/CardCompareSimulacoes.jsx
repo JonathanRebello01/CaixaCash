@@ -66,7 +66,7 @@ export default function CardCompareSimulacoes({
               <BoxSimulacao sim={comparar.sim1} isSelected={selectingSide === "left"} />
             ) : (
               <Placeholder 
-                text="Selecione simulação à esquerda" 
+                text="Selecione simulação" 
                 isSelected={selectingSide === "left"} 
               />
             )}
@@ -90,7 +90,7 @@ export default function CardCompareSimulacoes({
               <BoxSimulacao sim={comparar.sim2} isSelected={selectingSide === "right"} />
             ) : (
               <Placeholder 
-                text="Selecione simulação à direita" 
+                text="Selecione simulação" 
                 isSelected={selectingSide === "right"} 
               />
             )}
