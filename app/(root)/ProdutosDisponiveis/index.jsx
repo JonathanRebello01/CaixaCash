@@ -1,28 +1,20 @@
 import { useFocusEffect, useRouter } from "expo-router";
-import { FlatList, Image, RefreshControl, TouchableOpacity, View, Text } from "react-native";
+import { FlatList, RefreshControl, View, Text, Platform } from "react-native";
 import { useCallback, useEffect, useState } from "react";
 
 import { useEmprestimos } from "../../../src/hooks/useEmprestimos";
 import PageLoader from "../../../src/components/PageLoader.jsx";
-
-import { Platform } from "react-native";
-
-const styles = Platform.OS === "web"
-
-  ? require("../../../src/styles/home.styles.web.js").styles
-  : require("../../../src/styles/home.styles.mobile.js").styles;
-
-import { Ionicons } from "@expo/vector-icons";
+import HeaderBar from "../../../src/components/HeaderBar"; 
 import { CardDadosDeSimulacao } from "../../../src/components/CardDadosDeSimulacao.jsx";
-import { CardProduto } from "../../../src/components/CardProduto.jsx";
+import  {CardProduto}  from "../../../src/components/CardProduto.jsx";
 import SemEmprestimos from "../../../src/components/SemEmprestimos.jsx";
 import { COLORS } from "../../../src/styles/COLORS.js";
 import { showMessage } from "react-native-flash-message";
 import { useWindowDimensions } from "react-native";
 import showToast from "../../../src/utils/util.js";
-
-
-
+import { styles } from "../../../src/styles/home.styles";
+import { ConfirmDialog } from "../../../src/components/ConfirmDialog.jsx";
+import { API_ENDPOINTS } from "../../../src/utils/CONSTANTS";
 
 export default function ProdutosDisponiveis() {
   const { width } = useWindowDimensions();
@@ -74,7 +66,7 @@ export default function ProdutosDisponiveis() {
     const resultadoSimulacao = {
       dadosProduto,
       dadosCliente,
-      jurosMensal: parseFloat((jurosMensal * 100).toFixed(4)), // em porcentagem
+      jurosMensal: parseFloat((jurosMensal * 100).toFixed(4)),
       simulacaoPRICE: resultadoPRICE,
       simulacaoSAC: resultadoSAC
     };
@@ -85,7 +77,8 @@ export default function ProdutosDisponiveis() {
   
 const salvarNoBanco = async (resultado) => {
   try {
-    const response = await fetch(`http://localhost:5001/simulacoes`, {
+    const API_URL = Platform.OS === "web" ? API_ENDPOINTS.WEB : API_ENDPOINTS.MOBILE;
+    const response = await fetch(`${API_URL}/simulacoes`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -200,80 +193,72 @@ useFocusEffect(
 
   
   return (
-    <FlatList
-      data={emprestimos}
-      numColumns={Platform.OS === "web" ? 2 : 1}
-      contentContainerStyle={{
-        paddingHorizontal: Platform.OS === "web" ? 30 : 10,
-        paddingBottom: 20,
-        flexGrow: 1,
-      }}
-         
-      keyExtractor={(item) => item.id.toString()}
-      renderItem={({ item }) => (
-        <CardProduto
-          prazoCliente={mesesSimulacao}
-          item={item}
-          onDelete={handleDelete}
-          onSimular={handleSimular}
-        />
-      )}
-      ListEmptyComponent={<SemEmprestimos />}
-      ListHeaderComponent={
-        <>
-          <View style={styles.header}>
-          <View style={styles.headerLeft}>
-            <Image
-              source={require("../../../assets/images/icon.png")}
-              style={styles.headerLogo}
-              resizeMode="contain"
-            />
-          </View>
-          <View style={styles.headerCenter}>
-            <View style={styles.welcomeContainer}>
-              <Text style={styles.welcomeText} numberOfLines={3} ellipsizeMode="tail">
-                Welcome, User Name
-              </Text>
-              <Text style={styles.usernameText} numberOfLines={3} ellipsizeMode="tail">
-                user.email@provider.com
-              </Text>
-            </View>
-
-            <TouchableOpacity
-              style={[styles.addButton,  isSmallScreen && {
-                flexDirection: "row",
-                alignItems: "center",
-                justifyContent: "center",
-              }]}
-              onPress={() => router.push("ProdutosDisponiveis/CadastrarProduto")}
-            >
-              <Text style={styles.addButtonText}> + Cadastrar Empréstimo</Text>
-            </TouchableOpacity>
-          </View>
-
-          <View style={styles.headerRight}>
-            <TouchableOpacity style={styles.logoutButton} onPress={() => {setShowModalLogout(true)}}>
-                <Ionicons name="log-out-outline" size={22} color={COLORS.text} />
-            </TouchableOpacity>
-
-          </View>
-                    </View>
-  
-          <CardDadosDeSimulacao
-            onChangeValor={setValorSimulacao}
-            onChangeMeses={setMesesSimulacao}
+    <View style={{ flex: 1 }}>
+      <HeaderBar
+        onLogout={() => setShowModalLogout(true)}
+        onAction={() => router.push("ProdutosDisponiveis/CadastrarProduto")}
+        actionLabel="+ Cadastrar Empréstimo"
+      />
+      <FlatList
+        data={emprestimos}
+        numColumns={Platform.OS === "web" ? 2 : 1}
+        contentContainerStyle={{
+          paddingHorizontal: Platform.OS === "web" ? 30 : 10,
+          paddingBottom: 20,
+          flexGrow: 1,
+        }}
+        keyExtractor={(item) => item.id.toString()}
+        renderItem={({ item }) => (
+          <CardProduto
+            prazoCliente={mesesSimulacao}
+            item={item}
+            onDelete={handleDelete}
+            onSimular={handleSimular}
           />
-  
-          <View style={styles.emprestimosHeaderContainer}>
-            <Text style={styles.sectionTitle}>Seus produtos cadastrados:</Text>
-          </View>
-        </>
-      }
-      refreshControl={
-        <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
-      }
-      showsVerticalScrollIndicator={false}
-    />
+        )}
+        ListEmptyComponent={<SemEmprestimos />}
+        ListHeaderComponent={
+          <>
+            <CardDadosDeSimulacao
+              onChangeValor={setValorSimulacao}
+              onChangeMeses={setMesesSimulacao}
+            />
+            <View style={styles.emprestimosHeaderContainer}>
+              <Text style={styles.sectionTitle}>Seus produtos cadastrados:</Text>
+            </View>
+          </>
+        }
+        refreshControl={
+          <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+        }
+        showsVerticalScrollIndicator={false}
+      />
+      {/* Dialog para excluir produto */}
+      <ConfirmDialog
+        open={showModal}
+        onOpenChange={setShowModal}
+        title="Excluir Produto"
+        message="Tem certeza que deseja excluir este produto?"
+        onConfirm={() => {
+          deleteEmprestimo(selectedId);
+          setShowModal(false);
+        }}
+        confirmLabel="Excluir"
+        cancelLabel="Cancelar"
+      />
+      {/* Dialog para logout */}
+      <ConfirmDialog
+        open={showModalLogout}
+        onOpenChange={setShowModalLogout}
+        title="Logout"
+        message="Deseja sair do sistema?"
+        onConfirm={() => {
+          setShowModalLogout(false);
+          router.replace('/(auth)/sign-in');
+        }}
+        confirmLabel="Sair"
+        cancelLabel="Cancelar"
+      />
+    </View>
   );
-  
 }

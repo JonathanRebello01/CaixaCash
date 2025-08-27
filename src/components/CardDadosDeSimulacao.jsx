@@ -1,9 +1,9 @@
 import React, { useEffect } from "react";
 import { View, Text, TextInput, TouchableOpacity } from "react-native";
 import { Picker } from "@react-native-picker/picker";
-import { styles } from "../styles/home.styles.web";
-import { Platform } from "react-native";
+import { styles } from "../styles/home.styles";
 import { COLORS } from "../styles/COLORS";
+import { Platform } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 
 export const CardDadosDeSimulacao = ({onChangeValor, onChangeMeses}) => {
@@ -36,7 +36,7 @@ export const CardDadosDeSimulacao = ({onChangeValor, onChangeMeses}) => {
           <TextInput
             style={styles.valorInpt}
             placeholder="0,00"
-            placeholderTextColor={COLORS.income}
+            placeholderTextColor={COLORS.expense}
             value={valor}
             onChangeText={(text) => {
               const numericText = text.replace(/[^0-9.]/g, '');
@@ -50,19 +50,25 @@ export const CardDadosDeSimulacao = ({onChangeValor, onChangeMeses}) => {
           />
         </View>
 
-        <View style={styles.divider} />
 
-           <View style={styles.mesesSelector}>
-            <Text style={styles.textSelector}>
-              Prazo de pagamento:
-            </Text>
           
             <View style={styles.inputContainerMeses}>
              
               <Picker
                 selectedValue={meses}
                 onValueChange={(itemValue) => setMeses(itemValue)}
-                style={styles.picker}
+                 style={[
+      styles.picker,
+      Platform.OS === "web" && { 
+        appearance: "none", // remove estilo padrão
+        borderRadius: 12,
+        backgroundColor: "#F9F9F9",
+        borderWidth: 1,
+        borderColor: "#ccc",
+        padding: 8,
+      }
+    ]}
+                 
                 dropdownIconColor={COLORS.textLight}
               >
                 <Picker.Item label="Selecione o prazo" value="" /> 
@@ -71,13 +77,12 @@ export const CardDadosDeSimulacao = ({onChangeValor, onChangeMeses}) => {
                 ))}
               </Picker>
             </View>
-          </View>
       </View>
 {Platform.OS === "web" ? 
 
     <>
       <View style={styles.quickValues}>
-        {["500", "1000", "5000", "10000"].map((v) => (
+        {["1000", "10000", "50000", "100000"].map((v) => (
           <TouchableOpacity
             key={v}
             onPress={() => {
@@ -99,8 +104,8 @@ export const CardDadosDeSimulacao = ({onChangeValor, onChangeMeses}) => {
         {parcela && (
           <Text style={styles.previewHighlight}>Parcela sem juros: R$ {parcela}</Text>
         )}
-      </View> 
-            <TouchableOpacity
+      </View>
+      <TouchableOpacity
         style={styles.clearButton}
         onPress={() => {
           setValor("");
@@ -113,9 +118,27 @@ export const CardDadosDeSimulacao = ({onChangeValor, onChangeMeses}) => {
       </>
       :
 
-       <></>
+       <><View style={styles.quickValues}>
+        {["1000", "10000", "50000", "100000"].map((v) => (
+          <TouchableOpacity
+            key={v}
+            onPress={() => {
+              const atual = parseInt(valor || "0");
+              const novo = atual + parseInt(v);
+              setValor(String(novo));
+            }}
+            style={styles.chip}
+          >
+            <Text style={styles.chipText}>+ R$ {parseInt(v).toLocaleString()}</Text>
+          </TouchableOpacity>
+        ))}
+      </View>
+
+
+      </>
 
       }
     </View>
   );
 };
+

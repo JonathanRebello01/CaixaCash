@@ -1,15 +1,12 @@
-// CardSimulacao.test.jsx
 import React from "react";
 import { render, fireEvent } from "@testing-library/react-native";
 import CardSimulacao from "../src/components/CardSimulacao.jsx";
 import { COLORS } from "../styles/COLORS";
 
-// Mock do Ionicons
 jest.mock("@expo/vector-icons", () => ({
   Ionicons: ({ name }) => <>{name}</>,
 }));
 
-// Mock do ConfirmDialog
 jest.mock("./ConfirmDialog.jsx", () => ({
   ConfirmDialog: ({ open, onConfirm, onOpenChange }) => (
     <>{open && <button onClick={onConfirm}>Confirm</button>}</>
@@ -59,9 +56,7 @@ describe("CardSimulacao", () => {
       <CardSimulacao item={item} mode="PRICE" onToggle={onToggle} onPress={onPress} onDelete={onDelete} />
     );
 
-    // Abre modal
     fireEvent.press(getByText("close"));
-    // Clica no botão Confirm do ConfirmDialog mockado
     fireEvent.press(getByText("Confirm"));
     expect(onDelete).toHaveBeenCalledWith("1");
   });

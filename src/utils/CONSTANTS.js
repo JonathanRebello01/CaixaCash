@@ -6,3 +6,8 @@ export const CATEGORIES = [
     { id: "ANTECIPACAO", name: "Antecipação", icon: "play-back-outline" }
   ];
 
+export const API_ENDPOINTS = {
+  WEB: "http://localhost:5001",
+  MOBILE: "http://192.168.101.16:5001", 
+};
+

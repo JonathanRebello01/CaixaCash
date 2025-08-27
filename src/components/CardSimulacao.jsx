@@ -41,7 +41,7 @@ export default function CardSimulacao({ item, mode, onToggle, onPress, onDelete 
         </TouchableOpacity>
       )}
   <TouchableOpacity style={styles.deleteButton} onPress={() => handleDelete(item.id)}>
-    <Ionicons name="close" size={24} color={COLORS.red} />
+    <Ionicons name="close" size={32} color={COLORS.red} />
   </TouchableOpacity>
     </View>
   

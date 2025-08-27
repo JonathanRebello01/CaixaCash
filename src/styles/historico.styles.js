@@ -1,128 +1,175 @@
-import { StyleSheet } from "react-native";
+import { StyleSheet, Platform } from "react-native";
 import { COLORS } from "./COLORS";
+
+const isWeb = Platform.OS === "web";
 
 export const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: COLORS.background,
-    padding: 32,
+    paddingHorizontal: isWeb ? 30 : 10,
+    paddingTop: isWeb ? 20 : 0,
   },
-
   content: {
-    paddingVertical: 4,
-    paddingHorizontal: 23,
+    flex: 1,
+    width: "100%",
+    paddingTop: isWeb ? 10 : 0,
   },
-
   header: {
     flexDirection: "row",
-    flex:1,
+    alignItems: "center",
     justifyContent: "space-between",
-    alignItems: "center",
-    marginBottom: 20,
-    paddingHorizontal: 0,
+    paddingHorizontal: isWeb ? 30 : 10,
     paddingVertical: 12,
+    backgroundColor: COLORS.card,
+    borderRadius: 16,
+    marginBottom: 10,
+    elevation: 2,
   },
-
   headerLeft: {
-    flexDirection: "row",
-    alignItems: "center",
+    marginRight: 10,
   },
-
-  headerRight: {
-    flexDirection: "row-reverse",
-    alignItems: "center",
-    gap: 14,
-  },
- 
-headerCenter: {
-  flex: 10,
-  flexDirection: "row",
-  justifyContent: "space-between",
-  alignItems: "center",
-  flexWrap: "nowrap", 
-  paddingHorizontal:10
-},
-
   headerLogo: {
-    width: 75,
-    height: 75,
+    width: isWeb ? 40 : 32,
+    height: isWeb ? 40 : 32,
   },
-
-  welcomeText: {
-    fontSize: 12,
-    flexWrap:"wrap",
-    color: COLORS.textLight,
-    marginBottom: 2,
-    marginStart: 0,
-    fontFamily: 'caixa-regular',
-
+  headerCenter: {
+    flex: 1,
+    justifyContent: "center",
+    alignItems: "flex-start",
   },
-  
-  usernameText: {
-    fontSize: 14,
-    flexWrap:"wrap",
-    fontWeight: "600",
-    color: COLORS.text,
-    fontFamily: 'caixa-regular',
-
-  },
-
   welcomeContainer: {
-    flexGrow: 1,
-    flexShrink: 1,
-    marginRight: 12,
+    marginBottom: 4,
   },
-  
-
+  welcomeText: {
+    fontSize: isWeb ? 16 : 15,
+    color: COLORS.text,
+    fontFamily: "caixa-bold",
+  },
+  usernameText: {
+    fontSize: isWeb ? 13 : 12,
+    color: COLORS.textLight,
+    fontFamily: "caixa-regular",
+  },
   addButton: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center", 
+    marginTop: 4,
     backgroundColor: COLORS.primary,
-    paddingHorizontal: 16,
-    paddingVertical: 10,
-    borderRadius: 24,
-    flexShrink: 1,
-    alignSelf: "flex-end", 
-    maxWidth: "100%", 
-
+    borderRadius: 8,
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    alignSelf: "flex-start",
   },
-  
   addButtonText: {
     color: COLORS.white,
-    fontWeight: "600",
-    flexWrap:"wrap",
-    textAlign: "center",
-    marginLeft: 4,
-    fontFamily: 'caixa-regular',
-
+    fontWeight: "bold",
+    fontSize: 14,
   },
-
-  
+  headerRight: {
+    marginLeft: 10,
+  },
   logoutButton: {
-    padding: 10,
-    borderRadius: 20,
-    backgroundColor: COLORS.card,
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.05,
-    shadowRadius: 2,
-    elevation: 1,
+    padding: 6,
   },
-
-  sectionTitle: {
-    fontSize: 18,
-    fontWeight: "600",
-    color: COLORS.text,
-    fontFamily: 'caixa-regular',
-
-  },
-
   emprestimosHeaderContainer: {
+    marginTop: isWeb ? 20 : 10,
+    marginBottom: isWeb ? 10 : 5,
+    paddingHorizontal: isWeb ? 10 : 0,
+  },
+  sectionTitle: {
+    fontSize: isWeb ? 18 : 16,
+    fontWeight: "bold",
+    color: COLORS.text,
+    fontFamily: "caixa-bold",
+  },
+  card: {
+    backgroundColor: COLORS.card,
+    borderRadius: 16,
+    marginBottom: 12,
+    marginHorizontal: 10,
+    marginVertical: 5,
+    padding: isWeb ? 16 : 12,
+    shadowColor: COLORS.shadow,
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.12,
+    shadowRadius: 4,
+    elevation: 3,
+  },
+  cardHeader: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    marginBottom: 8,
+  },
+  iconContainer: {
+    width: 32,
+    height: 32,
+    borderRadius: 16,
+    backgroundColor: COLORS.background,
+    alignItems: "center",
+    justifyContent: "center",
+    marginRight: 8,
+  },
+  cardTitle: {
+    fontSize: 16,
+    fontWeight: "bold",
+    color: COLORS.primary,
+    fontFamily: "caixa-bold",
+    flex: 1,
+    textAlign: "center",
+  },
+  modeButton: {
+    backgroundColor: COLORS.primary,
+    borderRadius: 8,
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+    marginLeft: 8,
+  },
+  modeButtonText: {
+    color: COLORS.white,
+    fontWeight: "bold",
+    fontSize: 13,
+  },
+  deleteButton: {
+    padding: 6,
+    marginLeft: 8,
+  },
+  quadrantContainer: {
     flexDirection: "row",
     justifyContent: "space-between",
+    marginTop: 8,
+  },
+  quadrant: {
+    flex: 1,
     alignItems: "center",
-    marginBottom: 16,
-    paddingHorizontal: 20,
+    marginHorizontal: 4,
+  },
+  label: {
+    fontSize: 13,
+    color: COLORS.textLight,
+    fontFamily: "caixa-regular",
+  },
+  value: {
+    fontSize: 14,
+    fontWeight: "500",
+    color: COLORS.text,
+    fontFamily: "caixa-regular",
+  },
+  valuepreco: {
+    fontSize: 14,
+    fontWeight: "bold",
+    color: COLORS.primary,
+    fontFamily: "caixa-bold",
+  },
+  total: {
+    fontSize: 14,
+    fontWeight: "bold",
+    color: COLORS.primary,
+    fontFamily: "caixa-bold",
+  },
+  parcela: {
+    fontSize: 14,
+    fontWeight: "bold",
+    color: COLORS.primary,
+    fontFamily: "caixa-bold",
   },
 });

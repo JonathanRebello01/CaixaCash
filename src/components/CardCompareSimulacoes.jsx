@@ -2,7 +2,6 @@ import { View, Text, TouchableOpacity } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { styles } from "../styles/compareSimulacaoCard.styles.js";
 import { COLORS } from "../styles/COLORS.js";
-
 import { useWindowDimensions } from "react-native";
 
 export default function CardCompareSimulacoes({
@@ -11,9 +10,8 @@ export default function CardCompareSimulacoes({
   selectingSide,
   setSelectingSide,
 }) {
-  
-const { width } = useWindowDimensions();
-const isSmallScreen =  width < 600;
+  const { width } = useWindowDimensions();
+  const isSmallScreen = width < 600;
 
   const handlePress = (side) => {
     const key = side === "left" ? "sim1" : "sim2";
@@ -31,51 +29,74 @@ const isSmallScreen =  width < 600;
   };
 
   return (
-    <View style={styles.compareCard}>
-      <Text style={styles.simuleTitle}>Compare duas Simulações realizadas</Text>
-        <Text style={styles.helperText}>
-          Clique nos botões indicados para selecionar as simulações, depois verifique qual produto lhe atende melhor! (será usado tabela PRICE para simulações com financiamentos)
-      </Text>
+    <View style={{ alignItems: 'center', width: '100%' }}>
+      <View style={styles.compareCard}>
+        <Text
+          style={[styles.simuleTitle, { maxWidth: '100%', textAlign: 'center' }]}
+          numberOfLines={2}
+          ellipsizeMode="tail"
+        >
+          Compare duas Simulações realizadas
+        </Text>
+        <Text
+          style={[styles.helperText, { maxWidth: '100%', textAlign: 'center' }]}
+          numberOfLines={3}
+          ellipsizeMode="tail"
+        >
+          Compare dois produtos e  verifique qual lhe atende melhor! (será usado tabela PRICE para simulações com financiamentos)
+        </Text>
 
+        <View style={[
+          styles.inputRow,
+          {
+            flexDirection: isSmallScreen ? "column" : "row",
+            alignContent: "center",
+            justifyContent: "center",
+            flex: 1,
+            width: '100%',
+          }
+        ]}>
+          <TouchableOpacity 
+            style={[
+    styles.compareSelect, 
+    comparar.sim1 && { borderStyle: "solid", borderColor: COLORS.card }
+  ]}
+            onPress={() => handlePress("left")}>
+            {comparar.sim1 ? (
+              <BoxSimulacao sim={comparar.sim1} isSelected={selectingSide === "left"} />
+            ) : (
+              <Placeholder 
+                text="Selecione simulação à esquerda" 
+                isSelected={selectingSide === "left"} 
+              />
+            )}
+          </TouchableOpacity>
 
-      <View style={[styles.inputRow, { flexDirection: isSmallScreen ? "column" : "row", alignContent:"center", justifyContent: "center", flex: 1 }]}>
-              
-      <TouchableOpacity 
-        style={styles.compareSelect}
-        onPress={() => handlePress("left")}>
-        {comparar.sim1 ? (
-          <BoxSimulacao sim={comparar.sim1} isSelected={selectingSide === "left"} />
-        ) : (
-          <Placeholder 
-            text="Selecione simulação à esquerda" 
-            isSelected={selectingSide === "left"} 
-          />
-        )}
-      </TouchableOpacity>
+          <View style={styles.compareIconContainer}>
+            <Ionicons
+              name="swap-horizontal-outline"
+              size={32}
+              color={COLORS.text}
+            />
+          </View>
 
-       <View
-        style={styles.compareIconContainer}
-      >
-        <Ionicons
-          name="swap-horizontal-outline"
-          size={32}
-          color={ COLORS.text}
-        />
+          <TouchableOpacity 
+            style={[
+    styles.compareSelect, 
+    comparar.sim2 && { borderStyle: "solid", borderColor: COLORS.card }
+  ]} 
+            onPress={() => handlePress("right")}>
+            {comparar.sim2 ? (
+              <BoxSimulacao sim={comparar.sim2} isSelected={selectingSide === "right"} />
+            ) : (
+              <Placeholder 
+                text="Selecione simulação à direita" 
+                isSelected={selectingSide === "right"} 
+              />
+            )}
+          </TouchableOpacity>
+        </View>
       </View>
-
-      <TouchableOpacity 
-      style={styles.compareSelect}  
-      onPress={() => handlePress("right")}>
-        {comparar.sim2 ? (
-          <BoxSimulacao sim={comparar.sim2} isSelected={selectingSide === "right"} />
-        ) : (
-          <Placeholder 
-            text="Selecione simulação à direita" 
-            isSelected={selectingSide === "right"} 
-          />
-        )}
-      </TouchableOpacity>
-    </View>
     </View>
   );
 }
@@ -89,7 +110,13 @@ const BoxSimulacao = ({ sim }) => {
 
   return (
     <View style={styles.compareBox}>
-      <Text style={styles.cardTitle}>{sim.produto.title}</Text>
+      <Text
+        style={styles.cardTitle}
+        numberOfLines={2}
+        ellipsizeMode="tail"
+      >
+        {sim.produto.title}
+      </Text>
 
       <View style={styles.infoRow}>
         <Text style={styles.label}>Valor solicitado</Text>

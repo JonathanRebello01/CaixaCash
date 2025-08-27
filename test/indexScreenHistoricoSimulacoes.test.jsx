@@ -1,4 +1,3 @@
-// ScreenHistoricoSimulacoes.test.jsx
 import React from 'react';
 import { render, fireEvent, waitFor } from '@testing-library/react-native';
 import ScreenHistoricoSimulacoes from '../app/(root)/HistoricoSimulacoes/ScreenDetalhesSimulacao.jsx';
@@ -57,7 +56,6 @@ describe('ScreenHistoricoSimulacoes', () => {
     const sim1Button = getByText('Empréstimo A');
     fireEvent.press(sim1Button);
 
-    // Verifica se o item foi selecionado para comparação
     expect(sim1Button).toBeTruthy();
   });
 

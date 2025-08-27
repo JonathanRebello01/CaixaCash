@@ -1,4 +1,3 @@
-// TopBarNavigationComponent.test.jsx
 import React from 'react';
 import { render, fireEvent } from '@testing-library/react-native';
 import TopBarNavigationComponent from '../src/components/TopBarNavigatiomComponent.jsx';
@@ -22,9 +21,9 @@ describe('TopBarNavigationComponent', () => {
       <TopBarNavigationComponent onMenuPress={menuMock} onCartPress={cartMock} />
     );
 
-    const buttons = getAllByRole('button'); // Os dois TouchableOpacity
-    fireEvent.press(buttons[0]); // Menu
-    fireEvent.press(buttons[1]); // Cart
+    const buttons = getAllByRole('button'); 
+    fireEvent.press(buttons[0]); 
+    fireEvent.press(buttons[1]); 
 
     expect(menuMock).toHaveBeenCalledTimes(1);
     expect(cartMock).toHaveBeenCalledTimes(1);

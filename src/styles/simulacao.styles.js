@@ -11,7 +11,9 @@ export const styles = StyleSheet.create({
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
-    paddingVertical: 15,
+    paddingVertical: 5,
+    borderBottomWidth: 0.4,
+    borderBottomColor: COLORS.textLight,
   },
   headerTitle: {
     fontSize: 20,
@@ -197,6 +199,7 @@ cardsRow: {
   flexDirection: "row",
   justifyContent: "space-between",
   marginBottom: 20,
+  marginTop: 10,
   gap: 12,
 },
 
@@ -232,12 +235,6 @@ pageTitle: {
 
 },
 
-cardsRow: {
-  flexDirection: "row",
-  justifyContent: "space-between",
-  gap: 12,
-  marginBottom: 20,
-},
 
 produtoCard: {
   flex: 1,
@@ -279,24 +276,21 @@ resumoCard: {
   shadowRadius: 6,
   elevation: 3,
   flexDirection: "row",
-  justifyContent: "space-between",
+  justifyContent: "center",
   alignItems: "center",
 },
 resumoCardView: {
   flex: 1,
   padding: 16,
   flexDirection: "row",
-  justifyContent: "space-between",
+  justifyContent: "center",
   alignItems: "center",
 },
 resumoColumn: {
   flex: 1,
   alignItems: "center",
 },
-resumoColumnCenter: {
-  flex: 0.5,
-  alignItems: "center",
-},
+
 iconText: {
   fontSize: 28,
   color: COLORS.primary,
@@ -325,6 +319,24 @@ cardValueHighlight: {
   marginBottom: 6,
   fontFamily: 'caixa-regular'
 
+},
+
+resumoCardView: {
+  flexDirection: "row",
+  alignItems: "center",
+  justifyContent: "center",
+  justifyContent: "space-between",
+},
+
+resumoColumn: {
+  flex: 1,
+  alignItems: "center",
+},
+
+resumoColumnCenter: {
+  justifyContent: "center",
+  alignItems: "center",
+  marginHorizontal: 8,
 },
 
 

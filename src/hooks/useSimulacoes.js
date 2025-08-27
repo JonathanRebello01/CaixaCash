@@ -1,7 +1,8 @@
 import { useCallback, useState } from "react";
-import { Alert } from "react-native";
+import { Alert, Platform } from "react-native";
+import { API_ENDPOINTS } from "../utils/CONSTANTS";
 
-const API_URL = "http://172.29.192.1:5001";
+const API_URL = Platform.OS === "web" ? API_ENDPOINTS.WEB : API_ENDPOINTS.MOBILE;
 
 export const useSimulacoes = () => {
   const [simulacoes, setSimulacoes] = useState([]);
@@ -11,7 +12,7 @@ export const useSimulacoes = () => {
 
   const fetchSimulacoes = useCallback(async () => {
     try {
-      const response = await fetch(`${API_URL}/simulacoes?userId=${USERID}`);
+      const response = await fetch(`${API_URL}/simulacoes?user_id=${USERID}`);
       const data = await response.json();
       setSimulacoes(data);
     } catch (error) {
@@ -47,3 +48,4 @@ export const useSimulacoes = () => {
 
   return { simulacoes, isLoading, loadData, deleteSimulacao };
 };
+

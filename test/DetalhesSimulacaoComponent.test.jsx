@@ -1,14 +1,11 @@
-// DetalhesSimulacaoComponent.test.jsx
 import React from "react";
 import { render, fireEvent, waitFor } from "@testing-library/react-native";
 import DetalhesSimulacaoComponent from "../src/components/DetalhesSimulacaoComponent.jsx";
 
-// Mock do useRouter do expo-router
 jest.mock("expo-router", () => ({
   useRouter: () => ({ back: jest.fn() }),
 }));
 
-// Mock do fetch global
 global.fetch = jest.fn();
 
 const mockSimulacao = {
@@ -37,7 +34,7 @@ describe("DetalhesSimulacaoComponent", () => {
   });
 
   it("mostra tela de loading inicialmente", () => {
-    fetch.mockReturnValue(new Promise(() => {})); // fetch pendente
+    fetch.mockReturnValue(new Promise(() => {})); 
     const { getByText } = render(<DetalhesSimulacaoComponent id="123" />);
     expect(getByText("Carregando simulação...")).toBeTruthy();
   });
@@ -65,13 +62,13 @@ describe("DetalhesSimulacaoComponent", () => {
 
     const { getByText } = render(<DetalhesSimulacaoComponent id="123" />);
     
-    await waitFor(() => getByText("R$ 1000")); // aguarda renderização PRICE
+    await waitFor(() => getByText("R$ 1000")); 
 
-    fireEvent.press(getByText("R$ 12000")); // clica no resumoCard
+    fireEvent.press(getByText("R$ 12000")); 
 
     await waitFor(() => {
-      expect(getByText("R$ 11500")).toBeTruthy(); // SAC total
-      expect(getByText("SAC")).toBeTruthy(); // label modo
+      expect(getByText("R$ 11500")).toBeTruthy(); 
+      expect(getByText("SAC")).toBeTruthy(); 
     });
   });
 
@@ -114,6 +111,5 @@ describe("DetalhesSimulacaoComponent", () => {
 
     const { getByRole } = render(<DetalhesSimulacaoComponent id="123" />);
     await waitFor(() => getByRole("button"));
-    // fireEvent.press(getByRole("button")); // dependendo da versão pode precisar de getByTestId
   });
 });

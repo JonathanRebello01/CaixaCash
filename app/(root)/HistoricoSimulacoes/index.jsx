@@ -1,41 +1,39 @@
-import { useEffect, useRef, useState } from "react";
+import { use, useCallback, useEffect, useRef, useState } from "react";
 import {
   View,
   FlatList,
   Text,
-  TouchableOpacity,
-  Image,
+  Platform,
   RefreshControl,
 } from "react-native";
-import { styles } from "../../../src/styles/historico.styles.js";
-import { useRouter } from "expo-router";
+import HeaderBar from "../../../src/components/HeaderBar"; // importação do novo header
 import CardSimulacao from "../../../src/components/CardSimulacao.jsx";
 import CompareSimulacoesCard from "../../../src/components/CardCompareSimulacoes.jsx";
-import { Ionicons } from "@expo/vector-icons";
+import { useFocusEffect, useRouter } from "expo-router";
 import { COLORS } from "../../../src/styles/COLORS.js";
 import { useSimulacoes } from "../../../src/hooks/useSimulacoes.js";
+import { styles } from "../../../src/styles/historico.styles";
+import { ConfirmDialog } from "../../../src/components/ConfirmDialog.jsx";
 
 export default function ScreenHistoricoSimulacoes() {
   const scrollRef = useRef(null);
-  const [simulacoes, setSimulacoes] = useState([]);
   const [comparar, setComparar] = useState({ sim1: null, sim2: null });
   const [viewModes, setViewModes] = useState({});
   const [selectingSide, setSelectingSide] = useState(null);
+  const [showModalLogout, setShowModalLogout] = useState(false);
   const router = useRouter();
-  const { isLoading, loadData, deleteSimulacao } = useSimulacoes();
+  const { simulacoes, isLoading, loadData, deleteSimulacao } = useSimulacoes();
 
   useEffect(() => {
-    const fetchSimulacoes = async () => {
-      try {
-        const response = await fetch("http://localhost:5001/simulacoes");
-        const data = await response.json();
-        setSimulacoes(data);
-      } catch (err) {
-        console.error("Erro ao buscar histórico:", err);
-      }
-    };
-    fetchSimulacoes();
-  }, [isLoading]);
+    loadData();
+  }, [loadData]);
+
+useFocusEffect(
+  useCallback(() => {
+    loadData();
+  }, [loadData])
+);
+
 
   const handleToggle = (id) => {
     setViewModes((prev) => ({
@@ -45,11 +43,17 @@ export default function ScreenHistoricoSimulacoes() {
   };
 
   return (
+    <View style={{flex: 1}}>
+       <HeaderBar
+            onLogout={() => setShowModalLogout(true)}
+            onAction={() => router.push("ProdutosDisponiveis")}
+            actionLabel="+ Simular Empréstimo"
+          />
     <FlatList
       ref={scrollRef}
       data={simulacoes}
       keyExtractor={(item) => String(item.id)}
-      numColumns={2}
+      numColumns={Platform.OS === "web" ? 2 : 1}
       showsVerticalScrollIndicator={false}
       contentContainerStyle={{
         paddingBottom: 40,
@@ -57,67 +61,13 @@ export default function ScreenHistoricoSimulacoes() {
       }}
       ListHeaderComponent={
         <>
-          <View style={styles.content}>
-            <View style={styles.header}>
-              <View style={styles.headerLeft}>
-                <Image
-                  source={require("../../../assets/images/icon.png")}
-                  style={styles.headerLogo}
-                  resizeMode="contain"
-                />
-              </View>
-              <View style={styles.headerCenter}>
-                <View style={styles.welcomeContainer}>
-                  <Text
-                    style={styles.welcomeText}
-                    numberOfLines={3}
-                    ellipsizeMode="tail"
-                  >
-                    Welcome, User Name
-                  </Text>
-                  <Text
-                    style={styles.usernameText}
-                    numberOfLines={3}
-                    ellipsizeMode="tail"
-                  >
-                    user.email@provider.com
-                  </Text>
-                </View>
-
-                <TouchableOpacity
-                  style={[styles.addButton]}
-                  onPress={() => router.push("ProdutosDisponiveis")}
-                >
-                  <Text style={styles.addButtonText}>
-                    + Simular Empréstimo
-                  </Text>
-                </TouchableOpacity>
-              </View>
-
-              <View style={styles.headerRight}>
-                <TouchableOpacity
-                  style={styles.logoutButton}
-                  onPress={() => {
-                    setShowModalLogout(true);
-                  }}
-                >
-                  <Ionicons
-                    name="log-out-outline"
-                    size={22}
-                    color={COLORS.text}
-                  />
-                </TouchableOpacity>
-              </View>
-            </View>
-          </View>
-
+         
           <CompareSimulacoesCard
             comparar={comparar}
             setComparar={setComparar}
             selectingSide={selectingSide}
             setSelectingSide={setSelectingSide}
           />
-
           <View style={styles.emprestimosHeaderContainer}>
             <Text style={styles.sectionTitle}>
               Histórico de simulações realizadas:
@@ -153,6 +103,23 @@ export default function ScreenHistoricoSimulacoes() {
           />
         </View>
       )}
+      refreshControl={
+        <RefreshControl refreshing={isLoading} onRefresh={loadData} />
+      }
     />
+    <ConfirmDialog
+        open={showModalLogout}
+        onOpenChange={setShowModalLogout}
+        title="Logout"
+        message="Deseja sair do sistema?"
+        onConfirm={() => {
+          setShowModalLogout(false);
+          router.replace('/(auth)/sign-in');
+        }}
+        confirmLabel="Sair"
+        cancelLabel="Cancelar"
+      />
+    </View>
   );
 }
+
